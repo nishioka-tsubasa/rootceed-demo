@@ -1,0 +1,120 @@
+/* =========================================================
+   ROOTSEED セミナー・イベント｜テーマごとの装飾・ヘッダー/フッターの形
+   ---------------------------------------------------------
+   色と書体だけでなく、採用されたトップページ案に合わせて
+   「ヘッダー・フッターの形／見出しまわり／写真・イラストの扱い／冒頭の飾り」
+   を切り替えます。レイアウトと操作（seminar.css・js）は3案共通です。
+   ========================================================= */
+
+:root { --hd-h: 8rem; }
+@media (max-width: 1023px) { :root, [data-theme] { --hd-h: 6.4rem; } }
+html { scroll-padding-top: calc(var(--hd-h) + 2rem); }
+
+/* 見出しの上の小さな英字（どの案でも同じ位置。書体・色はテーマで変える） */
+.eb { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; font-family: var(--f-num); font-size: 1.3rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--sub); line-height: 1.4; }
+.lh__deco, .dh__deco { display: none; }
+
+/* =========================================================
+   共通（base）：装飾は最小限。英字は細いJost
+   ========================================================= */
+[data-theme="base"] .eb::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--key); }
+
+/* =========================================================
+   A案：大きな明朝と図形（からしの四分円・セージの半円）
+   ========================================================= */
+[data-theme="a"] .eb { color: var(--key); font-weight: 500; }
+[data-theme="a"] .eb::before { content: ""; width: 1.2rem; height: 1.2rem; border-radius: 0 100% 0 0; background: var(--mustard); }
+[data-theme="a"] .lh__h1, [data-theme="a"] .dh__h1 { letter-spacing: .06em; }
+[data-theme="a"] .sec__h2 { font-size: clamp(2.8rem, 3vw, 4rem); }
+/* 冒頭の図形：写真の左下に四分円、上にセージの半円 */
+[data-theme="a"] .lh__deco { display: block; position: absolute; inset: 0; pointer-events: none; }
+[data-theme="a"] .lh__deco i { position: absolute; display: block; }
+[data-theme="a"] .lh__deco i:nth-child(1) { left: -4.8rem; bottom: -4.8rem; width: 14rem; height: 14rem; border-radius: 0 100% 0 0; background: var(--mustard); }
+[data-theme="a"] .lh__deco i:nth-child(2) { right: 18%; top: -3.2rem; width: 9.6rem; height: 4.8rem; border-radius: 9.6rem 9.6rem 0 0; background: var(--sage); }
+[data-theme="a"] .lh__visual { z-index: 0; }
+[data-theme="a"] .lh__visual .pic { position: relative; z-index: 1; }
+[data-theme="a"] .dh__deco { display: block; position: absolute; left: -2.4rem; bottom: -2.4rem; width: 9.6rem; height: 9.6rem; border-radius: 0 100% 0 0; background: var(--sage); z-index: -1; }
+[data-theme="a"] .dh__fig { position: relative; z-index: 0; }
+[data-theme="a"] .ev__day .d { font-weight: 300; }
+[data-theme="a"] .panel { border-radius: 0 4.8rem 0 0; }
+[data-theme="a"] .dcta { border-radius: 0 9.6rem 0 0; }
+[data-theme="a"] .sel { border-radius: 0 3.2rem 0 0; }
+[data-theme="a"] .ft { position: relative; overflow: hidden; }
+[data-theme="a"] .ft::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 18rem; height: 18rem; border-radius: 50%; background: color-mix(in srgb, var(--sage) 22%, transparent); pointer-events: none; }
+@media (max-width: 767px) {
+  [data-theme="a"] .lh__deco i:nth-child(1) { left: -2rem; bottom: -2.4rem; width: 8rem; height: 8rem; }
+  [data-theme="a"] .lh__deco i:nth-child(2) { top: -2rem; width: 6.4rem; height: 3.2rem; }
+  [data-theme="a"] .dh__deco { display: none; }
+}
+
+/* =========================================================
+   B案：雑誌の特集号（2段のヘッダー、柱、細い罫、Cormorantの英字）
+   ========================================================= */
+[data-theme="b"] { --hd-h: 12rem; }
+[data-theme="b"] .eb { font-family: var(--f-num); font-style: italic; font-size: 1.7rem; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--gold); }
+[data-theme="b"] .eb::after { content: ""; flex: 1; max-width: 6.4rem; height: 1px; background: currentColor; opacity: .6; }
+@media (min-width: 1024px) {
+  [data-theme="b"] .hd__in { display: grid; grid-template-columns: auto minmax(0, 1fr); height: auto; gap: 0 4rem; padding-top: 1.4rem; }
+  [data-theme="b"] .hd__issue { display: flex; justify-content: flex-end; align-items: center; gap: 1.6rem; font-family: var(--f-num); font-style: italic; font-size: 1.6rem; color: var(--sub); }
+  [data-theme="b"] .hd__issue::before { content: ""; width: 4.8rem; height: 1px; background: var(--line-2); }
+  [data-theme="b"] .hd__nav { grid-column: 1 / -1; justify-content: space-between; margin-top: 1.2rem; border-top: 1px solid var(--ink); height: 5.2rem; }
+  [data-theme="b"] .hd__nav ul { gap: 4rem; }
+  [data-theme="b"] .hd__cta { height: 3.6rem; padding: 0 1.8rem; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  [data-theme="b"] .hd__cta:hover { background: var(--ink); color: var(--bg); }
+  [data-theme="b"] .hd.is-scrolled { box-shadow: 0 1px 0 var(--ink); }
+}
+[data-theme="b"] .hd__en { font-family: var(--f-num); font-weight: 600; letter-spacing: .24em; }
+[data-theme="b"] .lh__h1, [data-theme="b"] .dh__h1, [data-theme="b"] .sec__h2 { font-weight: 600; }
+[data-theme="b"] .lh__deco { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-family: var(--f-num); font-style: italic; font-size: 1.5rem; color: var(--sub); }
+[data-theme="b"] .lh__deco b { font-style: normal; font-weight: 500; }
+[data-theme="b"] .ev__day .d { font-size: 7.2rem; font-weight: 500; }
+[data-theme="b"] .mg__hd .m { font-family: var(--f-num); font-style: italic; font-weight: 500; font-size: 2.8rem; }
+[data-theme="b"] .when__d { font-weight: 500; }
+[data-theme="b"] .ds__h2 { padding-top: 1.6rem; border-top: 1px solid var(--ink); }
+[data-theme="b"] .ds__h2 .num { font-family: var(--f-num); font-style: italic; font-size: 1.8rem; color: var(--gold); }
+[data-theme="b"] .ds__lead { font-size: 2.4rem; }
+[data-theme="b"] .ds__lead::first-letter { font-size: 1.5em; }
+[data-theme="b"] .pic, [data-theme="b"] .pic--lg { border-radius: 0; }
+[data-theme="b"] .dh__cap, [data-theme="b"] .lh__cap { font-family: var(--f-num); font-style: italic; font-size: 1.3rem; }
+[data-theme="b"] .ft__in { border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); padding-top: 3.2rem; }
+[data-theme="b"] .ft .hd__en { font-family: var(--f-num); }
+@media (max-width: 767px) {
+  [data-theme="b"] .ev__day .d { font-size: 4.4rem; }
+  [data-theme="b"] .lh__deco { font-size: 1.3rem; }
+}
+
+/* =========================================================
+   C案：町の一角をたどるイラスト（top9 C案：墨の線・朱の丸ボタン・黄土の下線）
+   ========================================================= */
+[data-theme="c"] .hd { border-bottom: 2px solid var(--ink); background: var(--bg); backdrop-filter: none; }
+[data-theme="c"] .hd.is-scrolled { box-shadow: none; }
+[data-theme="c"] .hd__en { font-family: var(--f-head); letter-spacing: .12em; }
+[data-theme="c"] .hd__cta { padding: 0 2.8rem; }
+[data-theme="c"] .eb { font-family: var(--f-head); font-weight: 700; font-size: 1.3rem; letter-spacing: .12em; color: var(--key); }
+[data-theme="c"] .eb::before { content: ""; width: .9rem; height: .9rem; border-radius: 2px; background: var(--key); transform: rotate(45deg); }
+/* 見出しの下線：黄土の手描き風の線 */
+[data-theme="c"] .mk { padding-bottom: .3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c40-5 90-6 194-3' fill='none' stroke='%23dca543' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 100% .4em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-theme="c"] .lh__h1 { letter-spacing: .04em; line-height: 1.45; }
+[data-theme="c"] .ev__day .d { color: var(--ink); }
+[data-theme="c"] .mg__hd .m { font-size: 2.4rem; }
+[data-theme="c"] .mg__hd .m::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: 1rem; border-radius: 50%; background: var(--odo); vertical-align: .25em; }
+[data-theme="c"] .lbar, [data-theme="c"] .flt, [data-theme="c"] .kf, [data-theme="c"] .cband__in, [data-theme="c"] .vt, [data-theme="c"] .cfl, [data-theme="c"] .done__card { border-top-width: 2px; }
+[data-theme="c"] .chip[aria-pressed="true"] { background: var(--ink); }
+[data-theme="c"] .ds__h2 .num { color: var(--key); font-weight: 700; }
+[data-theme="c"] .lh__deco { display: block; position: absolute; right: 2.4rem; top: -2.4rem; z-index: 2; width: 9.6rem; height: 9.6rem; border-radius: 50%; background: var(--odo); color: var(--ink); font-family: var(--f-head); font-weight: 700; font-size: 1.3rem; line-height: 1.5; text-align: center; display: grid; place-items: center; transform: rotate(-8deg); }
+[data-theme="c"] .lh__visual { z-index: 0; }
+[data-theme="c"] .ft { background: var(--bg-2); color: var(--ink); --ft-ink: var(--ink); border-top: 2px solid var(--ink); }
+[data-theme="c"] .ft__copy { border-top-color: var(--line-2); }
+/* イラストは写真より明るく、白黒にせず薄くして状態を伝える */
+[data-media="illust"] .pic { background: #fff; }
+[data-media="illust"] .ev.is-muted .ev__img img, [data-media="illust"] .rc.is-muted .rc__img img, [data-media="illust"] .pl__img img { filter: grayscale(.6); opacity: .6; }
+[data-media="illust"] .lh__visual .pic img, [data-media="illust"] .dh__fig .pic img { animation: none; }
+@media (max-width: 767px) {
+  [data-theme="c"] .lh__deco { width: 7.2rem; height: 7.2rem; font-size: 1.1rem; right: 1.6rem; top: -2rem; }
+}
+[data-theme="b"] .lh__cap { display: none; }
+@media (min-width: 1024px) { [data-theme="b"] .lh__deco { padding-right: calc((100vw - min(100vw - 12rem, 124rem)) / 2); } }
+@media (max-width: 1023px) { [data-theme="b"] .lh__deco { padding-right: var(--gut); } }
+/* 冒頭のイラストは画像の周りに白い余白があるため、少し拡大して余白を切る */
+[data-media="illust"] .lh__visual .pic img { transform: scale(1.28); transform-origin: 50% 100%; }
+@media (max-width: 1023px) { [data-media="illust"] .lh__visual .pic { aspect-ratio: 2.3 / 1; } }

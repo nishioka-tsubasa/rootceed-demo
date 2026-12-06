@@ -1,0 +1,1121 @@
+/* C案｜通りを進みながら事業を知るページ（rootseed-top11-c）
+   ・絵は、空・山・畑・木のある地方の町を、輪郭線を使わず、粒子のざらつきのある色の面で描いたもの（illust/c6）。
+     背景を抜いた部品（WebP）を重ね、雲・鳥・車・通行人・木・煙を常に少しずつ動かす。
+   ・FV：町の全景。空に見出しを置き、町の中の5か所に番号の印（押すと、その事業の場所へ通りを進む）。
+     絵は 遠景（山）→ 町 → 手前の木 の3枚で、読み込み時に奥から順に現れ、スクロールでは別々の速さで動く。
+   ・FVの下は1本の通り：スクロールに合わせて通りが横に流れ、
+     店（01 経営コンサルティング）→ 町工場（02 事業承継・M&A支援）→ 加工場と畑（03 農業・地域支援）
+     → その他の支援A（04）と行政書士事務所（別事業）の順に現れる。奥の景色は通りより遅く動く。
+   ・通りを歩く人（この街を訪れた支援者。js/c-walk.js）は、通りが流れる間は歩き、各事業の前で立ち止まる。
+   ・人物の大きさ：すべての絵を「大人の身長＝元の絵で185px」の縮尺で描いてあり、--k（元の絵の1pxあたりの長さ）で全部を同じ割合で表示する。
+     歩く人の身長 --H も同じ縮尺（185px × --k）なので、建物の中の人と歩く人の大きさがそろう。 */
+:root {
+  --ink: #23211f;
+  --sub: #5b564e;
+  --mus: #e8b440;
+  --pale: #f1f6f3;
+  --shu: #c9472b;
+  --navy: #2c3550;
+  --sky1: #5db7e6;
+  --sky2: #a8dcf3;
+  --sky3: #e8f7fc;
+  --side: #ede7db;
+  --road: #44506b;
+  --rule: rgba(35, 33, 31, .18);
+  --go: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --hd: 7.2rem;
+  /* 紙のざらつき（空や地面の色の面に重ねる） */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .25 0 0 0 .32 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { background: #fff; color: var(--ink); font-family: var(--go); font-size: max(1.6rem, 16px); line-height: 2; letter-spacing: .04em; font-feature-settings: "palt"; }
+h1, h2, h3 { font-weight: 700; word-break: auto-phrase; }
+img { height: auto; }
+figure { position: relative; }
+main { overflow-x: clip; }
+.note { font-size: 1.3rem; line-height: 1.8; color: var(--sub); }
+/* 絵の色：生成した絵は少しくすむので、彩度と明るさを少し上げて表示する */
+.fv__l, .stop__ill img, .dc, .walk__far img, .way figure img, .case__bd img, .ev__ill img, .contact__ill img, .car { filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+/* 空の色面（ざらつき付き） */
+.sky { background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 62%, var(--sky3) 100%); }
+
+/* ---------- header ---------- */
+.hd { position: sticky; top: 0; z-index: 50; height: var(--hd); display: flex; align-items: center; gap: 3.6rem; padding-left: 6rem; background: #fff; border-bottom: 1px solid var(--rule); }
+.hd__logo { display: flex; align-items: baseline; gap: 1.4rem; margin-right: auto; }
+.hd__en { font-weight: 900; font-size: 2rem; letter-spacing: .22em; }
+.hd__ja { font-size: 1.2rem; letter-spacing: .2em; color: var(--sub); }
+.hd__nav { display: flex; gap: 3rem; font-size: 1.45rem; font-weight: 500; letter-spacing: .08em; }
+.hd__nav a { position: relative; }
+.hd__nav a:hover { color: var(--shu); }
+.hd__cta { align-self: stretch; display: grid; place-items: center; padding: 0 3.6rem; background: var(--navy); color: #fff; font-weight: 700; font-size: 1.4rem; letter-spacing: .14em; transition: background-color .3s; }
+.hd__cta:hover { background: var(--shu); }
+.hd__menu { display: none; width: 4.4rem; height: 4.4rem; position: relative; margin-right: 1.6rem; }
+.hd__menu i { position: absolute; left: 1rem; right: 1rem; height: 2px; background: var(--ink); top: 1.7rem; transition: transform .3s var(--ease), top .3s var(--ease); }
+.hd__menu i + i { top: 2.6rem; }
+html.nav-open .hd__menu i { top: 2.15rem; transform: rotate(24deg); }
+html.nav-open .hd__menu i + i { transform: rotate(-24deg); }
+
+/* ---------- 共通の部品 ---------- */
+.kicker { display: flex; align-items: baseline; gap: 1.2rem; font-size: 1.5rem; font-weight: 700; letter-spacing: .12em; }
+.kicker i { font-style: normal; font-weight: 900; font-size: 3.4rem; line-height: 1; letter-spacing: 0; color: var(--shu); }
+.sec-ttl { font-size: 4.4rem; font-weight: 900; line-height: 1.35; letter-spacing: .06em; }
+.btn { display: inline-block; flex: none; white-space: nowrap; height: 5.8rem; line-height: 5.8rem; padding: 0 3.2rem; border-radius: 99px; background: var(--navy); color: #fff; font-weight: 700; font-size: 1.5rem; letter-spacing: .12em; transition: background-color .3s; }
+.btn::after { content: "→"; margin-left: 2.4rem; font-weight: 500; }
+.btn:hover { background: var(--shu); }
+.tl { white-space: nowrap; font-weight: 700; font-size: 1.5rem; letter-spacing: .1em; border-bottom: 1px solid currentColor; padding-bottom: .2rem; }
+.more { display: inline-block; margin-top: 3.2rem; padding-bottom: .6rem; border-bottom: 1px solid currentColor; font-weight: 700; font-size: max(1.5rem, 15px); line-height: 1.6; letter-spacing: .1em; }
+.more::after { content: "→"; display: inline-block; margin-left: 1.6rem; font-weight: 500; transition: translate .3s var(--ease); }
+.more:hover::after { translate: .6rem 0; }
+.rv { transition: opacity .9s var(--ease), translate .9s var(--ease); }
+html.js:not(.rm) .rv:not(.is-in) { opacity: 0; translate: 0 2.4rem; }
+.ev-none { display: none !important; }
+html.is-empty .ev-none { display: block !important; }
+html.is-empty .ev-has { display: none !important; }
+
+/* ---------- 常に動く部品（動きを減らす設定では止める） ---------- */
+.cl { position: absolute; left: 0; top: var(--y); width: var(--w); height: calc(var(--w) * .41); overflow: visible; animation: cl var(--dur) linear var(--dl) infinite; }
+.birds { position: absolute; left: 0; top: var(--y); display: flex; align-items: flex-start; gap: 1.4rem; animation: cl var(--dur) linear var(--dl) infinite; }
+.birds svg { width: 2.4rem; height: 1.3rem; animation: flap .42s ease-in-out infinite alternate; }
+.birds svg:nth-child(2) { margin-top: 1.6rem; width: 2rem; animation-delay: -.2s; }
+.birds svg:nth-child(3) { margin-top: .4rem; width: 1.8rem; animation-delay: -.1s; }
+@keyframes cl { from { translate: -30rem 0; } to { translate: calc(100vw + 4rem) 0; } }
+@keyframes flap { to { scale: 1 .35; } }
+.sway { transform-origin: 50% 100%; animation: sway 5.5s ease-in-out infinite alternate; }
+.sway:nth-of-type(2n) { animation-duration: 4.6s; animation-delay: -2s; }
+@keyframes sway { from { rotate: -1.1deg; } to { rotate: 1.3deg; } }
+/* 通行人：通りに沿って行き来し、歩く間は小さく上下する（自転車は上下しない） */
+.ps { scale: var(--f, 1) 1; animation: ps var(--dur) linear var(--dl) infinite, bob .5s ease-in-out infinite alternate; }
+.ps.bike { animation: ps var(--dur) linear var(--dl) infinite; }
+@keyframes ps { from { translate: var(--from) 0; } to { translate: var(--to) 0; } }
+@keyframes bob { to { transform: translateY(-.25rem); } }
+/* 煙突の煙・湯のみの湯気：下から上がりながら広がって消える */
+.smoke { position: absolute; left: var(--cx, 50%); top: var(--cy, 10%); width: 0; height: 0; }
+.smoke svg, .steam { position: absolute; width: 3.2rem; height: 3.2rem; left: -1.6rem; top: -1.6rem; opacity: 0; animation: puff 6s linear infinite; }
+.smoke svg:nth-child(2) { animation-delay: -2s; } .smoke svg:nth-child(3) { animation-delay: -4s; }
+@keyframes puff { 0% { opacity: 0; translate: 0 0; scale: .4; } 15% { opacity: .85; } 100% { opacity: 0; translate: 3rem -12rem; scale: 1.8; } }
+.steam { width: 1.4rem; height: 1.4rem; left: var(--sx2, 50%); top: var(--sy2, 70%); animation: steam 3.4s ease-out infinite; }
+@keyframes steam { 0% { opacity: 0; translate: 0 0; scale: .5; } 30% { opacity: .7; } 100% { opacity: 0; translate: .6rem -3.4rem; scale: 1.4; } }
+html.rm .cl, html.rm .birds, html.rm .birds svg, html.rm .sway, html.rm .ps, html.rm .smoke svg, html.rm .steam, html.rm .car, html.rm .pin i::before { animation: none !important; }
+html.rm .smoke, html.rm .steam { display: none; }
+
+/* ======================================================================
+   FV：町の全景
+   ====================================================================== */
+.fv { position: relative; height: calc(100svh - var(--hd)); min-height: 64rem; max-height: 100rem; overflow: hidden; --p: 0;
+  background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%); }
+.fv__sky { position: absolute; inset: 0; }
+.fv__in { position: absolute; z-index: 4; left: 0; right: 0; top: clamp(3.6rem, 6.4vh, 7.2rem); text-align: center; translate: 0 calc(var(--p) * -10rem); opacity: calc(1 - var(--p) * 1.8); }
+.fv__kick { display: inline-block; padding: .2rem 1.6rem; border-radius: 99px; background: rgba(255, 255, 255, .8); font-size: 1.5rem; font-weight: 700; letter-spacing: .14em; }
+.fv__h { margin-top: 1.6rem; font-size: min(7.4rem, calc((100svh - var(--hd)) * .082)); font-weight: 900; line-height: 1.32; letter-spacing: .06em; color: var(--navy); }
+.fv__h .l { display: block; }
+.fv__acts { display: flex; justify-content: center; align-items: center; gap: 3.2rem; margin-top: 2.6rem; }
+.fv__acts .tl { color: var(--navy); background: rgba(255, 255, 255, .88); border: 0; border-radius: 99px; padding: 1.2rem 2.4rem; }
+/* 絵の箱：横 1536：縦 1024。画面の下端に合わせ、町の上の空に見出しが入るよう少し下げる */
+.fv__box { position: absolute; left: 50%; bottom: 0; width: max(100%, calc((100svh - var(--hd)) * 1.62)); aspect-ratio: 1536 / 1024; translate: -50% var(--down, 3%); }
+.fv__l { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.fv__far { translate: 0 calc(var(--p) * 14rem); }
+.fv__town { translate: 0 calc(var(--p) * 6rem); }
+.fv__front { z-index: 2; translate: 0 calc(var(--p) * -4rem); scale: calc(1 + var(--p) * .06); transform-origin: 50% 100%; }
+/* 道路を走る車（町の絵の道路の高さ --ry） */
+.fv__cars { position: absolute; left: 0; right: 0; top: var(--ry, 86%); height: var(--rh, 3.6%); translate: 0 calc(var(--p) * 6rem); }
+.car { position: absolute; bottom: 0; height: 100%; width: auto; animation: car 26s linear infinite; }
+.car.c2 { bottom: 40%; height: 92%; animation-name: car2; animation-duration: 34s; animation-delay: -14s; }
+@keyframes car { from { left: -8%; } to { left: 104%; } }
+@keyframes car2 { from { left: 104%; } to { left: -8%; } }
+/* 番号の印：建物の上に立てた札。押すとその事業の場所へ */
+.pins { position: absolute; inset: 0; z-index: 3; translate: 0 calc(var(--p) * 6rem); pointer-events: none; }
+.pin { position: absolute; left: var(--px); top: var(--py); translate: -50% -100%; pointer-events: auto; }
+.pin a { position: relative; display: flex; align-items: center; gap: 1rem; padding: .5rem 1.6rem .5rem .5rem; border-radius: 99px; background: #fff; box-shadow: 0 .4rem 0 rgba(44, 53, 80, .18); font-size: 1.4rem; font-weight: 700; line-height: 1.4; letter-spacing: .06em; white-space: nowrap; transition: translate .3s var(--ease), background-color .3s; }
+.pin a::after { content: ""; position: absolute; left: 50%; top: 100%; translate: -50% 0; border: .7rem solid transparent; border-top-color: #fff; border-bottom: 0; }
+.pin a:hover, .pin a:focus-visible { translate: 0 -.4rem; }
+.pin i { position: relative; flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--shu); color: #fff; font-style: normal; font-weight: 900; font-size: 1.4rem; letter-spacing: 0; }
+.pin i::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--shu); animation: ripple 2.2s var(--ease) infinite; }
+@keyframes ripple { from { scale: 1; opacity: .7; } to { scale: 1.9; opacity: 0; } }
+.pin--ev a { flex-direction: column; align-items: flex-start; gap: 0; padding: 0 1.6rem 1rem; border-radius: .6rem; }
+.pin--ev small { margin: 0 -1.6rem .6rem; padding: .4rem 1.6rem; border-radius: .6rem .6rem 0 0; background: var(--navy); color: #fff; font-size: 1.2rem; letter-spacing: .12em; align-self: stretch; }
+.pin--ev b { font-size: 2.2rem; font-weight: 900; color: var(--shu); }
+.sp-ev { display: none; }
+/* 登場（初回のみ）：奥の山 → 町 → 手前の木 の順に下から現れ、見出し、印の順に出る */
+html.js:not(.rm):not(.is-repeat) .fv__far { animation: c-rise 1.4s var(--ease) backwards; }
+html.js:not(.rm):not(.is-repeat) .fv__town, html.js:not(.rm):not(.is-repeat) .fv__cars { animation: c-rise 1.4s var(--ease) backwards .2s; }
+html.js:not(.rm):not(.is-repeat) .fv__front { animation: c-rise2 1.4s var(--ease) backwards .4s; }
+html.js:not(.rm):not(.is-repeat) .fv__h .l { animation: c-up .9s var(--ease) backwards .5s; }
+html.js:not(.rm):not(.is-repeat) .fv__h .l:nth-child(2) { animation-delay: .62s; }
+html.js:not(.rm):not(.is-repeat) .fv__kick, html.js:not(.rm):not(.is-repeat) .fv__acts { animation: c-fade 1s var(--ease) backwards .9s; }
+html.js:not(.rm):not(.is-repeat) .pin { animation: c-pop .6s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(1.2s + var(--i, 0) * .12s); }
+.pin:nth-child(2) { --i: 1; } .pin:nth-child(3) { --i: 2; } .pin:nth-child(4) { --i: 3; } .pin:nth-child(5) { --i: 4; }
+@keyframes c-rise { from { opacity: 0; transform: translateY(8%); } }
+@keyframes c-rise2 { from { transform: translateY(14%); } }
+@keyframes c-up { from { opacity: 0; translate: 0 2.4rem; } }
+@keyframes c-fade { from { opacity: 0; } }
+@keyframes c-pop { from { opacity: 0; scale: .4; } }
+
+/* ======================================================================
+   通りを進む（入口 → 01 → 02 → 03 → 04・別事業）
+   --gy：足元の線の高さ（その下に歩道と車道。車道に「道のり」を置く） ／ --x：通りを進んだ距離（js/c-walk.js が書く）
+   --k：元の絵の1pxあたりの長さ。--H：歩く人の身長（＝元の絵の大人185px分）
+   ====================================================================== */
+@property --a { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --bob { syntax: "<number>"; inherits: true; initial-value: 0; }
+.walk { position: relative; --p: 0; --gy: 10.4rem; --sw: 2.4rem; --ph: 80rem; --sh: var(--ph); --xn: 0; --H: min(12.4rem, calc(var(--sh) * .15)); --k: calc(var(--H) / 185); }
+.walk__stage { position: relative; }
+.walk__sky, .walk__far, .walk__ground, .route { display: none; }
+.panel { position: relative; height: var(--ph); margin-inline: auto; }
+/* 縦に並べて表示するとき：各場所に空と歩道を付ける */
+.panel { background: linear-gradient(to top, var(--road) 0 calc(var(--gy) - var(--sw)), var(--side) 0 var(--gy), transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+.anc { position: absolute; top: 0; }
+
+/* 通りを歩く人：足元を線にそろえる */
+.walker { display: none; position: absolute; overflow: visible; pointer-events: none; }
+.walker.is-stand { transition: --a .45s var(--ease), --bob .45s var(--ease); }
+
+/* 絵（場面・木・通行人）：元の絵の高さ --n × --k で表示。足元を線にそろえる */
+.stop__ill { position: absolute; bottom: var(--gy); height: calc(var(--n) * var(--k)); aspect-ratio: var(--ar); }
+.stop__ill .scene, .scene__plate { display: block; width: 100%; height: 100%; }
+.dc { position: absolute; left: 0; bottom: var(--gy); height: calc(var(--n) * var(--k)); width: auto; margin-left: var(--l, 0); pointer-events: none; }
+/* --n：元の絵の高さ × 185 ÷ その絵の大人の身長（px）。絵ごとに測った人物の大きさで割り、歩く人とそろえる */
+.stop--1 .stop__ill { --ar: 924 / 651; --n: 618; }   /* 店：支援する人 195px */
+.stop--2 .stop__ill { --ar: 1220 / 715; --n: 696; }  /* 町工場：支援する人 190px */
+.stop--3 .stop__ill { --ar: 922 / 731; --n: 704; }  /* 街中の産品の店：支援する人 192px */
+.half--other .stop__ill { --ar: 642 / 679; --n: 584; } /* 人物なし：扉の高さ（約260px）から大人 215px 相当 */
+.half--office .stop__ill { --ar: 859 / 714; --n: 695; } /* 来客 190px */
+.stop--1 .steam { --sx2: 54%; --sy2: 84%; }
+.stop--2 .smoke { --cx: 85%; --cy: 1%; }
+
+.stop { width: 144rem; }
+.stop__tx, .stop__side { position: absolute; z-index: 2; }
+.stop__tx { left: 8rem; top: clamp(4rem, calc(var(--sh) - 64rem), 8rem); }
+.stop__ttl { margin-top: 1.2rem; font-size: 4.2rem; font-weight: 900; line-height: 1.35; letter-spacing: .04em; }
+.stop__lead { margin-top: 1.4rem; font-size: 1.9rem; font-weight: 700; line-height: 1.7; }
+.stop__txt { font-size: 1.6rem; line-height: 1.95; color: #2f2c28; text-wrap: pretty; }
+.stop__tx > .stop__txt { margin-top: 1.6rem; }
+.stop__q { margin-top: 1.6rem; font-size: 2.6rem; font-weight: 900; line-height: 1.5; letter-spacing: .06em; }
+.stop__q::before { content: ""; display: inline-block; width: 3.2rem; height: 2px; margin-right: 1.4rem; background: var(--shu); vertical-align: .9rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.tags li { padding: .3rem 1.2rem; border-radius: 99px; background: rgba(255, 255, 255, .85); font-size: 1.4rem; font-weight: 700; line-height: 1.7; }
+.steps { margin-top: 2rem; border-top: 1px solid var(--ink); counter-reset: s; }
+.steps li { display: flex; align-items: baseline; gap: 1.2rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); line-height: 1.5; }
+.steps i { font-style: normal; font-weight: 900; font-size: 2rem; line-height: 1.15; color: var(--shu); }
+.steps b { font-size: 1.6rem; }
+.stop .more { margin-top: 1.8rem; }
+.kicker i.sep { font-size: 1.5rem; font-weight: 700; color: var(--ink); letter-spacing: .12em; padding: .2rem 1rem; border: 1px solid var(--ink); background: #fff; }
+/* 入口：見出しと事業紹介の前置き */
+.entry .stop__tx { top: clamp(5rem, calc(var(--sh) * .12), 10rem); width: 56rem; }
+.entry__lead { margin-top: 2.4rem; font-size: 1.9rem; font-weight: 500; line-height: 2; }
+/* 01 店：文字は左、店は右 */
+.stop--1 .stop__ill { right: 10rem; }
+.stop--1 .stop__tx { width: 48rem; }
+/* 02 町工場：見出しと問いは屋根の上の空に、内容は右 */
+.stop--2 .stop__ill { left: 4rem; }
+.stop--2 .stop__tx { top: 4rem; }
+.stop--2 .stop__ttl { font-size: 5rem; }
+.stop--2 .stop__side { right: 8rem; top: clamp(4rem, calc(var(--sh) - 64rem), 8rem); width: 44rem; }
+.stop--2 .steps { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+/* 03 加工場と畑：建物は左寄り、文字は右 */
+.stop--3 .stop__ill { left: 10rem; }
+.stop--3 .stop__tx { left: auto; right: 8rem; width: 44rem; }
+/* 04 その他の支援A と 別事業の行政書士事務所 */
+.stop--4 { display: flex; }
+.half { position: relative; width: 72rem; height: 100%; }
+.half .stop__tx { left: 6rem; width: 34rem; }
+.half .stop__ttl { font-size: 3.2rem; }
+.half .stop__ill { right: 4rem; }
+.half--office .stop__tx { left: 4rem; }
+/* その他の支援Aは文章の下に建物、事務所は文章の右に建物を置き、重ならないようにする */
+.half--other { width: 46rem; } .half--office { width: 98rem; }
+.half--other .stop__ill { right: auto; left: 6rem; }
+.stop--0 { --ph: 56rem; } .stop--3 { --ph: 76rem; } .stop--4 { --ph: 74rem; }
+
+/* PC・動きあり：.walk を固定し、縦のスクロールで通りを横に進める */
+@media (min-width: 1024px) and (max-aspect-ratio: 219/100), (min-width: 1441px) and (min-height: 660px) {
+  html.js:not(.rm) .walk { height: 800vh; --sh: min(calc(100vh - var(--hd)), 96rem); --x: 0rem; }
+  html.js:not(.rm) .walk__stage { position: sticky; top: var(--hd); height: var(--sh); overflow: clip; --ox: max(0px, calc((100vw - 144rem) / 2));
+    background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 55%, var(--sky3) 100%); }
+  html.js:not(.rm) .walk__sky { display: block; position: absolute; inset: 0; }
+  /* 奥の景色：通りの 0.4 倍の速さで動く */
+  html.js:not(.rm) .walk__far { display: flex; position: absolute; left: 0; bottom: calc(var(--gy) - .2rem); height: calc(var(--fn, 408) * var(--k) * .9); translate: calc(var(--x) * -.4) 0; will-change: translate; }
+  html.js:not(.rm) .walk__far img { height: 100%; width: auto; max-width: none; margin-right: -2px; }
+  html.js:not(.rm) .walk__far img.flip { scale: -1 1; }
+  html.js:not(.rm) .walk__track { position: relative; z-index: 1; display: flex; width: max-content; height: 100%; margin-left: var(--ox); translate: calc(var(--x) * -1) 0; will-change: translate; }
+  html.js:not(.rm) .panel { flex: none; height: 100%; min-height: 0; max-height: none; margin: 0; background: none; }
+  /* 歩道（目地が通りと一緒に流れる）と車道（中央線も流れる） */
+  html.js:not(.rm) .walk__ground { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: var(--gy); z-index: 1;
+    background: repeating-linear-gradient(90deg, rgba(80, 64, 48, .14) 0 2px, transparent 2px 9rem) calc(var(--x) * -1) 0 / auto var(--sw) repeat-x,
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .5) 0 4.4rem, transparent 4.4rem 10rem) calc(var(--x) * -1) calc(var(--sw) + 1.2rem) / auto 3px repeat-x,
+      linear-gradient(var(--side), #d6cebd) 0 0 / 100% var(--sw) no-repeat,
+      linear-gradient(#3a4050, #3a4050) 0 var(--sw) / 100% 3px no-repeat,
+      var(--grain), var(--road); }
+  /* 歩く人：建物の中の人と同じ縮尺（--H） */
+  html.js:not(.rm) .walker--pc { display: block; height: var(--H); width: calc(var(--H) * 80 / 180); bottom: calc(var(--gy) - var(--H) * 12 / 180); left: calc(var(--ox) + var(--wx, 40) * 1rem); z-index: 3; scale: var(--face, 1) 1; }
+  html.js:not(.rm) .route { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: calc(var(--gy) - var(--sw)); display: flex; align-items: center; gap: 3.2rem; padding: .6rem 8rem 0; font-size: 1.35rem; font-weight: 700; letter-spacing: .08em; line-height: 1.5; color: #fff; }
+  html.js:not(.rm) .route__bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; }
+  html.js:not(.rm) .route__bar i { position: absolute; inset: 0; background: var(--mus); transform-origin: 0 0; scale: var(--bar, 0) 1; }
+  html.js:not(.rm) .route__hint { margin-right: auto; color: #dfe4ee; font-weight: 500; }
+  html.js:not(.rm) .route__hint::after { content: "→"; margin-left: 1.2rem; }
+  html.js:not(.rm) .route a { position: relative; display: flex; align-items: baseline; gap: .8rem; white-space: nowrap; padding: .6rem 0; color: #c9cfdb; transition: color .3s; }
+  html.js:not(.rm) .route a i { font-style: normal; font-weight: 900; font-size: 1.7rem; color: var(--mus); }
+  html.js:not(.rm) .route a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #fff; scale: 0 1; transform-origin: 0 0; transition: scale .4s var(--ease); }
+  html.js:not(.rm) .route a:hover, html.js:not(.rm) .route a:focus-visible { color: #fff; }
+  html.js:not(.rm) .walk[data-stop="1"] .route a[data-n="1"], html.js:not(.rm) .walk[data-stop="2"] .route a[data-n="2"],
+  html.js:not(.rm) .walk[data-stop="3"] .route a[data-n="3"], html.js:not(.rm) .walk[data-stop="4"] .route a[data-n="4"] { color: #fff; }
+  html.js:not(.rm) .walk[data-stop="1"] .route a[data-n="1"]::after, html.js:not(.rm) .walk[data-stop="2"] .route a[data-n="2"]::after,
+  html.js:not(.rm) .walk[data-stop="3"] .route a[data-n="3"]::after, html.js:not(.rm) .walk[data-stop="4"] .route a[data-n="4"]::after { scale: 1 1; }
+  html.js:not(.rm) .route__hint { transition: opacity .4s, visibility 0s; }
+  html.js:not(.rm) .walk:not([data-stop="0"]) .route__hint { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+}
+
+/* 1440pxより広い画面：文字は現在地のものだけを表示する */
+@media (min-width: 1441px) and (min-height: 660px) {
+  html.js:not(.rm) .stop__tx, html.js:not(.rm) .stop__side { transition: opacity .4s; }
+  html.js:not(.rm) .walk:not([data-stop="0"]) .stop--0 .stop__tx,
+  html.js:not(.rm) .walk:not([data-stop="1"]) .stop--1 > div, html.js:not(.rm) .walk:not([data-stop="2"]) .stop--2 > div,
+  html.js:not(.rm) .walk:not([data-stop="3"]) .stop--3 > div, html.js:not(.rm) .walk:not([data-stop="4"]) .half > div { opacity: 0; }
+}
+
+/* ======================================================================
+   私たちについて（白地。仕事の進め方を3つの場面で。上から順に読み、場面は右へ一段ずつ下りる）
+   ====================================================================== */
+.about { padding-top: 16rem; }
+.about__hd { display: grid; grid-template-columns: 8rem 44rem 1fr 8rem; align-items: start; }
+.about__hd .sec-ttl { grid-column: 2; }
+.about__q { grid-column: 3; font-size: 3.2rem; font-weight: 700; line-height: 1.7; letter-spacing: .04em; }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6rem; align-items: start; padding: 8rem 8rem 0; }
+.w2 { margin-top: 10rem; } .w3 { margin-top: 20rem; }
+.way figure { height: 24rem; aspect-ratio: var(--ar, 1 / 1); }
+.w1 { --ar: 442 / 482; } .w2 { --ar: 394 / 486; } .w3 { --ar: 481 / 487; }
+/* 各場面の足元の線は、次の場面の足元へ下りる段としてつなぐ */
+.way figure::after { content: ""; position: absolute; left: -3rem; width: calc(100% + 40rem); bottom: 0; height: 2px; background: var(--ink); }
+.w3 figure::after { width: calc(100% + 11rem); }
+.way figure img { transition: opacity .9s var(--ease), translate .9s var(--ease); }
+html.js:not(.rm) .way:not(.is-in) figure img { opacity: 0; translate: -3rem 0; }
+.way__tx { display: grid; grid-template-columns: 4.4rem 1fr; margin-top: 2.6rem; }
+.way__n { grid-row: 1 / 3; font-size: 3.2rem; font-weight: 900; line-height: 1.15; color: var(--shu); }
+.way h3 { font-size: 2.6rem; font-weight: 900; line-height: 1.45; letter-spacing: .04em; }
+.way__tx > p:last-child { margin-top: 1.2rem; font-size: 1.6rem; color: #3d3934; }
+.co { display: flex; align-items: baseline; justify-content: flex-end; gap: 4rem; margin: 9rem 8rem 0; padding-top: 3rem; border-top: 1px solid var(--rule); }
+.co__name { font-size: 1.6rem; font-weight: 700; }
+.co .more { margin-top: 0; }
+
+/* ======================================================================
+   実績・事例（薄い灰の地）：通りの建物の絵が写真の上辺に立ち、その下に実際の仕事の現場の写真がある
+   ====================================================================== */
+.works { margin-top: 16rem; padding: 14rem 0 12rem; background: var(--pale); }
+.works__hd { display: grid; grid-template-columns: 1fr 64rem; column-gap: 8rem; align-items: end; padding: 0 8rem; }
+.works__hd p { font-size: 1.7rem; color: #3d3934; }
+.works__tag { display: inline-block; margin-top: 1.2rem; padding: .1rem 1rem; border: 1px solid var(--sub); font-size: 1.3rem !important; font-weight: 700; letter-spacing: .1em; color: var(--sub) !important; }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 5rem; margin-top: 16rem; padding: 0 8rem; }
+.cases a { display: block; position: relative; }
+.case__ph { aspect-ratio: 3 / 2; overflow: hidden; }
+.case__ph img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease), opacity .9s var(--ease); }
+.cases a:hover .case__ph img { scale: 1.04; }
+.case__bd { position: absolute; left: 2.4rem; bottom: calc(100% - 2px); height: 11rem; aspect-ratio: var(--ar, 1); }
+.case__bd img { height: 100%; width: 100%; object-fit: contain; object-position: 0 100%; }
+.case__bd::after { content: ""; position: absolute; left: -2.4rem; width: calc(100% + 100vw); bottom: 0; height: 2px; background: var(--ink); }
+.cases li:nth-child(1) .case__bd { --ar: 1040 / 654; } .cases li:nth-child(2) .case__bd { --ar: 943 / 621; } .cases li:nth-child(3) .case__bd { --ar: 1308 / 455; height: 8rem; }
+.case__tx { display: grid; grid-template-columns: auto 1fr; column-gap: 1.4rem; align-items: baseline; margin-top: 2.4rem; }
+.case__no { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--shu); }
+.case__cat { font-size: 1.4rem; font-weight: 700; letter-spacing: .1em; }
+.cases h3 { grid-column: 1 / -1; margin-top: 1.2rem; font-size: 2rem; line-height: 1.65; }
+.cases em { grid-column: 1 / -1; justify-self: start; margin-top: 1.6rem; font-style: normal; font-weight: 700; font-size: 1.4rem; letter-spacing: .1em; border-bottom: 1px solid currentColor; }
+.cases em::after { content: "→"; margin-left: 1rem; transition: margin .3s var(--ease); }
+.cases a:hover h3 { color: var(--shu); }
+.cases a:hover em::after { margin-left: 1.6rem; }
+.cases li > a > * { transition: opacity .9s var(--ease), translate .9s var(--ease); }
+html.js:not(.rm) .cases li:not(.is-in) .case__ph, html.js:not(.rm) .cases li:not(.is-in) .case__tx { opacity: 0; translate: 0 2rem; }
+html.js:not(.rm) .cases li:not(.is-in) .case__bd { opacity: 0; }
+.cases li:nth-child(2) a > * { transition-delay: .12s; }
+.cases li:nth-child(3) a > * { transition-delay: .24s; }
+.works__end { margin-top: 6rem; padding: 0 8rem; }
+.works__end .more { margin-top: 0; }
+
+/* ======================================================================
+   セミナー・イベント（白地。集会所の絵の上の余白に見出し）
+   ====================================================================== */
+.ev { padding-top: 12rem; }
+.ev__top { position: relative; padding-top: 21rem; }
+.ev__ill { --ar: 1308 / 455; width: 92rem; margin-left: auto; margin-right: 8rem; aspect-ratio: var(--ar); }
+.ev__ill::after { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 2px; background: var(--ink); }
+.ev__ill img { translate: calc((.5 - var(--p, .5)) * 8rem) 0; }
+.ev__hd { position: absolute; left: 8rem; top: 0; width: 60rem; }
+.ev__hd p { margin-top: 2rem; font-size: 1.7rem; color: #3d3934; }
+.ev__in { padding: 6rem 8rem 0; }
+.sched { border-top: 1px solid var(--ink); }
+.sched li { display: grid; grid-template-columns: 22rem 1fr 24rem; column-gap: 4rem; align-items: start; padding: 3.2rem 0; border-bottom: 1px solid var(--rule); }
+.sched__m b { display: block; font-size: 5.6rem; font-weight: 900; line-height: 1; letter-spacing: .02em; }
+.sched__m small { display: block; margin-top: 1rem; font-size: 1.4rem; font-weight: 700; color: var(--sub); letter-spacing: .1em; }
+.sched__tags { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; font-size: 1.3rem; font-weight: 700; line-height: 1.6; }
+.tg { padding: .2rem 1rem; border: 1px solid var(--ink); }
+.tg--s { background: var(--ink); color: #fff; }
+.tg--e { background: var(--shu); border-color: var(--shu); color: #fff; }
+.stt { display: inline-flex; align-items: center; gap: .6rem; color: var(--sub); }
+.stt::before { content: ""; width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid currentColor; }
+.stt--open { color: #2f6b4f; } .stt--open::before { background: currentColor; }
+.stt--few { color: var(--shu); } .stt--few::before { background: currentColor; }
+.sched h3 { margin-top: 1.2rem; font-size: 2.4rem; line-height: 1.5; }
+.sched__b > p:not(.sched__tags):not(.sched__meta) { margin-top: .8rem; font-size: 1.6rem; color: #3d3934; }
+.sched__meta { margin-top: .8rem; font-size: 1.4rem; color: var(--sub); }
+.sched__go { justify-self: end; display: inline-flex; align-items: center; justify-content: center; gap: 1.6rem; width: 100%; height: 5.6rem; border: 1px solid var(--ink); font-weight: 700; font-size: 1.5rem; letter-spacing: .1em; transition: background-color .3s, color .3s; }
+.sched__go::after { content: "→"; }
+.sched__go:hover { background: var(--ink); color: #fff; }
+.ev__empty { padding: 4rem; background: var(--pale); }
+.ev__empty-h { font-size: 2rem; font-weight: 700; }
+.ev__empty p:last-child { margin-top: 1rem; color: #3d3934; }
+.past { margin-top: 6rem; display: grid; grid-template-columns: 22rem 1fr; column-gap: 4rem; }
+.past__h { font-size: 1.8rem; font-weight: 900; letter-spacing: .08em; }
+.past a { display: grid; grid-template-columns: 14rem 10rem 1fr; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); font-size: 1.5rem; }
+.past li:first-child a { border-top: 1px solid var(--rule); }
+.past time { color: var(--sub); }
+.past a > span { font-weight: 700; font-size: 1.3rem; padding-top: .2rem; }
+.past a:hover b { text-decoration: underline; }
+.ev__in > .more { margin-left: 26rem; }
+.ev__in > .note { margin: 2rem 0 0 26rem; }
+
+/* ======================================================================
+   お知らせ・コラム
+   ====================================================================== */
+.news { display: grid; grid-template-columns: 8rem 36rem 1fr 8rem; padding-top: 16rem; padding-bottom: 16rem; }
+.news .sec-ttl { grid-column: 2; }
+.news__body { grid-column: 3; }
+.col { display: block; padding: 2.8rem 0 3.2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.col__k { display: flex; gap: 2rem; font-size: 1.3rem; font-weight: 700; letter-spacing: .12em; color: var(--shu); }
+.col__k time { color: var(--sub); font-weight: 500; }
+.col__ttl { margin-top: 1rem; font-size: 3rem; font-weight: 900; line-height: 1.5; }
+.col > p:last-child { margin-top: 1rem; font-size: 1.6rem; color: #3d3934; }
+.col:hover .col__ttl { color: var(--shu); }
+.brief li a { display: grid; grid-template-columns: 14rem 10rem 1fr; padding: 1.8rem 0; border-bottom: 1px solid var(--rule); font-size: 1.6rem; line-height: 1.75; }
+.brief time { color: var(--sub); }
+.brief a > span { font-size: 1.3rem; font-weight: 700; padding-top: .2rem; }
+.brief li a:hover b { text-decoration: underline; }
+.brief b { font-weight: 500; }
+
+/* ======================================================================
+   お問い合わせ（白地。通りの先にある事務所の入口。明かりの芥子色だけが色）
+   ====================================================================== */
+.contact { position: relative; overflow: hidden; padding: 4rem 0 0; min-height: 92rem; border-top: 1px solid var(--rule); --gy: 7rem; }
+.contact::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--gy); height: 2px; background: var(--ink); translate: 0 100%; }
+.contact__ill { --ar: 668 / 612; position: absolute; right: 10rem; bottom: var(--gy); height: 38rem; aspect-ratio: var(--ar); }
+.contact__ill::after { content: ""; position: absolute; left: 26.5%; width: 55%; top: calc(100% + 2px); height: 1.9rem; background: #e3b043; }
+.contact__ill img { translate: calc((1 - var(--p, 1)) * 8rem) 0; }
+.contact__in { position: relative; z-index: 1; width: 66rem; margin-left: 8rem; padding-top: 9rem; }
+.contact__ttl { font-size: 6rem; font-weight: 900; line-height: 1.35; letter-spacing: .04em; }
+.contact__lead { margin-top: 2.4rem; font-size: 1.9rem; font-weight: 500; }
+.routes { margin-top: 4rem; border-top: 2px solid var(--ink); background: #fff; }
+.routes a { position: relative; display: grid; padding: 2.2rem 6rem 2.2rem 0; border-bottom: 1px solid var(--ink); transition: padding .3s var(--ease); }
+.routes a::after { content: "→"; position: absolute; right: 1rem; top: 50%; translate: 0 -50%; font-size: 2.4rem; transition: right .3s var(--ease); }
+.routes a:hover { padding-left: 1.2rem; }
+.routes a:hover::after { right: 0; }
+.routes small { font-size: 1.4rem; font-weight: 500; color: var(--sub); }
+.routes b { font-size: 2.6rem; font-weight: 900; line-height: 1.5; }
+
+/* ---------- footer ---------- */
+.ft { display: grid; grid-template-columns: 1fr 64rem; column-gap: 8rem; row-gap: 4rem; padding: 8rem 8rem 5rem; background: var(--ink); color: #eeeae2; }
+.ft__en { font-weight: 900; font-size: 2.4rem; letter-spacing: .22em; color: var(--mus); }
+.ft__co > p:nth-child(2) { margin-top: .4rem; font-size: 1.4rem; }
+.ft__co dl { margin-top: 2.4rem; font-size: 1.4rem; line-height: 1.9; }
+.ft__co dl div { display: flex; gap: 2rem; }
+.ft__co dt { width: 6rem; color: #b9b2a5; }
+.ft__nav { display: grid; grid-template-columns: repeat(3, auto); gap: 1.4rem 4rem; align-content: start; font-size: 1.45rem; }
+.ft__nav a:hover { color: var(--mus); }
+.ft__note { grid-column: 1 / -1; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,.16); font-size: 1.2rem; color: #b9b2a5; }
+.ft__note a { text-decoration: underline; }
+
+
+/* ---------- c6 の絵に合わせた調整（私たちについて・実績・セミナー・お問い合わせ） ---------- */
+.way figure { height: 26rem; }
+.way figure img, .case__bd img, .ev__ill img, .contact__ill img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+/* 足元は、次の場面へ下りる段として芝の帯でつなぐ */
+.way figure::after { height: 1rem; bottom: -1rem; background: var(--grain), #a9cc8a; border-radius: 0 0 .4rem .4rem; }
+.works { background: var(--grain), var(--pale); }
+.case__bd { height: 12rem; }
+.case__bd::after { bottom: -1rem; height: 1rem; background: var(--grain), var(--side); }
+.cases li:nth-child(1) .case__bd { --ar: 924 / 651; } .cases li:nth-child(2) .case__bd { --ar: 922 / 731; } .cases li:nth-child(3) .case__bd { --ar: 1375 / 450; height: 7.4rem; }
+.w1 { --ar: 240 / 240; } .w2 { --ar: 208 / 242; } .w3 { --ar: 290 / 245; }
+.case__ph { margin-top: 1rem; }
+.ev__top { background: linear-gradient(to top, var(--side) 0 2rem, transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); padding-bottom: 2rem; padding-top: 24rem; }
+.ev__hd { top: 6rem; }
+.ev__ill { --ar: 1375 / 450; }
+.ev__ill::after { display: none; }
+.contact { border-top: 0; background: linear-gradient(to top, var(--road) 0 calc(var(--gy) - 2rem), var(--side) 0 var(--gy), transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+.contact::after { display: none; }
+.contact__ill { --ar: 669 / 600; height: 44rem; }
+.contact__ill::after { background: linear-gradient(to bottom, rgba(232, 180, 64, .85), rgba(232, 180, 64, 0)); height: 2rem; top: 100%; }
+.routes { border-top-color: var(--navy); border-radius: .4rem; }
+.routes a { padding-left: 2rem; }
+.ft { background: var(--navy); }
+
+/* ======================================================================
+   SP（1023px以下）：390px基準。固定はせず、FVと各事業を上から順に並べる
+   ====================================================================== */
+@media (max-width: 1023px) {
+  :root { --hd: 6.2rem; }
+  .hd { padding-left: 2rem; gap: 0; }
+  .hd__ja { display: none; }
+  .hd__en { font-size: 1.8rem; }
+  .hd__cta { display: none; }
+  .hd__menu { display: block; }
+  .hd__nav { position: fixed; left: 0; right: 0; top: var(--hd); height: calc(100dvh - var(--hd)); display: flex; flex-direction: column; gap: 0; padding: 2.4rem 2rem 4rem; background: #fff; font-weight: 700; font-size: 2rem; letter-spacing: .06em; overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+  .hd__nav a { padding: 1.8rem 0; border-bottom: 1px solid var(--rule); }
+  .hd__nav a.sp-only { margin-top: 3.2rem; border: 0; border-radius: 99px; background: var(--navy); color: #fff; text-align: center; font-size: max(1.6rem, 16px); letter-spacing: .14em; }
+  html.nav-open .hd__nav { visibility: visible; opacity: 1; transition: opacity .3s; }
+  html.nav-open body { overflow: hidden; }
+  .sec-ttl { font-size: 3rem; }
+  .kicker i { font-size: 2.8rem; }
+  .more { margin-top: 2.4rem; }
+
+  /* FV：見出し → 町の全景（番号だけの印） → セミナーの案内 */
+  .fv { height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; padding-top: 3.2rem; }
+  .fv__in { position: relative; order: 1; padding: 0 2rem; translate: none; opacity: 1; }
+  .fv__kick { font-size: 1.3rem; letter-spacing: .06em; padding: .2rem 1.2rem; }
+  .fv__h { margin-top: 1.4rem; font-size: 3.3rem; line-height: 1.45; letter-spacing: .03em; }
+  .fv__acts { flex-direction: column; gap: 1.8rem; margin-top: 2.2rem; }
+  /* 4つの印（左から20〜84%）がすべて画面に入る幅にして、印の中ほどを画面の中央に置く */
+  .fv__box { position: relative; order: 2; left: auto; bottom: auto; width: 54rem; translate: none; margin: -4rem 0 0 calc(50% - 28rem); }
+  .fv__far { translate: none; } .fv__town, .fv__cars, .pins { translate: none; } .fv__front { translate: none; scale: 1; }
+  .pin a { padding: .3rem; gap: 0; }
+  .pin a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pin i { width: 3rem; height: 3rem; font-size: 1.3rem; }
+  .pin--ev { display: none; }
+  .sp-ev.ev-has { display: flex; order: 3; flex-wrap: wrap; align-items: baseline; gap: 0 1.4rem; margin: 0; padding: 1.6rem 2rem 2rem; background: var(--navy); color: #fff; font-size: max(1.5rem, 15px); font-weight: 700; line-height: 1.7; }
+  .sp-ev small { flex: 0 0 100%; font-size: 1.3rem; letter-spacing: .1em; color: #c9cfdb; }
+  .sp-ev b { font-size: 2.4rem; color: var(--mus); }
+
+  /* 通りの各事業：番号・見出し → 絵（空と歩道の帯の上） → 本文 */
+  .walk { --gy: 0rem; --sw: 1.6rem; --H: 5.4rem; --k: calc(var(--H) / 185); }
+  .panel { height: auto; background: none; }
+  .dc { display: none; }
+  html.js:not(.rm) .walker--sp { display: block; left: calc(var(--wx, -10) * 1rem); bottom: calc(var(--sw) - var(--H) * 12 / 180); height: var(--H); width: calc(var(--H) * 80 / 180); z-index: 2; scale: var(--face, 1) 1; }
+  .stop { width: auto; display: flex; flex-direction: column; padding: 8rem 0 0; }
+  .stop--0 { padding-top: 7rem; }
+  .entry .stop__tx { width: auto; }
+  .stop__tx, .stop__side { position: static; display: contents; }
+  .stop__tx > *, .stop__side > * { margin-inline: 2rem; }
+  .entry__lead { margin-top: 1.6rem; font-size: max(1.6rem, 16px); }
+  .stop .kicker { order: 1; }
+  .stop__ttl, .stop--2 .stop__ttl { order: 2; font-size: 3rem; }
+  .half .stop__ttl { font-size: 2.6rem; }
+  .stop__lead { order: 3; font-size: 1.9rem; }
+  .stop__ill { order: 4; position: relative; left: auto !important; right: auto !important; bottom: auto; width: 100%; height: calc(var(--n) * var(--k) + var(--sw) + 3rem); aspect-ratio: auto; margin-top: 2.4rem; overflow: hidden;
+    background: linear-gradient(to top, var(--side) 0 var(--sw), transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+  .stop__ill .scene { position: absolute; left: 2rem; bottom: var(--sw); width: auto; max-width: none; height: calc(var(--n) * var(--k)); aspect-ratio: var(--ar); }
+  .stop__txt, .stop--2 .stop__txt { order: 5; width: auto; margin-top: 2.4rem; font-size: max(1.6rem, 16px); }
+  .stop__q { order: 3; margin-top: 2rem; font-size: 2.2rem; }
+  .stop__q::before { display: block; margin: 0 0 1.4rem; }
+  .tags { order: 6; }
+  .tags li { font-size: 1.4rem; background: var(--pale); }
+  .steps, .stop--2 .steps { order: 7; display: block; }
+  .steps b { font-size: 1.7rem; }
+  .stop .more { order: 8; align-self: flex-start; }
+  /* 横に広い絵は、通り過ぎるように横へ流す */
+  .stop--2 .stop__ill .scene, .stop--3 .stop__ill .scene { left: 0; translate: calc(clamp(0, calc((var(--p, .5) - .2) / .6), 1) * (39rem - 100%)) 0; }
+  .stop--1 .stop__ill { --tx: .02; } .stop--2 .stop__ill { --tx: .7; } .stop--3 .stop__ill { --tx: .6; } .half--other .stop__ill { --tx: .08; }
+  .stop--1 .stop__ill .scene { left: auto; right: 1rem; }
+  .stop--4 { display: block; padding: 0; }
+  .half { width: auto; height: auto; display: flex; flex-direction: column; padding-top: 8rem; }
+
+  /* 私たちについて：上から順に、絵を左右に振って並べる */
+  .about { padding-top: 10rem; }
+  .about__hd { display: block; padding: 0 2rem; }
+  .about__q { margin-top: 2.8rem; font-size: 2.2rem; }
+  .ways { display: block; padding: 0 2rem; }
+  .way, .w2, .w3 { margin-top: 6rem; }
+  .way figure { height: 22rem; }
+  html.js:not(.rm) .way:not(.is-in) figure img { translate: -1.6rem 0; }
+  .w2 figure { margin-left: auto; }
+  .way figure::after, .w3 figure::after { left: -2rem; width: auto; right: -2rem; }
+  .way h3 { font-size: 2.2rem; }
+  .way__tx { grid-template-columns: 3.6rem 1fr; }
+  .way__n { font-size: 2.6rem; }
+  .way__tx > p:last-child { font-size: max(1.6rem, 16px); }
+  .co { display: block; margin: 6rem 2rem 0; }
+  .co .more { margin-top: 1.6rem; }
+
+  /* 実績 */
+  .works { margin-top: 10rem; padding: 8rem 0; }
+  .works__hd { display: block; padding: 0 2rem; }
+  .works__hd p { margin-top: 2rem; font-size: max(1.6rem, 16px); }
+  .cases { display: block; margin-top: 2rem; padding: 0 2rem; }
+  .cases li { margin-top: 12rem; }
+  .case__bd { left: 1.6rem; height: 9rem; }
+  .cases li:nth-child(3) .case__bd { height: 6.6rem; }
+  .case__bd::after { left: -1.6rem; width: calc(100% + 30rem); }
+  .cases h3 { font-size: 1.9rem; }
+  .works__end { margin-top: 4.8rem; padding: 0 2rem; }
+
+  /* セミナー */
+  .ev { padding-top: 10rem; }
+  .ev__top { display: flex; flex-direction: column; padding-top: 0; }
+  .ev__hd { position: static; width: auto; padding: 0 2rem; }
+  .ev__hd p { font-size: max(1.6rem, 16px); }
+  .ev__ill { order: 2; width: auto; height: 24rem; aspect-ratio: auto; margin: 2.4rem 0 0; overflow: hidden; }
+  .ev__ill img { position: absolute; left: 0; bottom: 0; width: auto; max-width: none; height: 22rem; aspect-ratio: var(--ar); object-fit: fill; translate: calc(clamp(0, calc((var(--p, .5) - .2) / .6), 1) * (39rem - 100%)) 0; }
+  .ev__in { padding: 4rem 2rem 0; }
+  .sched li { grid-template-columns: 8.4rem 1fr; column-gap: 1.6rem; padding: 2.8rem 0; }
+  .sched__m b { font-size: 3rem; }
+  .sched__m small { font-size: 1.2rem; letter-spacing: .04em; }
+  .sched h3 { font-size: 2rem; }
+  .sched__b > p:not(.sched__tags):not(.sched__meta) { font-size: max(1.6rem, 16px); }
+  .sched__go { grid-column: 1 / -1; margin-top: 2rem; }
+  .ev__empty { padding: 2.8rem 2.4rem; }
+  .past { display: block; margin-top: 5rem; }
+  .past ul { margin-top: 1.6rem; }
+  .past a { grid-template-columns: 11rem 1fr; row-gap: .2rem; font-size: max(1.5rem, 15px); }
+  .past b { grid-column: 1 / -1; }
+  .ev__in > .more { margin-left: 0; }
+  .ev__in > .note { margin: 2rem 0 0; }
+
+  /* お知らせ */
+  .news { display: block; padding: 10rem 2rem; }
+  .news__body { margin-top: 3.2rem; }
+  .col__ttl { font-size: 2.2rem; }
+  .col > p:last-child { font-size: max(1.6rem, 16px); }
+  .brief li a { grid-template-columns: 11rem 1fr; row-gap: .2rem; }
+  .brief b { grid-column: 1 / -1; }
+
+
+  /* お問い合わせ */
+  .contact { min-height: 0; padding: 8rem 0 0; display: flex; flex-direction: column; --gy: 0rem; }
+  .contact::after { display: none; }
+  .contact__in { width: auto; margin: 0; padding: 0 2rem; }
+  .contact__ttl { font-size: 3.6rem; }
+  .contact__lead { font-size: max(1.6rem, 16px); }
+  .routes { margin-top: 3.6rem; }
+  .routes a { padding: 2rem 4.4rem 2rem 0; }
+  .routes small { font-size: 1.3rem; }
+  .routes b { font-size: 2rem; }
+  .contact__ill { position: relative; right: auto; bottom: auto; order: 2; width: 100%; height: 26rem; aspect-ratio: auto; margin-top: 4rem; overflow: hidden; border-bottom: 2px solid var(--ink); }
+  .contact__ill img { position: absolute; right: 3rem; bottom: 0; width: auto; max-width: none; height: 24rem; aspect-ratio: var(--ar); object-fit: fill; translate: 0 0; }
+  .contact__ill::after { display: none; }
+
+  .ft { display: block; padding: 6rem 2rem 4rem; }
+  .ft__nav { grid-template-columns: 1fr 1fr; gap: 1.4rem 2rem; margin-top: 4rem; font-size: max(1.5rem, 15px); }
+  .ft__nav a { white-space: nowrap; }
+  .ft__note { margin-top: 4rem; }
+  .way figure::after, .w3 figure::after { left: -2rem; right: -2rem; width: auto; }
+  .case__bd { height: 10rem; } .cases li:nth-child(3) .case__bd { height: 7.6rem; }
+  .ev__top { padding-top: 0; }
+  .ev__hd { padding-top: 5rem; }
+  .ev__ill { background: none; }
+  .contact__ill { border-bottom: 0; background: none; height: 30rem; }
+  .contact__ill img { height: 28rem; }
+}
+
+/* ======================================================================
+   改訂2（ご意見への対応）
+   ・事業の階層：経営コンサルティングが主軸。事業承継・M&A支援と農業・地域活性化はその中の支援分野。行政書士事務所は別枠
+   ・通りは3か所（01 → 02 → 03）。行政書士事務所は通りのあとに別の枠で置く
+   ・説明文を太く・濃く、通行人は端で消えずに薄れて出入りする、印のリンクはすぐに移る
+   ====================================================================== */
+.fv__l, .stop__ill img, .dc, .walk__far img, .way figure img, .ev__ill img, .contact__ill img, .car, .office__ill img, .fvp { filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+/* 説明文：細く見えないよう、中くらいの太さと濃い色に */
+.stop__txt, .entry__lead, .way__tx > p:last-child, .works__hd p, .ev__hd p, .sched__b > p:not(.sched__tags):not(.sched__meta), .col > p:last-child, .office__txt, .about__q, .contact__lead { font-weight: 500; color: #24221f; }
+.stop__txt { font-size: 1.7rem; line-height: 1.95; }
+/* 通行人：端まで来ると、ぱっと消えずに薄れて出入りする */
+@keyframes ps { 0% { translate: var(--from) 0; opacity: 0; } 7% { opacity: 1; } 93% { opacity: 1; } 100% { translate: var(--to) 0; opacity: 0; } }
+/* FVの印：別枠（行政書士事務所）は紺の印 */
+.pin--sep i { background: var(--navy); font-size: 1.3rem; }
+.pin--sep i::before { border-color: var(--navy); }
+
+/* 入口：事業の構成（主軸 → 支援分野、別枠） */
+.tree { display: grid; grid-template-columns: 23rem 3.6rem 1fr; align-items: center; margin-top: 3rem; font-weight: 700; line-height: 1.5; }
+.tree a { display: block; padding: 1rem 1.6rem; border-radius: .8rem; background: rgba(255, 255, 255, .92); font-size: 1.6rem; letter-spacing: .04em; transition: translate .3s var(--ease), color .3s; }
+.tree a:hover { translate: 0 -.3rem; color: var(--shu); }
+.tree small { display: block; font-size: 1.2rem; letter-spacing: .12em; color: var(--shu); }
+.tree__main { grid-column: 1; grid-row: 1; box-shadow: inset 0 0 0 2px var(--navy); font-size: 1.8rem !important; }
+.tree__sub { grid-column: 3; grid-row: 1; display: grid; gap: 1rem; position: relative; }
+.tree__sub::before { content: ""; position: absolute; left: -1.8rem; top: 25%; bottom: 25%; width: 2px; background: var(--navy); }
+.tree__sub li { position: relative; }
+.tree__sub li::before { content: ""; position: absolute; left: -1.8rem; top: 50%; width: 1.8rem; height: 2px; background: var(--navy); }
+.tree::before { content: ""; grid-column: 2; grid-row: 1; height: 2px; margin-right: 1.8rem; background: var(--navy); }
+.tree__sep { grid-column: 1 / -1; grid-row: 2; justify-self: start; margin-top: 1.6rem; }
+.tree__sep small { color: var(--navy); }
+/* 01：この中の支援分野 */
+.branch { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: 1.8rem; font-size: 1.4rem; font-weight: 700; line-height: 1.6; }
+.branch > span { margin-right: .4rem; color: var(--sub); letter-spacing: .08em; }
+.branch a { padding: .3rem 1.2rem; border-radius: 99px; background: var(--navy); color: #fff; transition: background-color .3s; }
+.branch a::after { content: "→"; margin-left: .8rem; }
+.branch a:hover { background: var(--shu); }
+.stop--end { width: 96rem; }
+
+@media (min-width: 1024px) and (max-aspect-ratio: 219/100), (min-width: 1441px) and (min-height: 660px) {
+  html.js:not(.rm) .walk { height: 600vh; }
+  html.js:not(.rm) .route__sub { padding: .1rem .8rem; border: 1px solid rgba(255, 255, 255, .45); border-radius: .4rem; font-size: 1.15rem; color: #dfe4ee; letter-spacing: .1em; }
+  /* 印・道のりのリンクで移ったとき：場面を短く暗転させて切り替える */
+  html.js:not(.rm) .walk__stage.is-jump .walk__track, html.js:not(.rm) .walk__stage.is-jump .walk__far, html.js:not(.rm) .walk__stage.is-jump .walker--pc { animation: c-fade .5s var(--ease); }
+}
+html, html.js { scroll-behavior: auto; }
+
+/* ---------- 行政書士事務所（別事業）：通りのあとに、枠で囲んで分けて置く ---------- */
+.office { padding: 12rem 8rem 0; }
+.office__box { display: grid; grid-template-columns: 64rem 1fr; column-gap: 6rem; align-items: center; border: 2px solid var(--navy); border-radius: 1.2rem; overflow: hidden; }
+.office__ill { align-self: stretch; min-height: 42rem; overflow: hidden; background: linear-gradient(to top, var(--side) 0 2.6rem, transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+.office__ill > img { position: absolute; left: 50%; bottom: 2.6rem; translate: -50% 0; height: 34rem; width: auto; max-width: none; aspect-ratio: 859 / 714; }
+.office__tx { padding: 5rem 6rem 5rem 0; }
+.office__k { display: inline-block; padding: .2rem 1.2rem; background: var(--navy); color: #fff; font-size: 1.4rem; font-weight: 700; letter-spacing: .16em; }
+.office__ttl { margin-top: 1.6rem; font-size: 3.6rem; font-weight: 900; line-height: 1.4; letter-spacing: .04em; }
+.office__txt { margin-top: 1.6rem; font-size: 1.7rem; line-height: 1.95; }
+.office__tags { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.office__tags li { padding: .3rem 1.2rem; border-radius: 99px; background: var(--pale); font-size: 1.4rem; font-weight: 700; line-height: 1.7; }
+.office .more { margin-top: 2.4rem; }
+
+/* ---------- 私たちについて：空の下に3つの場面が1本の歩道に並ぶ。英字はスクロールで流れる ---------- */
+.about { position: relative; margin-top: 12rem; padding-top: 12rem; overflow: hidden; background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 40%, var(--sky3) 100%); }
+.about__sky { position: absolute; inset: 0 0 auto; height: 60rem; pointer-events: none; }
+.about__hd { position: relative; grid-template-columns: 8rem 40rem 1fr 8rem; }
+.about__brand { grid-column: 3; font-size: 4rem; font-weight: 900; line-height: 1.55; letter-spacing: .06em; color: var(--navy); }
+.about__brand .l { display: block; }
+.about__q { grid-column: 3; margin-top: 2.4rem; font-size: 1.9rem; line-height: 1.9; }
+.about__street { --fh: 28rem; --pt: 14rem; position: relative; margin-top: 2rem; padding-bottom: 2rem;
+  background: linear-gradient(180deg, transparent 0 calc(var(--pt) + var(--fh)), var(--side) 0 calc(var(--pt) + var(--fh) + 2.6rem), #fff 0); --k: calc(var(--fh) / 300); --gy: calc(100% - var(--pt) - var(--fh)); }
+.about .ways { position: relative; z-index: 1; grid-template-columns: repeat(3, 1fr); column-gap: 6rem; padding: var(--pt) 8rem 0; }
+.about .way, .about .w2, .about .w3 { margin-top: 0; position: relative; }
+.about .way figure { height: var(--fh); margin-inline: auto; }
+.about .way figure::after { display: none; }
+.way__en { position: absolute; left: 50%; top: calc(var(--pt) * -1 + 2rem); translate: calc(-50% + (.5 - var(--p, .5)) * var(--sp, 12rem)) 0; font-size: 7.4rem; font-weight: 900; line-height: 1; letter-spacing: .08em; color: rgba(255, 255, 255, .7); white-space: nowrap; pointer-events: none; }
+.w2 .way__en { --sp: -10rem; } .w3 .way__en { --sp: 16rem; }
+.about .way__tx { margin-top: 5.2rem; }
+.about .dc { bottom: calc(100% - var(--pt) - var(--fh)); height: calc(var(--n) * var(--k) * .62); z-index: 0; }
+.about .dc.tree { left: calc(33.3% - 2rem); }
+.about .dc.t2 { left: calc(66.6% - 1rem); }
+.about .dc.ps { height: calc(var(--n) * var(--k) * .5); }
+.about .co { margin: 0; padding: 9rem 8rem 12rem; background: #fff; border-top: 0; }
+.about .co::before { content: ""; display: block; border-top: 1px solid var(--rule); margin-bottom: 3rem; }
+.about .co { display: block; text-align: right; }
+.about .co__name { display: inline-block; margin-right: 4rem; }
+
+/* 実績：建物の絵はやめ、写真と文章だけに */
+.cases { margin-top: 8rem; }
+.case__ph { margin-top: 0; }
+/* 実績とセミナーの間に白い余白を空けない */
+.works { margin-top: 0; }
+.ev { padding-top: 0; }
+
+@media (max-width: 1023px) {
+  .tree { grid-template-columns: 1fr; margin-top: 2.4rem; }
+  .tree::before, .tree__sub::before { display: none; }
+  .tree__main, .tree__sub, .tree__sep { grid-column: 1; grid-row: auto; }
+  .tree__sub { margin: 1rem 0 0 2.4rem; }
+  .tree__sub li::before { left: -1.4rem; width: 1rem; }
+  .tree a { font-size: max(1.6rem, 16px); box-shadow: inset 0 0 0 1px var(--rule); }
+  .tree__main { box-shadow: inset 0 0 0 2px var(--navy); }
+  .branch { order: 7; margin-inline: 2rem; }
+  .office { padding: 10rem 2rem 0; }
+  .office__box { display: block; }
+  .office__ill { min-height: 0; height: 26rem; }
+  .office__ill > img { height: 21rem; }
+  .office__tx { padding: 3rem 2.4rem 3.6rem; }
+  .office__ttl { font-size: 2.6rem; }
+  .office__txt { font-size: max(1.6rem, 16px); }
+  .about { margin-top: 10rem; padding-top: 8rem; }
+  .about__hd { padding: 0 2rem; }
+  .about__brand { font-size: 2.6rem; }
+  .about__q { font-size: max(1.6rem, 16px); }
+  .about__street { --pt: 0rem; --fh: 22rem; margin-top: 4rem; background: linear-gradient(180deg, transparent 0 6rem, #fff 0); }
+  .about .ways { display: block; padding: 0 2rem; }
+  .about .way + .way { margin-top: 5rem; }
+  .about .way figure { width: 100%; height: calc(var(--fh) + 2.6rem); padding-bottom: 2.6rem; aspect-ratio: auto; background: linear-gradient(to top, var(--side) 0 2.6rem, transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+  .about .way figure img { height: 100%; }
+  .way__en { top: 1.2rem; font-size: 4.4rem; translate: -50% 0; z-index: 2; }
+  .about .way figure { position: relative; }
+  .about .way__tx { margin-top: 2.4rem; }
+  .about .co { padding: 6rem 2rem 8rem; text-align: left; }
+  .about .co__name { display: block; margin: 0; }
+  .cases { margin-top: 4rem; }
+  .cases li { margin-top: 6rem; }
+  .works { margin-top: 0; }
+  .ev { padding-top: 0; }
+  .ev__hd { padding-top: 6rem; }
+}
+
+/* ---------- 改訂2：新しい絵（瓦屋根をやめた町・店・集会所、お問い合わせの景色） ---------- */
+.stop--1 .stop__ill { --ar: 923 / 630; --n: 613; }   /* 今の建物の食品店：大人 190px */
+.ev__ill { --ar: 1377 / 440; }
+/* 歩く人と車：町の絵と同じ縮尺（大人＝絵の高さの約4.3%）。端では薄れて出入りする */
+.lane { position: absolute; left: 0; right: 0; height: 4.3%; pointer-events: none; }
+.fv__box .lane { translate: 0 calc(var(--p) * 6rem); }
+.fv__box .lane--walk { bottom: 10.6%; }
+.fv__box .lane--far { bottom: 5.6%; }
+.fv__box .lane--near { bottom: 1.4%; z-index: 2; }
+.fvp, .fvc { position: absolute; left: 0; bottom: 0; height: calc(100% * var(--h) / 190); width: auto; max-width: none; scale: var(--f, 1) 1; animation: lane var(--dur) linear var(--dl) infinite; }
+.fvp { animation: lane var(--dur) linear var(--dl) infinite, bob .5s ease-in-out infinite alternate; }
+.rev { --f: -1; animation-name: lane-r; }
+.fvp.rev { animation-name: lane-r, bob; }
+@keyframes lane { 0% { left: -6%; opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } 100% { left: 102%; opacity: 0; } }
+@keyframes lane-r { 0% { left: 102%; opacity: 0; } 4% { opacity: 1; } 96% { opacity: 1; } 100% { left: -6%; opacity: 0; } }
+html.js:not(.rm):not(.is-repeat) .lane { animation: c-rise 1.4s var(--ease) backwards .2s; }
+
+/* お知らせ：最初の記事はサムネイル付きで大きく */
+.col { display: grid; grid-template-columns: 34rem 1fr; column-gap: 4rem; align-items: start; }
+.col__th { aspect-ratio: 3 / 2; overflow: hidden; border-radius: .6rem; }
+.col__th img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
+.col:hover .col__th img { scale: 1.04; }
+
+/* お問い合わせ：FVと同じく、空と町の景色の中に窓口の案内を置く */
+.contact { min-height: 0; padding: 0; border-top: 0; overflow: hidden; background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 45%, var(--sky3) 100%); }
+.contact::after { display: none; }
+.contact__sky { position: absolute; inset: 0; pointer-events: none; }
+.contact__box { position: relative; width: 112%; aspect-ratio: 1536 / 1024; }
+.contact__scene { position: absolute; inset: 0; width: 100%; height: 100%; translate: 0 calc((1 - var(--p, 1)) * 4rem); }
+.contact__box .lane--walk { bottom: 10.8%; height: 7%; }
+.contact__box .lane--near { bottom: 5.6%; height: 7%; }
+.contact__in { position: absolute; z-index: 3; top: 9rem; left: 8rem; width: 56rem; margin: 0; padding: 4.8rem 4.8rem 4rem; border-radius: 1.6rem; background: rgba(255, 255, 255, .95); }
+.contact__ttl { font-size: 5rem; }
+.contact .routes { background: none; }
+
+@media (max-width: 1023px) {
+  .fv__box .lane--walk { bottom: 10.6%; }
+  .col { display: block; }
+  .col__th { margin-bottom: 2rem; }
+  .contact { display: flex; flex-direction: column; padding-top: 6rem; }
+  .contact__in { position: relative; top: auto; left: auto; order: 1; width: auto; margin: 0 2rem; padding: 3.2rem 2.4rem; }
+  .contact__ttl { font-size: 3.4rem; }
+  .contact__box { order: 2; width: 80rem; margin: -20rem 0 0 calc(50% - 48rem); }
+}
+.contact__box .lane--far { bottom: 7.4%; height: 7%; }
+.contact__box .lane--near { bottom: 4.6%; z-index: 1; }
+
+/* ======================================================================
+   改訂3（3回目のご意見への対応）
+   ====================================================================== */
+:root { --lawn: #cfe4b2; --lawn2: #c2dca1; --gold: #7d5f32; }
+.office__ill img, .flow .dc, .works .dc { filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+
+/* 行政書士事務所：枠で囲まず、空と歩道の景色の中に置く（通りの続き） */
+.office { --gy: 8.6rem; --k: calc(44rem / 714); position: relative; overflow: hidden; display: grid; grid-template-columns: 8rem 54rem 1fr 8rem; align-items: end; min-height: 72rem; padding: 12rem 0 0;
+  background: linear-gradient(to top, var(--road) 0 6rem, var(--side) 0 var(--gy), transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+.office__sky { position: absolute; inset: 0; pointer-events: none; }
+.office__box { display: contents; }
+.office__tx { grid-column: 2; position: relative; z-index: 2; align-self: center; padding: 0 0 calc(var(--gy) + 4rem); }
+.office__k { display: block; padding: 0; background: none; color: var(--navy); font-size: 1.5rem; font-weight: 700; letter-spacing: .14em; }
+.office__ttl { margin-top: 1.2rem; font-size: 4.4rem; line-height: 1.35; }
+.office__tags li { background: rgba(255, 255, 255, .85); }
+.office__ill { grid-column: 3; justify-self: center; position: relative; z-index: 1; height: 44rem; min-height: 0; aspect-ratio: 859 / 714; margin-bottom: var(--gy); overflow: visible; background: none; align-self: end; }
+.office__ill .scene { position: absolute; inset: 0; width: 100%; height: 100%; translate: none; }
+.office .dc { bottom: var(--gy); height: calc(var(--n) * var(--k)); margin-left: var(--l, 0); z-index: 1; }
+.office .dc.ps { z-index: 2; }
+
+/* 私たちについて：上は社名の意味（ブランドコンセプト）、下は仕事の進め方（3つの場面） */
+.about { margin-top: 0; padding-top: 14rem; background: var(--grain), linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 45%, var(--sky3) 100%); }
+.about__sky { height: 100%; }
+.about__hd { grid-template-columns: 8rem 40rem 1fr 8rem; }
+.about__brand { grid-column: 3; font-size: inherit; font-weight: inherit; color: inherit; letter-spacing: inherit; line-height: inherit; }
+.about__lead { font-size: 3.2rem; font-weight: 900; line-height: 1.65; letter-spacing: .06em; color: var(--navy); }
+.about__lbl { margin-top: 4.8rem; font-size: 1.5rem; font-weight: 700; letter-spacing: .14em; color: var(--navy); }
+.mean { margin-top: 1.4rem; padding: 1.2rem 4rem; border-radius: 1.6rem; background: rgba(255, 255, 255, .88); }
+.mean__r { display: grid; grid-template-columns: 22rem 1fr; align-items: baseline; padding: 1.8rem 0; transition: opacity .9s var(--ease), translate .9s var(--ease); }
+.mean__r + .mean__r { border-top: 1px solid rgba(44, 53, 80, .14); }
+.mean__r:nth-child(2) { transition-delay: .12s; } .mean__r:nth-child(3) { transition-delay: .24s; }
+html.js:not(.rm) .mean__r:not(.is-in) { opacity: 0; translate: 0 1.6rem; }
+.mean dt { font-family: "Cormorant Garamond", "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 5.6rem; line-height: 1; letter-spacing: .01em; color: var(--gold); }
+.mean dd { font-size: 2.2rem; font-weight: 700; line-height: 1.6; letter-spacing: .08em; }
+
+.flow { position: relative; margin-top: 14rem; --fh: 26rem; --k: calc(var(--fh) / 300); }
+.flow__hd { display: grid; grid-template-columns: 8rem 40rem 1fr 8rem; align-items: baseline; }
+.flow__ttl { grid-column: 2; font-size: 3.2rem; font-weight: 900; letter-spacing: .06em; }
+.flow__q { grid-column: 3; font-size: 1.9rem; font-weight: 500; color: #24221f; }
+.flow__st { position: relative; background: linear-gradient(180deg, transparent 0 calc(6rem + var(--fh)), var(--side) 0 calc(6rem + var(--fh) + 2.6rem), transparent 0), linear-gradient(180deg, transparent calc(6rem + var(--fh) + 2.6rem), var(--lawn) 0); }
+.about .ways { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 6rem; padding: 6rem 8rem 0; }
+.about .way figure { height: var(--fh); margin-inline: auto; }
+.about .way figure::after { display: none; }
+.about .way__tx { position: relative; display: block; margin-top: 7rem; padding: 4.4rem 3.2rem 3.2rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 1.2rem 3rem rgba(52, 82, 34, .12); }
+.about .way:not(:last-child) .way__tx::after { content: ""; position: absolute; right: -4.4rem; top: 50%; width: 2.4rem; height: 2.4rem; border-top: 3px solid var(--navy); border-right: 3px solid var(--navy); rotate: 45deg; translate: 0 -50%; }
+.way__n { position: absolute; left: 3.2rem; top: 0; translate: 0 -50%; display: grid; place-content: center; width: 7.2rem; height: 7.2rem; border-radius: 50%; background: var(--navy); color: #fff; font-size: 3rem; font-weight: 900; line-height: 1; text-align: center; }
+.way__n span { display: block; margin-bottom: .3rem; font-size: 1.1rem; letter-spacing: .14em; font-weight: 700; }
+.way h4 { font-size: 2.4rem; font-weight: 900; line-height: 1.5; letter-spacing: .04em; }
+.way__tx > p:last-child { margin-top: 1.2rem; }
+.flow .dc { top: calc(6rem + var(--fh)); bottom: auto; translate: 0 -100%; height: calc(var(--n) * var(--k) * .62); margin-left: 0; }
+.flow .dc.tree { left: calc(33.3% - 1rem); } .flow .dc.t2 { left: calc(66.6% - 2rem); }
+.about .co { display: block; margin: 0; padding: 7rem 8rem 0; border: 0; text-align: right; background: none; }
+.about .co::before { display: none; }
+
+/* 実績・事例：芝生の続き。小道に沿ってカードを置く */
+.works { position: relative; overflow: hidden; margin-top: 0; padding: 10rem 0 26rem; background: var(--grain), var(--lawn); }
+.works__path { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.works__path path { fill: none; stroke: var(--side); stroke-width: 64; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.works .dc { top: var(--t); left: var(--l); bottom: auto; margin-left: 0; translate: 0 -100%; height: calc(var(--n) * .052rem); z-index: 0; }
+.works__hd { position: relative; z-index: 1; }
+.works__tag { background: rgba(255, 255, 255, .7); }
+.cases { position: relative; z-index: 1; margin-top: 8rem; column-gap: 6rem; align-items: start; }
+.cases a { padding: 1.4rem 1.4rem 3rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 1.4rem 3.6rem rgba(52, 82, 34, .16); rotate: var(--r, 0deg); transition: rotate .5s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease); }
+.cases li:nth-child(1) { --r: -1.6deg; } .cases li:nth-child(2) { --r: 1.2deg; margin-top: 9rem; } .cases li:nth-child(3) { --r: -.8deg; margin-top: 3rem; }
+.cases a:hover { rotate: 0deg; translate: 0 -.8rem; box-shadow: 0 2rem 4.4rem rgba(52, 82, 34, .22); }
+.case__ph { border-radius: 1rem; }
+.case__tx { position: static; padding: 0 1.2rem; }
+.case__no { position: absolute; left: -1.8rem; top: -1.8rem; z-index: 1; display: grid; place-items: center; width: 6.4rem; height: 6.4rem; border-radius: 50%; background: var(--shu); color: #fff; font-size: 2.4rem; }
+.case__cat { grid-column: 1 / -1; justify-self: start; padding: .2rem 1.2rem; border-radius: 99px; background: var(--pale); font-size: 1.3rem; }
+.works__end { position: relative; z-index: 1; margin-top: 8rem; text-align: center; }
+/* 芝生の端（丘の形）から、セミナーの空へ */
+.works::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 12rem; background: var(--grain), var(--sky1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62C14 30 30 30 44 58S76 86 100 40V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V62C14 30 30 30 44 58S76 86 100 40V100Z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.ev__top { padding-top: 16rem; }
+
+/* セミナー：集会所の前の広場（歩道の色）にカードを並べる */
+.ev__in { padding: 6rem 8rem 12rem; background: var(--grain), var(--side); }
+.ev__ill::after { display: none; }
+.sched { display: grid; gap: 2rem; border-top: 0; }
+.sched li { padding: 3.2rem 4rem; border: 0; border-radius: 1.6rem; background: #fff; }
+.sched__m b { color: var(--navy); }
+.ev__empty { border-radius: 1.6rem; background: #fff; }
+.past a, .past li:first-child a { border-color: rgba(35, 33, 31, .14); }
+
+/* お問い合わせ：空の余白を詰め、案内の枠を低くする */
+.contact__box { margin-top: -15%; }
+.contact__in { top: 7rem; padding: 4rem 4.4rem 3.2rem; }
+.contact__ttl { font-size: 4.4rem; line-height: 1.3; }
+.contact__ttl br { display: none; }
+.contact__lead { margin-top: 1.6rem; font-size: 1.7rem; line-height: 1.8; }
+.contact .routes { margin-top: 2.4rem; }
+.contact .routes a { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+
+@media (max-width: 1023px) {
+  .office { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 8rem 0 0; --gy: 6.6rem; --k: calc(24rem / 714); background: linear-gradient(to top, var(--road) 0 4rem, var(--side) 0 var(--gy), transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+  .office__tx { padding: 0 2rem; }
+  .office__ttl { font-size: 3rem; }
+  .office__ill { align-self: center; height: 24rem; margin: 4rem 0 var(--gy); }
+  .about { padding-top: 8rem; }
+  .about__lead { font-size: 2.2rem; margin-top: 2.4rem; }
+  .about__lbl { margin-top: 3.2rem; }
+  .mean { padding: .4rem 2rem; }
+  .mean__r { grid-template-columns: 1fr; padding: 1.6rem 0; }
+  .mean dt { font-size: 4.4rem; }
+  .mean dd { margin-top: .6rem; font-size: 1.8rem; }
+  .flow { margin-top: 8rem; }
+  .flow__hd { display: block; padding: 0 2rem; }
+  .flow__ttl { font-size: 2.6rem; }
+  .flow__q { margin-top: 1.2rem; font-size: max(1.6rem, 16px); }
+  .flow__st { margin-top: 3rem; background: var(--grain), var(--lawn); padding-bottom: 2rem; }
+  .about .ways { display: block; padding: 0 2rem; }
+  .about .way + .way { margin-top: 4rem; }
+  .about .way figure { width: auto; margin: 0 -2rem; height: calc(var(--fh) + 2.6rem); }
+  .about .way__tx { margin-top: 4.8rem; padding: 4.4rem 2.4rem 2.6rem; }
+  .about .way:not(:last-child) .way__tx::after { right: auto; left: 50%; top: auto; bottom: -3.4rem; rotate: 135deg; translate: -50% 0; width: 1.8rem; height: 1.8rem; }
+  .way__n { left: 2.4rem; width: 6.4rem; height: 6.4rem; font-size: 2.6rem; }
+  .way h4 { font-size: 2.2rem; }
+  .about .co { padding: 4rem 2rem 2rem; text-align: left; }
+  .works { padding: 6rem 0 16rem; }
+  .works__path { display: none; }
+  .cases { margin-top: 4rem; }
+  .cases li, .cases li:nth-child(2), .cases li:nth-child(3) { margin-top: 5rem; }
+  .case__no { left: -1rem; top: -1.4rem; width: 5.2rem; height: 5.2rem; font-size: 2rem; }
+  .works::after { height: 6rem; }
+  .ev__top { padding-top: 8rem; }
+  .ev__in { padding: 4rem 2rem 8rem; }
+  .sched li { padding: 2.4rem 2rem; }
+  .contact__box { margin-top: -20rem; }
+  .contact__in { top: auto; padding: 3.2rem 2.4rem; }
+  .contact__ttl { font-size: 3.2rem; }
+  .contact__ttl br { display: inline; }
+}
+/* 改訂3の調整 */
+.flow .dc, .works .dc, .office .dc { margin-top: 0; }
+.about { padding-bottom: 0; }
+.flow__st { background: var(--grain), linear-gradient(180deg, transparent 0 calc(6rem + var(--fh)), var(--side) 0 calc(6rem + var(--fh) + 2.6rem), var(--lawn) 0); }
+.about .co { padding-bottom: 2rem; background: var(--grain), var(--lawn); }
+.works { padding-bottom: 18rem; }
+:root { --plaza: #e4e9ec; }
+.ev__top { background: linear-gradient(to top, var(--plaza) 0 2rem, transparent 0), var(--grain), linear-gradient(180deg, var(--sky1), var(--sky2) 60%, var(--sky3)); }
+.ev__in { background: var(--grain), var(--plaza); }
+.sched__go { border-radius: 99px; }
+@media (max-width: 1023px) {
+  .flow__st { background: var(--grain), var(--lawn); }
+  .about .co { padding-bottom: 2rem; }
+  .works { padding-bottom: 12rem; }
+}
+@media (max-width: 1023px) {
+  .office .dc.tree, .flow .dc, .works .dc { display: none; }
+  .flow { --fh: 20rem; }
+  .office .dc.ps { display: none; }
+}
+
+/* 建物の中の人：人のいない建物の上に人物を重ね、姿勢A・Bを数秒ごとに切り替える */
+.scene { position: relative; }
+.pps { position: absolute; inset: 0; pointer-events: none; }
+.pp { position: absolute; display: block; }
+.pp img { display: block; width: 100%; height: auto; }
+.pp img + img { position: absolute; left: 50%; bottom: 0; width: var(--bw); max-width: none; translate: -50% 0; opacity: 0; }
+.scene img { filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+
+/* ======================================================================
+   改訂4（4回目のご意見への対応）
+   ====================================================================== */
+/* FV：手前の木と茂みの層をやめ、町を下げて空を広くする */
+.fv { --p: 0; }
+.fv__box { --down: 7.5%; }
+.fv__box .lane--near { display: none; }
+.fv__box .lane--far { bottom: 7.4%; }
+/* キャッチ：文字のまわりを白く光らせて読みやすくし、文字の中を光の帯がゆっくり横切る */
+.fv__h { filter: drop-shadow(0 0 .06em #fff) drop-shadow(0 0 .1em #fff) drop-shadow(0 0 .32em rgba(255, 255, 255, .85)); }
+.fv__h .l { color: var(--navy); }
+/* 行政書士事務所の印：書類の形 */
+.pin--sep i svg { width: 1.8rem; height: 1.8rem; }
+.fv__fly, .fv__veil { display: none; }
+
+/* スクロールで町に入っていく（PC・動きありのとき）：FVを固定し、町がぼけながら近づく。雲の中を抜けて、空の色に変わったところで「事業紹介」へ */
+@media (min-width: 1024px) and (max-aspect-ratio: 219/100), (min-width: 1441px) and (min-height: 660px) {
+  html.js:not(.rm) .fvz::after { content: ""; display: block; height: 85vh; }
+  html.js:not(.rm) .fvz { position: relative; z-index: 3; }
+  html.js:not(.rm) .fv { position: sticky; top: var(--hd); --p: inherit; opacity: calc(1 - max(0, var(--p) - .72) * 3.6); }
+  html.js:not(.rm) .fvz[data-stage="8"] .fv, html.js:not(.rm) .fvz[data-stage="9"] .fv { pointer-events: none; }
+  /* 事業紹介の通りを、FVの後ろで先に固定しておく（空の色になったところでFVが消え、通りが現れる） */
+  html.js:not(.rm) .walk { position: relative; z-index: 1; margin-top: calc((100vh - var(--hd)) * -1 - 18vh); }
+  html.js:not(.rm) .fv__in { translate: 0 calc(var(--p) * -16rem); opacity: calc(1 - var(--p) * 4); filter: blur(calc(var(--p) * 12px)); }
+  html.js:not(.rm) .fv__far, html.js:not(.rm) .fv__town, html.js:not(.rm) .fv__box .lane, html.js:not(.rm) .pins { translate: none; }
+  html.js:not(.rm) .fv__box { transform-origin: 50% 76%; scale: calc(1 + var(--p) * 1.6 + var(--p) * var(--p) * 2); filter: blur(calc(max(0, var(--p) - .08) * 22px)); opacity: calc(1 - max(0, var(--p) - .4) * 3.4); will-change: scale, filter; }
+  html.js:not(.rm) .pins { opacity: calc(1 - var(--p) * 6); }
+  html.js:not(.rm) .fv__fly { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+  html.js:not(.rm) .fly { position: absolute; left: 50%; top: 56%; width: 64rem; height: 26rem; filter: blur(3px); opacity: clamp(0, calc((var(--p) - .1) * 4), .92);
+    translate: calc(-50% + var(--p) * var(--p) * var(--fx)) calc(-50% + var(--p) * var(--p) * var(--fy)); scale: calc(.2 + var(--p) * var(--p) * 3.6); }
+  html.js:not(.rm) .fly--1 { --fx: -110rem; --fy: -46rem; } html.js:not(.rm) .fly--2 { --fx: 120rem; --fy: -40rem; width: 50rem; }
+  html.js:not(.rm) .fly--3 { --fx: -100rem; --fy: 52rem; width: 56rem; } html.js:not(.rm) .fly--4 { --fx: 110rem; --fy: 60rem; }
+  html.js:not(.rm) .fv__veil { display: block; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: var(--grain), var(--sky1); opacity: clamp(0, calc((var(--p) - .36) * 3), 1); }
+  /* 町に入ったあと、事業紹介の文字が下から現れる */
+  html.js:not(.rm) .entry .stop__tx { transition: opacity 1s var(--ease), translate 1s var(--ease); }
+  html.js:not(.rm) .entry .stop__tx:not(.is-in) { opacity: 0; translate: 0 4rem; }
+}
+
+/* 事業01：画面の高さが低いときも、文字が歩道にかからないように */
+.stop--1 .stop__tx { width: 60rem; }
+@media (min-width: 1024px) and (max-height: 860px) {
+  html.js:not(.rm) .stop__tx { top: 3.2rem; }
+  html.js:not(.rm) .stop__ttl { font-size: 3.6rem; margin-top: .8rem; }
+  html.js:not(.rm) .stop__lead { margin-top: 1rem; font-size: 1.8rem; line-height: 1.6; }
+  html.js:not(.rm) .stop__tx > .stop__txt { margin-top: 1.2rem; line-height: 1.85; }
+  html.js:not(.rm) .stop .tags, html.js:not(.rm) .stop .branch { margin-top: 1.2rem; }
+  html.js:not(.rm) .stop .more { margin-top: 1.2rem; }
+}
+
+/* 建物の中の人：姿勢を「ふわっと」切り替える（Bが重なってから、Aが消える）。あわせて、ゆっくり呼吸するように上下させる */
+html:not(.rm) .pp { transform-origin: 50% 100%; animation: breathe 2.8s ease-in-out var(--pl) infinite alternate; }
+html:not(.rm) .pp img:first-child { animation: pa var(--pd) ease-in-out var(--pl) infinite; }
+html:not(.rm) .pp img + img { animation: pb var(--pd) ease-in-out var(--pl) infinite; }
+@keyframes pa { 0%, 50% { opacity: 1; } 58%, 86% { opacity: 0; } 93%, 100% { opacity: 1; } }
+@keyframes pb { 0%, 41% { opacity: 0; } 49%, 93% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes breathe { from { scale: 1 1; } to { scale: 1.006 1.018; } }
+
+/* 仕事の進め方：3つの枠の高さをそろえる */
+.about .ways { align-items: stretch; }
+.about .way { display: flex; flex-direction: column; }
+.about .way__tx { flex: 1; }
+
+/* 実績・事例：写真は旧サイトの実績写真。年月を添える */
+.case__date { grid-column: 1 / -1; margin-top: .6rem; font-size: 1.4rem; font-weight: 700; color: var(--sub); letter-spacing: .06em; }
+
+/* ======================================================================
+   改訂5（5回目のご意見への対応）
+   ====================================================================== */
+/* キャッチ：文字が1文字ずつ現れ、そろったら、やわらかい光が文字の上をゆっくり行き来する（参考：興栄コンサルタント） */
+html.js:not(.rm) .fv__h .l { position: relative; }
+html.js:not(.rm) .fv__h .ch { display: inline-block; }
+html.js:not(.rm):not(.is-repeat) .fv__h .l { animation: none; }
+html.js:not(.rm):not(.is-repeat) .fv__h .ch { animation: ch-in 1.1s var(--ease) backwards; animation-delay: calc(.5s + var(--i) * .08s); }
+@keyframes ch-in { from { opacity: 0; translate: 0 .3em; filter: blur(8px); } }
+html.js:not(.rm) .fv__h .l::after { content: attr(data-t); position: absolute; inset: 0; pointer-events: none; color: transparent;
+  background-image: radial-gradient(closest-side, #ffe58c, rgba(255, 222, 120, .7) 45%, rgba(255, 222, 120, 0)); background-repeat: no-repeat; background-size: 3.2em 2.4em; background-position: -4em 50%;
+  -webkit-background-clip: text; background-clip: text; animation: c-fade 1.2s ease 3s backwards, spot 9s ease-in-out 3s infinite alternate; }
+html.js:not(.rm) .fv__h .l:nth-child(2)::after { animation-delay: 3.6s, 3.6s; animation-direction: normal, alternate-reverse; }
+@keyframes spot { from { background-position: -4em 50%; } to { background-position: calc(100% + 4em) 50%; } }
+
+/* 見出し：1文字ずつ、下から順にゆっくりせり上がって現れる（色は青みから文字色へ）。参考：サン防災 */
+html.js:not(.rm) [data-split]:not(.fv__h) .ch { display: inline-block; clip-path: inset(-20% -20% -30% -20%); transition: translate 1s var(--ease), clip-path 1s var(--ease), color 1.6s ease; transition-delay: calc(var(--i) * .06s); }
+html.js:not(.rm) [data-split]:not(.fv__h):not(.is-in) .ch { translate: 0 .7em; clip-path: inset(-20% -20% 100% -20%); color: #7d9bd6; }
+
+/* 通りの終わり：03のあと、景色がぼけて空の色に変わり、そのまま行政書士事務所の空へつながる */
+@media (min-width: 1024px) and (max-aspect-ratio: 219/100), (min-width: 1441px) and (min-height: 660px) {
+  html.js:not(.rm) .walk__track, html.js:not(.rm) .walk__far, html.js:not(.rm) .walk__ground, html.js:not(.rm) .walker--pc { filter: blur(calc(var(--q, 0) * 14px)); }
+  html.js:not(.rm) .route { opacity: calc(1 - var(--q, 0) * 4); }
+  html.js:not(.rm) .walk__stage::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: var(--grain), var(--sky1); opacity: clamp(0, calc((var(--q, 0) - .12) * 2.6), 1); }
+  /* 03のあと、ぼかしが空の色になりきる前から行政書士事務所を下から重ね、空だけの区間をなくす */
+  html.js:not(.rm) .walk + .office, html.js:not(.rm) .office { position: relative; z-index: 7; margin-top: -60vh; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22vh); mask-image: linear-gradient(180deg, transparent 0, #000 22vh); }
+}
+/* 行政書士事務所：空から、建物が下からせり上がり、文章が現れる */
+html.js:not(.rm) .office__ill { translate: 0 calc((1 - min(1, var(--p, 1) * 2.6)) * 10rem); opacity: min(1, calc(var(--p, 1) * 3)); }
+html.js:not(.rm) .office__tx { transition: opacity 1s var(--ease), translate 1s var(--ease); }
+html.js:not(.rm) .office__tx:not(.is-in) { opacity: 0; translate: 0 3rem; }
+
+/* 仕事の進め方：芝生の丘を上る道に沿って、STEPの看板を立てる（参考：サン防災の製品紹介） */
+.flow .ways, .about .ways { list-style: none; }
+@media (min-width: 1024px) {
+  .flow__st { position: relative; height: 82rem; max-width: 144rem; margin: 2rem auto 0; background: none; overflow: visible; }
+  .flow__city { position: absolute; left: -40rem; right: -40rem; top: 18rem; height: 24rem; display: flex; pointer-events: none; opacity: .9; }
+  .flow__city img { height: 100%; width: auto; max-width: none; margin-right: -2px; filter: saturate(1.1); }
+  .flow__city img.flip { scale: -1 1; }
+  .flow__road { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  /* 地面：ほぼ平らな芝生。下の「代表あいさつ」の芝生と同じざらつきにして、境目を見せない */
+  .flow__ground { position: absolute; left: -24rem; right: -24rem; top: 40rem; bottom: 0; border-radius: 50% 50% 0 0 / 2.4rem 2.4rem 0 0; background: var(--grain), var(--lawn); pointer-events: none; }
+  .flow__road path { fill: none; stroke-linecap: butt; }
+  .flow__road .r1 { stroke: #d9cfba; stroke-width: 150; }
+  .flow__road .r2 { stroke: var(--side); stroke-width: 136; }
+  .flow__road .r3 { stroke: #fff; stroke-width: 4; stroke-dasharray: 34 30; opacity: .8; }
+  .ftr { position: absolute; left: calc(var(--l) * 1rem); top: calc(var(--t) * 1rem); height: calc(var(--n) * .062rem); width: auto; translate: -50% -100%; transform-origin: 50% 100%; filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+  /* 道を行き来する人（看板の人物より奥を歩く） */
+  .fw { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; animation: road 70s linear -12s infinite; }
+  .fw img { display: block; height: calc(var(--n) * .088rem); width: auto; max-width: none; translate: -50% -100%; filter: saturate(1.2) brightness(1.04) contrast(1.04); animation: bob .5s ease-in-out infinite alternate; }
+  .fw--b { animation: road-r 84s linear -40s infinite; }
+  /* 歩く人の絵の向き：P02-01（作業着）は左向き→右へ歩くので反転。P02-03（女性）は右向き→左へ歩くので反転 */
+  .fw--a img, .fw--b img { scale: -1 1; }
+  @keyframes road { 0% { translate: -60rem 57rem; } 50% { translate: 72rem 55rem; } 100% { translate: 204rem 57rem; } }
+  @keyframes road-r { 0% { translate: 204rem 51rem; } 50% { translate: 72rem 49rem; } 100% { translate: -60rem 51rem; } }
+  html.rm .fw { display: none; }
+  /* 看板と人物：--x・--y は柱の根元（rem） */
+  .flow .ways, .about .ways { display: block; position: absolute; inset: 0; padding: 0; }
+  .about .way { position: absolute; left: calc(var(--x) * 1rem); top: calc(var(--y) * 1rem); width: 0; height: 0; margin: 0; z-index: 2; }
+  .about .way::before { content: ""; position: absolute; left: -.6rem; bottom: 0; width: 1.2rem; height: 24rem; border-radius: .6rem .6rem 0 0; background: linear-gradient(90deg, #8e97ad, #c3c9d6 45%, #8e97ad); }
+  .about .way::after { content: ""; position: absolute; left: -2.2rem; bottom: -.8rem; width: 4.4rem; height: 1.6rem; border-radius: 50%; background: rgba(60, 70, 40, .18); z-index: -1; }
+  .about .way figure { position: absolute; right: 1.4rem; bottom: -1.4rem; height: 22rem; width: auto; aspect-ratio: auto; margin: 0; z-index: 2; }
+  .about .way figure img { height: 100%; width: auto; max-width: none; }
+  .about .way__tx { position: absolute; left: -16rem; bottom: 23rem; width: 32rem; margin: 0; padding: 4.6rem 2.8rem 2.8rem; border-radius: 2.4rem; background: #fff; border: .4rem solid var(--navy); box-shadow: 0 1.2rem 0 rgba(44, 53, 80, .14); flex: none; transform-origin: 50% 100%; }
+  .about .way:not(:last-child) .way__tx::after { display: none; }
+  .about .way__tx h4 { font-size: 2.3rem; }
+  .about .way__tx > p:last-child { font-size: 1.6rem; line-height: 1.8; }
+  .way__n { left: 50%; translate: -50% -50%; }
+  /* 看板が順に立ち上がる */
+  html.js:not(.rm) .about .way .way__tx { transition: scale .8s cubic-bezier(.3, 1.5, .5, 1), opacity .5s; }
+  html.js:not(.rm) .about .way:not(.is-in) .way__tx { scale: .4; opacity: 0; }
+  html.js:not(.rm) .about .w2 .way__tx { transition-delay: .25s; } html.js:not(.rm) .about .w3 .way__tx { transition-delay: .5s; }
+  .about .co { position: relative; z-index: 2; margin-top: 0; background: var(--grain), var(--lawn); }
+}
+@media (max-width: 1023px) {
+  .flow__city, .flow__ground, .flow__road, .ftr, .fw { display: none; }
+  .about .way__tx { border: .3rem solid var(--navy); border-radius: 2rem; }
+  .about .way figure { height: 20rem; padding-bottom: 2.2rem; background: linear-gradient(to top, var(--side) 0 2.2rem, transparent 0); display: flex; justify-content: center; }
+  .about .way figure img { height: 100%; width: auto; }
+}
+
+/* ===== 改訂6 ===== */
+/* セミナー・イベント：集会所の後ろに町並み、横に木を置き、地面に立っているように */
+.ev__top { overflow: hidden; }
+.ev__town { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.ev__city { position: absolute; left: -20rem; right: -20rem; bottom: 2rem; height: 22rem; display: flex; opacity: .9; }
+.ev__city img { height: 100%; width: auto; max-width: none; margin-right: -2px; filter: saturate(1.1); }
+.ev__city img.flip { scale: -1 1; }
+.etr { position: absolute; left: calc(var(--l) * 1rem); bottom: 1.6rem; height: calc(var(--n) * .062rem); width: auto; translate: -50% 0; transform-origin: 50% 100%; filter: saturate(1.2) brightness(1.04) contrast(1.04); }
+.ev__ill { position: relative; z-index: 1; }
+.ev__hd { z-index: 2; }
+@media (max-width: 1023px) {
+  .ev__town { top: auto; height: 26rem; }
+  .ev__city { height: 14rem; }
+  .etr { display: none; }
+}
+/* 見出しの文章が集会所の屋根にかからないよう、絵を下げる */
+@media (min-width: 1024px) {
+  .ev__top { padding-top: 27rem; }
+}
+
+/* ===== 改訂7 ===== */
+@media (min-width: 1024px) {
+  /* 案内板の位置まで要素の箱を上に伸ばし、案内板が画面に入った時点で表示する（棒だけが見える時間をなくす） */
+  .about .way { top: calc((var(--y) - 52) * 1rem); height: 52rem; }
+  /* 3枚の案内板を同じ幅・同じ高さに */
+  .about .way__tx { left: -18rem; width: 36rem; height: 24rem; box-sizing: border-box; }
+  .about .way__tx h4 { font-size: 2.1rem; letter-spacing: .02em; white-space: nowrap; }
+}
+
+/* ページの先頭へ戻るボタン（右下に固定。紺の面の上でも見えるよう白い縁を付ける） */
+.totop { position: fixed; right: 3.2rem; bottom: 3.2rem; z-index: 60; display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), 0 .8rem 2.4rem rgba(0, 0, 0, .18); transition: opacity .4s, translate .4s, visibility 0s .4s; }
+.totop span { width: 1.4rem; height: 1.4rem; margin-top: .6rem; border-left: 2px solid #fff; border-top: 2px solid #fff; rotate: 45deg; }
+.totop:hover { filter: brightness(1.25); }
+.totop:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+html.js .totop:not(.is-show) { opacity: 0; translate: 0 1.6rem; visibility: hidden; }
+html.js .totop.is-show { transition: opacity .4s, translate .4s, visibility 0s; }
+@media (max-width: 1023px) { .totop { right: 1.6rem; bottom: 1.6rem; width: max(4.8rem, 44px); height: max(4.8rem, 44px); } }
+html.nav-open .totop { opacity: 0; visibility: hidden; }

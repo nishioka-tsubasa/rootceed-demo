@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTSEED｜C案 通りを進みながら事業を知るページ（top11 C案改訂）</title>
+<meta name="description" content="経営コンサルティング、事業承継・M&A支援のルートシード株式会社（カンプ C案）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/c.css?v=79">
+</head>
+<body>
+<!-- 絵の部品（雲・鳥・煙）と、通りを歩く人。粒子のざらつきは filter で付ける。歩く人は顔を描かず、平らな色の面だけで作る -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 .66" result="dk"/>
+      <feComposite in="dk" in2="SourceGraphic" operator="in" result="g"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge>
+    </filter>
+  </defs>
+  <symbol id="cloud1" viewBox="0 0 220 90"><g filter="url(#grain)"><path d="M18 78c-12 0-18-8-18-16s7-15 17-15c2-14 14-24 29-24 8 0 15 3 20 8 7-17 24-29 44-29 24 0 44 17 47 40 3-1 6-2 10-2 15 0 27 11 27 24 0 8-5 14-13 14z" fill="#fbfdfe"/><path d="M18 78h182c8 0 13-6 13-14-30 6-60 8-100 8S40 70 4 62c1 9 6 16 14 16z" fill="#d8ebf3"/></g></symbol>
+  <symbol id="cloud2" viewBox="0 0 160 70"><g filter="url(#grain)"><path d="M14 62C6 62 0 56 0 49s6-13 14-13c3-12 13-20 26-20 6 0 11 2 15 5 6-12 18-21 33-21 20 0 36 15 37 35h4c12 0 21 8 21 18 0 5-4 9-9 9z" fill="#fbfdfe"/><path d="M14 62h127c5 0 9-4 9-9-24 4-50 6-78 6-28 0-50-2-71-7 2 6 7 10 13 10z" fill="#d8ebf3"/></g></symbol>
+  <symbol id="bird" viewBox="0 0 30 16"><path class="wing" d="M1 8c5-4 10-4 14 2 4-6 9-6 14-2-5 0-10 2-14 6-4-4-9-6-14-6z" fill="#3b4663"/></symbol>
+  <symbol id="puff" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#f4f6f7" filter="url(#grain)"/></symbol>
+  <!-- 通りを歩く人（支援する人：紺のジャケット、白いシャツ、ベージュのズボン、こげ茶の鞄）。足と腕の角度を CSS 変数で回す -->
+  <symbol id="walker" viewBox="0 0 80 180">
+    <!-- 通りを歩く人：ほかの絵の人物と同じ体つき（肩幅・脚の太さ）にそろえる。--a：腕と脚の角度、--bob：上下の揺れ -->
+    <g style="transform: translateY(calc(var(--bob, 0) * 1px))">
+      <g style="transform-origin: 40px 42px; transform: rotate(calc(var(--a, 0) * .8deg))"><rect x="34" y="39" width="12" height="42" rx="6" fill="#222a40"/><circle cx="40" cy="80" r="5" fill="#dcb89c"/></g>
+      <g style="transform-origin: 40px 92px; transform: rotate(calc(var(--a, 0) * -1deg))"><rect x="31.5" y="88" width="17" height="72" rx="7.5" fill="#b3a07f"/><path d="M31 156h18a9 9 0 0 1 9 9v3H31z" fill="#3a2a22"/></g>
+      <g style="transform-origin: 40px 92px; transform: rotate(calc(var(--a, 0) * 1deg))"><rect x="31.5" y="88" width="17" height="72" rx="7.5" fill="#cdb995"/><path d="M31 156h18a9 9 0 0 1 9 9v3H31z" fill="#4a352a"/></g>
+      <rect x="35" y="22" width="10" height="11" fill="#f0d2b8"/>
+      <path d="M40 30l-8 5 8 13 8-13z" fill="#fbfaf6"/>
+      <path d="M20 45c0-10 8-15 20-15s20 5 20 15v49H20z" fill="#2c3550"/>
+      <path d="M40 32l-4 3 4 24 4-24z" fill="#fbfaf6"/>
+      <path d="M20 86h40v8H20z" fill="#263049"/>
+      <circle cx="40" cy="14" r="12" fill="#f0d2b8"/>
+      <path d="M28 14a12 12 0 0 1 24-3c-4-1.5-9-1.2-12 1l-2 6h-6l-1.5-3.5h-2.5z" fill="#26241f"/>
+      <g style="transform-origin: 40px 42px; transform: rotate(calc(var(--a, 0) * -.8deg))"><rect x="33.5" y="39" width="14" height="44" rx="7" fill="#36405e"/><circle cx="40.2" cy="82" r="5.2" fill="#f0d2b8"/><g style="transform-origin: 40px 85px; transform: rotate(calc(var(--a, 0) * .8deg))"><rect x="31" y="87" width="19" height="20" rx="2.5" fill="#6b4630"/><path d="M35 87a5 5 0 0 1 11 0" stroke="#6b4630" stroke-width="2.4" fill="none"/></g></g>
+    </g>
+  </symbol>
+</svg>
+<header class="hd">
+  <a class="hd__logo" href="c.html"><span class="hd__en">ROOTSEED</span><span class="hd__ja">ルートシード株式会社</span></a>
+  <nav class="hd__nav" aria-label="メインメニュー"><a href="#business">事業紹介</a><a href="#about">私たちについて</a><a href="#works">実績・事例</a><a href="#events">セミナー・イベント</a><a href="#news">お知らせ・コラム</a><a class="sp-only" href="#contact"><span class="nw">お問い合わせ</span></a></nav>
+  <a class="hd__cta" href="#contact"><span class="nw">お問い合わせ</span></a>
+  <button class="hd__menu" type="button" aria-label="メニュー"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ===== FV：町の全景。空に見出し、町の中の5か所に番号の印（押すと、その事業の場所へ通りを進む）=====
+     絵は奥から 遠景（山）→ 町 → 手前の木 の3枚。読み込み時に奥から順に現れ、スクロールでは別々の速さで動く。雲・鳥・車は常に動く -->
+<!-- スクロールすると、町がぼけながら近づき（雲の中を抜けて）、通りの「事業紹介」へ入っていく（PC・動きありのとき） -->
+<div class="fvz" data-progress="sticky" data-stages="10">
+<section class="fv">
+  <div class="fv__sky" aria-hidden="true">
+    <svg class="cl" style="--y:9%;--w:22rem;--dur:110s;--dl:-20s"><use href="#cloud1"/></svg>
+    <svg class="cl" style="--y:20%;--w:14rem;--dur:80s;--dl:-55s"><use href="#cloud2"/></svg>
+    <svg class="cl" style="--y:6%;--w:12rem;--dur:95s;--dl:-80s"><use href="#cloud2"/></svg>
+    <svg class="cl" style="--y:27%;--w:26rem;--dur:130s;--dl:-100s"><use href="#cloud1"/></svg>
+    <svg class="cl" style="--y:15%;--w:16rem;--dur:100s;--dl:-5s"><use href="#cloud1"/></svg>
+    <div class="birds" style="--y:24%;--dur:46s;--dl:-12s"><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg></div>
+  </div>
+  <div class="fv__in">
+    <p class="fv__kick"><span class="nw">経営コンサルティング</span>／<span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援</p>
+    <h1 class="fv__h" data-split="catch"><span class="l" data-t="いまの経営を整えて、">いまの経営を整えて、</span><span class="l" data-t="事業を次へつなぐ。">事業を次へつなぐ。</span></h1>
+    <p class="fv__acts"><a class="btn" href="#contact">ご相談・<span class="nw">お問い合わせ</span></a><a class="tl" href="#business">事業紹介を見る</a></p>
+  </div>
+  <div class="fv__box">
+    <img class="fv__l fv__far" src="assets/gen/illust/c6/key/F04-far-city.webp" alt="">
+    <img class="fv__l fv__town" src="assets/gen/illust/c6/key/F07-town-modern.webp" alt="ビルが並ぶ市街地の大通りに、食品店、町工場、市民ホール、事務所ビル、地域の産品を扱う店があるイラスト">
+    <!-- 歩道を歩く人と、車道を走る車（町の絵と同じ縮尺：大人＝絵の高さの約4.3%） -->
+    <div class="lane lane--walk" aria-hidden="true">
+      <img class="fvp" src="assets/gen/illust/c6/key/P03-01.webp" alt="" style="--h:199;--dur:58s;--dl:-6s">
+      <img class="fvp" src="assets/gen/illust/c6/key/P02-03.webp" alt="" style="--h:187;--dur:64s;--dl:-40s">
+      <img class="fvp rev" src="assets/gen/illust/c6/key/P03-02.webp" alt="" style="--h:192;--dur:54s;--dl:-20s">
+      <img class="fvp rev" src="assets/gen/illust/c6/key/P03-06.webp" alt="" style="--h:190;--dur:70s;--dl:-52s">
+      <img class="fvp" src="assets/gen/illust/c6/key/P03-04.webp" alt="" style="--h:199;--dur:76s;--dl:-30s">
+    </div>
+    <div class="lane lane--far" aria-hidden="true"><img class="fvc rev" src="assets/gen/illust/c6/key/P03-05.webp" alt="" style="--h:195;--dur:30s;--dl:-9s"><img class="fvc rev" src="assets/gen/illust/c6/key/P02-06.webp" alt="" style="--h:150;--dur:34s;--dl:-25s;--f:1"></div>
+    <div class="lane lane--near" aria-hidden="true"><img class="fvc" src="assets/gen/illust/c6/key/P03-03.webp" alt="" style="--h:162;--dur:24s;--dl:-4s"><img class="fvc" src="assets/gen/illust/c6/key/P02-06.webp" alt="" style="--h:150;--dur:27s;--dl:-17s;--f:-1"></div>
+    <ul class="pins" aria-label="町の中の事業">
+      <li class="pin" style="--px:20%;--py:61.5%"><a href="#consulting"><i>01</i><span>経営<span class="nw">コンサルティング</span></span></a></li>
+      <li class="pin" style="--px:38%;--py:66%"><a href="#succession"><i>02</i><span><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援</span></a></li>
+      <li class="pin" style="--px:77%;--py:48%"><a href="#experience"><i>03</i><span>農業・<span class="nw">地域活性化</span></span></a></li>
+      <li class="pin pin--sep" style="--px:83%;--py:63.5%"><a href="#office"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="#fff"/><path d="M14.5 2.5V7H19" fill="none" stroke="#2c3550" stroke-width="1.4"/><path d="M8.6 11h7.8M8.6 14h7.8M8.6 17h4.6" stroke="#2c3550" stroke-width="1.4"/></svg></i><span><span class="nw">行政書士事務所</span></span></a></li>
+      <li class="pin pin--ev ev-has" style="--px:61%;--py:69.5%"><a href="#events"><small>セミナー・イベント</small><span>開催予定 <b>2</b>件　次回 4月14日（水）</span></a></li>
+    </ul>
+  </div>
+  <a class="sp-ev ev-has" href="#events"><small>セミナー・イベント</small><span>開催予定 <b>2</b>件</span><span>次回 4月14日（水）</span></a>
+  <div class="fv__fly" aria-hidden="true"><svg class="fly fly--1"><use href="#cloud1"/></svg><svg class="fly fly--2"><use href="#cloud2"/></svg><svg class="fly fly--3"><use href="#cloud1"/></svg><svg class="fly fly--4"><use href="#cloud2"/></svg></div>
+  <div class="fv__veil" aria-hidden="true"></div>
+</section>
+</div>
+
+<!-- ===== 通りを進む（入口 → 01 → 02 → 03 → 04・別事業） =====
+     PC（動きあり）：.walk を固定し、縦のスクロールに合わせて通り（.walk__track）が横に流れる。奥の景色（.walk__far）は遅く動く。
+       通りを歩く人（.walker）は、通りが流れる間は歩き、各事業の前では立ち止まる。下の道のり（.route）で現在地と残りがわかる。
+     SP・動きを減らす設定・JavaScriptなし：各事業を上から順に並べる（SPは各場面の絵の中を人が歩いて、建物の前で止まる） -->
+<div class="walk" data-progress="sticky" id="business">
+  <div class="walk__stage">
+    <div class="walk__sky" aria-hidden="true">
+      <svg class="cl" style="--y:8%;--w:18rem;--dur:120s;--dl:-30s"><use href="#cloud1"/></svg>
+      <svg class="cl" style="--y:18%;--w:12rem;--dur:90s;--dl:-70s"><use href="#cloud2"/></svg>
+      <svg class="cl" style="--y:4%;--w:22rem;--dur:140s;--dl:-110s"><use href="#cloud1"/></svg>
+      <div class="birds" style="--y:14%;--dur:52s;--dl:-30s"><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg></div>
+    </div>
+    <div class="walk__far" aria-hidden="true"><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img class="flip" src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img class="flip" src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img class="flip" src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""></div>
+    <div class="walk__track" data-bleed>
+      <section class="panel stop stop--0 entry">
+        <div class="stop__tx" data-reveal>
+          <h2 class="sec-ttl" data-split>事業紹介</h2>
+          <p class="entry__lead"><span class="nw">経営コンサルティングを</span>主軸に、その中で<span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>の支援と、農業・<span class="nw">地域活性化</span>の支援を<span class="nw">行っています。</span><span class="nw">行政書士事務所</span>では、事業に関わる<span class="nw">許認可や</span>届出の<span class="nw">手続きを</span><span class="nw">行います。</span></p>
+          <div class="tree" aria-label="事業の構成">
+            <a class="tree__main" href="#consulting"><small>主軸</small>経営<span class="nw">コンサルティング</span></a>
+            <ul class="tree__sub"><li><a href="#succession"><small>支援分野</small><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援</a></li><li><a href="#experience"><small>支援分野</small>農業・<span class="nw">地域活性化</span></a></li></ul>
+            <a class="tree__sep" href="#office"><small>許認可・手続き</small><span class="nw">行政書士事務所</span></a>
+          </div>
+        </div>
+        <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-01.webp" alt="" style="--n:463;--l:88rem" aria-hidden="true">
+        <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-04.webp" alt="" style="--n:182;--l:104rem" aria-hidden="true">
+        <img class="dc ps" src="assets/gen/illust/c6/key/P02-01.webp" alt="" style="--n:192;--from:150rem;--to:-10rem;--dur:48s;--dl:-8s;--f:1" aria-hidden="true">
+      </section>
+
+      <article class="panel stop stop--1" id="consulting">
+        <figure class="stop__ill" data-progress="through"><span class="scene"><img class="scene__plate" src="assets/gen/illust/c6/key/S11-plate.webp" alt="2階建ての建物の1階にある食品店の奥で、店主と支援者が机の帳面を一緒に見ているイラスト"><span class="pps" aria-hidden="true"><span class="pp" style="left:38.24%;top:72.22%;width:13.33%;--bw:100.0%;--pd:4.6s;--pl:-1.2s"><img src="assets/gen/illust/c6/key/S11-pp-01.webp" alt=""><img src="assets/gen/illust/c6/key/S11-pp-02.webp" alt=""></span><span class="pp" style="left:50.76%;top:69.37%;width:14.19%;--bw:100.8%;--pd:5.8s;--pl:-3.1s"><img src="assets/gen/illust/c6/key/S11-pp-04.webp" alt=""><img src="assets/gen/illust/c6/key/S11-pp-03.webp" alt=""></span></span></span><svg class="walker walker--sp" aria-hidden="true"><use href="#walker"/></svg></figure>
+        <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-02.webp" alt="" style="--n:335;--l:58rem" aria-hidden="true">
+        <img class="dc ps" src="assets/gen/illust/c6/key/P02-07.webp" alt="" style="--n:109;--from:20rem;--to:-30rem;--dur:30s;--dl:-4s;--f:-1" aria-hidden="true">
+        <div class="stop__tx">
+          <p class="kicker"><i>01</i>主軸の事業</p>
+          <h2 class="stop__ttl" data-split>経営<span class="nw">コンサルティング</span></h2>
+          <p class="stop__lead"><span class="nw">決算書と</span><span class="nw">現場の</span><span class="nw">両方から、</span><br class="pc-br"><span class="nw">経営の</span><span class="nw">課題を</span><span class="nw">整理します。</span></p>
+          <p class="stop__txt">売上や利益の推移、資金繰り、人や設備の状況を、決算書と現場の両方から<span class="nw">確かめます。</span>そのうえで、何から手をつけるかを決めて経営計画にまとめ、計画を実行に移したあとも、定期的に進み具合を<span class="nw">確認します。</span></p>
+          <ul class="tags" aria-label="主な支援"><li>経営計画の作成</li><li>資金繰りと<span class="nw">金融機関への</span>説明</li><li>収益の見直し</li><li>補助金の活用</li></ul>
+          <p class="branch"><span>この中の支援分野</span><a href="#succession"><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援</a><a href="#experience">農業・<span class="nw">地域活性化</span></a></p>
+          <a class="more" href="#">経営<span class="nw">コンサルティング</span>について</a>
+        </div>
+      </article>
+
+      <article class="panel stop stop--2" id="succession">
+        <figure class="stop__ill" data-progress="through"><span class="scene"><img class="scene__plate" src="assets/gen/illust/c6/key/S02-plate.webp" alt="町工場の中で、先代が後継者に機械の手順を見せ、支援者がそばで書き留めているイラスト"><span class="pps" aria-hidden="true"><span class="pp" style="left:30.61%;top:72.17%;width:9.92%;--bw:94.2%;--pd:4.6s;--pl:-1.2s"><img src="assets/gen/illust/c6/key/S02-pp-02.webp" alt=""><img src="assets/gen/illust/c6/key/S02-pp-01.webp" alt=""></span><span class="pp" style="left:49.88%;top:77.20%;width:4.43%;--bw:107.4%;--pd:5.8s;--pl:-3.1s"><img src="assets/gen/illust/c6/key/S02-pp-03.webp" alt=""><img src="assets/gen/illust/c6/key/S02-pp-04.webp" alt=""></span><span class="pp" style="left:59.92%;top:73.99%;width:7.13%;--bw:104.6%;--pd:3.9s;--pl:-0.4s"><img src="assets/gen/illust/c6/key/S02-pp-05.webp" alt=""><img src="assets/gen/illust/c6/key/S02-pp-06.webp" alt=""></span></span></span><span class="smoke" aria-hidden="true"><svg><use href="#puff"/></svg><svg><use href="#puff"/></svg><svg><use href="#puff"/></svg></span><svg class="walker walker--sp" aria-hidden="true"><use href="#walker"/></svg></figure>
+        <img class="dc ps bike" src="assets/gen/illust/c6/key/P02-04.webp" alt="" style="--n:204;--from:-30rem;--to:160rem;--dur:22s;--dl:-15s" aria-hidden="true">
+        <div class="stop__tx">
+          <p class="kicker"><i>02</i><span>経営コンサルティングの支援分野</span></p>
+          <h2 class="stop__ttl" data-split><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援</h2>
+          <p class="stop__lead"><span class="nw">親族・社員への</span><span class="nw">引き継ぎも、</span><span class="nw">会社の譲渡も、</span><br class="pc-br"><span class="nw">準備から</span><span class="nw">手続きまで</span><span class="nw">支援します。</span></p>
+        </div>
+        <div class="stop__side">
+          <p class="stop__txt">どの方法が合うかは、会社の状況と<span class="nw">経営者</span>ご自身の希望によって変わります。まずは事業の現状と、<span class="nw">引き継ぎ</span>についてのお考えを伺い、選べる方法を比べるところから始めます。<span class="nw">後継者の</span>育成、株式や資産の整理、<span class="nw">譲渡先</span>との交渉、<span class="nw">引き継いだ</span>あとの体制づくりまで、段階に合わせて<span class="nw">支援します。</span></p>
+          <ol class="steps"><li><i>1</i><b><span class="nw">現状と</span><span class="nw">希望を</span>伺う</b></li><li><i>2</i><b>方法を比べる</b></li><li><i>3</i><b>準備を進める</b></li><li><i>4</i><b><span class="nw">引き継ぎ後を</span>支える</b></li></ol>
+          <a class="more" href="#"><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>支援について</a>
+        </div>
+      </article>
+
+      <article class="panel stop stop--3" id="experience">
+        <figure class="stop__ill" data-progress="through"><span class="scene"><img class="scene__plate" src="assets/gen/illust/c6/key/S09-plate.webp" alt="街中の地域の産品を扱う店先で、生産者の女性と支援者が加工品と伝票を見比べているイラスト"><span class="pps" aria-hidden="true"><span class="pp" style="left:42.79%;top:74.69%;width:6.62%;--bw:100.0%;--pd:4.6s;--pl:-1.2s"><img src="assets/gen/illust/c6/key/S09-pp-01.webp" alt=""><img src="assets/gen/illust/c6/key/S09-pp-02.webp" alt=""></span><span class="pp" style="left:51.57%;top:73.60%;width:10.41%;--bw:96.9%;--pd:5.8s;--pl:-3.1s"><img src="assets/gen/illust/c6/key/S09-pp-03.webp" alt=""><img src="assets/gen/illust/c6/key/S09-pp-04.webp" alt=""></span></span></span><svg class="walker walker--sp" aria-hidden="true"><use href="#walker"/></svg></figure>
+        <img class="dc ps" src="assets/gen/illust/c6/key/P02-02.webp" alt="" style="--n:188;--from:150rem;--to:-20rem;--dur:52s;--dl:-20s;--f:-1" aria-hidden="true">
+        <div class="stop__tx">
+          <p class="kicker"><i>03</i><span>経営コンサルティングの支援分野</span></p>
+          <h2 class="stop__ttl" data-split>農業・<span class="nw">地域活性化</span></h2>
+          <p class="stop__lead"><span class="nw">農業経営や</span><span class="nw">地域の事業も、</span><br class="pc-br"><span class="nw">現場での</span><span class="nw">経験をもとに</span><span class="nw">支援します。</span></p>
+          <p class="stop__txt">農業経営の改善、地域<span class="nw">活性化</span>の取り組み、自治体の事業への協力などに携わってきました。生産者や自治体の担当者と、現場で話し合いながら進めてきた経験をもとに、経営<span class="nw">コンサルティング</span>の<span class="nw">一分野として</span><span class="nw">支援します。</span></p>
+          <a class="more" href="#">農業・<span class="nw">地域活性化</span>について</a>
+        </div>
+      </article>
+
+      <div class="panel stop stop--end" aria-hidden="true">
+        <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-03.webp" alt="" style="--n:302;--l:20rem">
+        <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-01.webp" alt="" style="--n:463;--l:62rem">
+      </div>
+    </div>
+    <div class="walk__ground" aria-hidden="true"></div>
+    <!-- 通りを歩く人（PCの固定区間だけ） -->
+    <svg class="walker walker--pc" aria-hidden="true"><use href="#walker"/></svg>
+    <!-- 道のり：現在地と、この先にある事業。上の線が進み具合 -->
+    <nav class="route" aria-label="事業紹介の道のり">
+      <span class="route__bar" aria-hidden="true"><i></i></span>
+      <p class="route__hint">スクロールで通りを進みます</p>
+      <a href="#consulting" data-n="1"><i>01</i><span>経営コンサルティング</span></a>
+      <span class="route__sub">支援分野</span>
+      <a href="#succession" data-n="2"><i>02</i><span>事業承継・M&amp;A支援</span></a>
+      <a href="#experience" data-n="3"><i>03</i><span>農業・地域活性化</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- ===== 行政書士事務所：通りの続きの景色（空と歩道）の中に置く。事業紹介の3つとは分けて、通りのあとに置く ===== -->
+<section class="office" id="office" data-progress="through">
+  <div class="office__sky" aria-hidden="true">
+    <svg class="cl" style="--y:14%;--w:16rem;--dur:110s;--dl:-50s"><use href="#cloud2"/></svg>
+    <svg class="cl" style="--y:6%;--w:22rem;--dur:150s;--dl:-90s"><use href="#cloud1"/></svg>
+  </div>
+  <div class="office__tx" data-reveal>
+    <p class="office__k">許認可・届出の<span class="nw">手続き</span></p>
+    <h2 class="office__ttl" data-split>ROOTSEED<br><span class="nw">行政書士事務所</span></h2>
+    <p class="office__txt">事業に必要な<span class="nw">許認可の</span>申請や、官公署への届出・書類の作成を行います。会社の設立や<span class="nw">事業承継に</span>ともなう<span class="nw">手続きも、</span>経営のご相談とあわせてお問い合わせいただけます。</p>
+    <ul class="office__tags"><li><span class="nw">許認可の</span>申請</li><li>官公署への届出</li><li>会社設立の<span class="nw">手続き</span></li></ul>
+    <a class="more" href="#"><span class="nw">行政書士事務所</span>について</a>
+  </div>
+  <figure class="office__ill"><span class="scene"><img class="scene__plate" src="assets/gen/illust/c6/key/S10-plate.webp" alt="事務所の窓ごしに、カウンターで書類を示して説明する人と来客が見えるイラスト"><span class="pps" aria-hidden="true"><span class="pp" style="left:49.48%;top:74.51%;width:9.31%;--bw:100.0%;--pd:4.6s;--pl:-1.2s"><img src="assets/gen/illust/c6/key/S10-pp-02.webp" alt=""><img src="assets/gen/illust/c6/key/S10-pp-01.webp" alt=""></span><span class="pp" style="left:66.24%;top:72.97%;width:5.24%;--bw:108.9%;--pd:5.8s;--pl:-3.1s"><img src="assets/gen/illust/c6/key/S10-pp-03.webp" alt=""><img src="assets/gen/illust/c6/key/S10-pp-04.webp" alt=""></span></span></span></figure>
+  <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-02.webp" alt="" style="--n:335;--l:46%" aria-hidden="true">
+  <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-04.webp" alt="" style="--n:182;--l:92%" aria-hidden="true">
+  <img class="dc ps" src="assets/gen/illust/c6/key/P02-02.webp" alt="" style="--n:188;--from:150rem;--to:-20rem;--dur:56s;--dl:-30s;--f:-1" aria-hidden="true">
+</section>
+
+<!-- ===== 私たちについて：上（空）に社名の意味（ブランドコンセプト）、下（歩道と芝生）に仕事の進め方の3つの場面。
+     芝生の地面は、そのまま次の「実績・事例」へ続く ===== -->
+<section class="about" id="about" data-progress="through">
+  <div class="about__sky" aria-hidden="true">
+    <svg class="cl" style="--y:8%;--w:20rem;--dur:120s;--dl:-40s"><use href="#cloud1"/></svg>
+    <svg class="cl" style="--y:26%;--w:13rem;--dur:90s;--dl:-10s"><use href="#cloud2"/></svg>
+    <div class="birds" style="--y:18%;--dur:56s;--dl:-12s"><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg></div>
+  </div>
+  <header class="about__hd">
+    <h2 class="sec-ttl" data-split>私たちについて</h2>
+    <div class="about__brand">
+      <p class="about__lead"><span class="nw">事業の本質を</span><span class="nw">追求し、</span><span class="nw">お客さまと</span><span class="nw">ともに</span><span class="nw">前進し、</span><br class="pc-br"><span class="nw">ビジネスの</span><span class="nw">成功と継承を</span><span class="nw">目指します。</span></p>
+      <p class="about__lbl">社名 ROOTSEED に<span class="nw">込めた意味</span></p>
+      <dl class="mean">
+        <div class="mean__r" data-reveal><dt lang="en">Root</dt><dd><span class="nw">本質を捉え、</span><span class="nw">経営の根幹を</span><span class="nw">強くする</span></dd></div>
+        <div class="mean__r" data-reveal><dt lang="en">Proceed</dt><dd><span class="nw">クライアントと</span><span class="nw">ともに、</span><span class="nw">次のステージへ</span><span class="nw">進む</span></dd></div>
+        <div class="mean__r" data-reveal><dt lang="en">Succeed</dt><dd><span class="nw">事業の成功と、</span><span class="nw">未来への承継を</span><span class="nw">実現する</span></dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="flow">
+    <div class="flow__hd">
+      <h3 class="flow__ttl" data-split>仕事の進め方</h3>
+      <p class="flow__q"><span class="nw">決算書の</span><span class="nw">数字だけで</span><span class="nw">判断せず、</span><span class="nw">現場で</span><span class="nw">話を聞く</span><span class="nw">ところから</span><span class="nw">始めます。</span></p>
+    </div>
+    <!-- 芝生の丘を左下から右上へ上る道。道に沿って STEP 1〜3 の看板を立て、看板の足元にその場面の人物を立たせる（PC）。SPは看板と人物を縦に並べる -->
+    <div class="flow__st">
+      <div class="flow__city" aria-hidden="true"><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img class="flip" src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""></div>
+      <div class="flow__ground" aria-hidden="true"></div>
+      <svg class="flow__road" viewBox="0 0 1440 820" aria-hidden="true"><path class="r1" d="M-600 528 C 200 508, 1240 508, 2040 528"/><path class="r2" d="M-600 528 C 200 508, 1240 508, 2040 528"/><path class="r3" d="M-600 528 C 200 508, 1240 508, 2040 528"/></svg>
+      <img class="ftr sway" src="assets/gen/illust/c6/key/P01-01.webp" alt="" style="--n:463;--l:7;--t:45" aria-hidden="true">
+      <img class="ftr sway" src="assets/gen/illust/c6/key/P01-02.webp" alt="" style="--n:335;--l:95;--t:44" aria-hidden="true">
+      <img class="ftr sway" src="assets/gen/illust/c6/key/P01-03.webp" alt="" style="--n:302;--l:140;--t:45" aria-hidden="true">
+      <img class="ftr" src="assets/gen/illust/c6/key/P01-05.webp" alt="" style="--n:123;--l:42;--t:79" aria-hidden="true">
+      <img class="ftr" src="assets/gen/illust/c6/key/P01-04.webp" alt="" style="--n:182;--l:86;--t:78" aria-hidden="true">
+      <img class="ftr" src="assets/gen/illust/c6/key/P01-04.webp" alt="" style="--n:182;--l:134;--t:77" aria-hidden="true">
+      <span class="fw fw--a" aria-hidden="true"><img src="assets/gen/illust/c6/key/P02-01.webp" alt="" style="--n:192"></span>
+      <span class="fw fw--b" aria-hidden="true"><img src="assets/gen/illust/c6/key/P02-03.webp" alt="" style="--n:187"></span>
+      <ol class="ways">
+        <li class="way w1" data-reveal style="--x:26;--y:68">
+          <figure><img src="assets/gen/illust/c6/key/S08-three-01.webp" alt="店の作業台の前で、店主の説明を聞きながら品物を見る支援者のイラスト" loading="lazy"></figure>
+          <div class="way__tx"><p class="way__n"><span>STEP</span>1</p><h4>現場で話を聞く</h4><p>数字を確かめるのと同じように、店や工場、事務所に足を運び、働く方の話を<span class="nw">伺います。</span></p></div>
+        </li>
+        <li class="way w2" data-reveal style="--x:72;--y:68">
+          <figure><img src="assets/gen/illust/c6/key/S08-three-02.webp" alt="クリップボードを一緒に持ち、歩きながら同じ紙を見る経営者と支援者のイラスト" loading="lazy"></figure>
+          <div class="way__tx"><p class="way__n"><span>STEP</span>2</p><h4>計画のあとも<span class="nw">動きを</span>確かめる</h4><p>計画書をお渡しして終わりにせず、実行の段階でも打ち合わせを重ね、必要に応じて計画を<span class="nw">見直します。</span></p></div>
+        </li>
+        <li class="way w3" data-reveal style="--x:118;--y:68">
+          <figure><img src="assets/gen/illust/c6/key/S08-three-03.webp" alt="先代から帳面を受け取った後継者と、それを見守る支援者のイラスト" loading="lazy"></figure>
+          <div class="way__tx"><p class="way__n"><span>STEP</span>3</p><h4>引き継ぐ先まで考える</h4><p>目の前の課題に取り組むときも、その事業を将来どのように<span class="nw">引き継ぐ</span>のかを考えに入れて<span class="nw">提案します。</span></p></div>
+        </li>
+      </ol>
+    </div>
+    <div class="co"><a class="btn" href="#">代表あいさつ・会社概要</a></div>
+  </div>
+</section>
+
+<!-- ===== 実績・事例：「私たちについて」の芝生の続き。小道に沿って事例のカードを置く ===== -->
+<section class="works" id="works">
+  <svg class="works__path" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 150 C 380 90, 1000 230, 820 470 S 240 760, 420 1100" /></svg>
+  <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-01.webp" alt="" style="--n:463;--l:4%;--t:62%" aria-hidden="true">
+  <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-03.webp" alt="" style="--n:302;--l:92%;--t:22%" aria-hidden="true">
+  <img class="dc tree sway" src="assets/gen/illust/c6/key/P01-05.webp" alt="" style="--n:123;--l:80%;--t:70%" aria-hidden="true">
+  <header class="works__hd">
+    <h2 class="sec-ttl" data-split>実績・事例</h2>
+    <div><p>これまでに<span class="nw">携わった</span><span class="nw">研修や事業の</span><span class="nw">一部を</span><span class="nw">紹介します。</span></p></div>
+  </header>
+  <ol class="cases">
+    <li data-reveal><a href="#">
+      <figure class="case__ph"><img src="assets/photo/works/W01-kagawa-r1.jpg" alt="かがわ農業MBA塾の講義で、講師の説明を聞く受講者" loading="lazy" width="980" height="735"></figure>
+      <div class="case__tx"><p class="case__no">01</p><p class="case__cat">農業・<span class="nw">地域活性化</span></p>
+      <h3><span class="nw">令和元年度</span>　<span class="nw">かがわ農業MBA塾</span></h3><p class="case__date">2019年8月</p><em>実績を見る</em></div></a></li>
+    <li data-reveal><a href="#">
+      <figure class="case__ph"><img src="assets/photo/works/W02-shimane-h30.jpg" alt="しまねアグリビジネス実践スクールの講義の様子" loading="lazy" width="1400" height="1050"></figure>
+      <div class="case__tx"><p class="case__no">02</p><p class="case__cat">農業・<span class="nw">地域活性化</span></p>
+      <h3><span class="nw">平成30年度</span>　<span class="nw">しまねアグリ</span><span class="nw">ビジネス</span><span class="nw">実践スクール</span></h3><p class="case__date">2018年8月</p><em>実績を見る</em></div></a></li>
+    <li data-reveal><a href="#">
+      <figure class="case__ph"><img src="assets/photo/works/W03-shimane-h28.jpg" alt="島根県立農林大学校の教室で、受講者が資料を広げて講義を受けている様子" loading="lazy" width="1400" height="930"></figure>
+      <div class="case__tx"><p class="case__no">03</p><p class="case__cat">農業・<span class="nw">地域活性化</span></p>
+      <h3><span class="nw">平成28年度</span>　<span class="nw">しまねアグリ</span><span class="nw">ビジネス</span><span class="nw">実践スクール</span></h3><p class="case__date">2016年8月</p><em>実績を見る</em></div></a></li>
+  </ol>
+  <div class="works__end"><a class="more" href="#">実績・事例の一覧へ</a></div>
+</section>
+
+<!-- ===== セミナー・イベント：集会所の絵の上の余白に見出しを置く ===== -->
+<section class="ev" id="events">
+  <div class="ev__top" data-progress="through">
+    <div class="ev__town" aria-hidden="true"><div class="ev__city"><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img class="flip" src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""><img src="assets/gen/illust/c6/key/W02-far-city.webp" alt=""></div><img class="etr sway" src="assets/gen/illust/c6/key/P01-01.webp" alt="" style="--n:463;--l:42"><img class="etr sway" src="assets/gen/illust/c6/key/P01-03.webp" alt="" style="--n:302;--l:138"><img class="etr" src="assets/gen/illust/c6/key/P01-04.webp" alt="" style="--n:182;--l:30"><img class="etr" src="assets/gen/illust/c6/key/P01-05.webp" alt="" style="--n:123;--l:128"></div>
+    <figure class="ev__ill" data-bleed><img src="assets/gen/illust/c6/key/S12-hall-modern.webp" alt="横長の集会所の大きな窓ごしに、少人数の勉強会の様子が見えるイラスト" loading="lazy"></figure>
+    <header class="ev__hd">
+      <h2 class="sec-ttl" data-split>セミナー・イベント</h2>
+      <p><span class="nw">経営者</span>の方に向けて、<span class="nw">事業承継</span>や<span class="nw">M&amp;A</span>、経営計画をテーマにしたセミナーと、地域の事業者が集まる<span class="nw">交流会を</span><span class="nw">開いています。</span><span class="nw">お申し込みは</span>各回の詳細ページから<span class="nw">受け付けます。</span></p>
+    </header>
+  </div>
+  <div class="ev__in">
+    <ul class="sched ev-has">
+      <li data-reveal class="rv">
+        <p class="sched__m"><b>4.14</b><small>2027 水曜日</small></p>
+        <div class="sched__b"><p class="sched__tags"><span class="tg tg--s">セミナー</span><span class="tg">無料</span><span class="stt stt--open">受付中</span></p><h3><span class="nw">事業承継</span>と<span class="nw">M&amp;A</span>の基本</h3><p><span class="nw">親族や社員への</span>承継と<span class="nw">M&amp;A</span>の違い、準備にかかる期間と手順を、基本から<span class="nw">説明します。</span></p><p class="sched__meta">14:00–16:00　会場：確定後に掲載　定員 20名</p></div>
+        <a class="sched__go" href="#">詳細・お申し込み</a>
+      </li>
+      <li data-reveal class="rv">
+        <p class="sched__m"><b>5.22</b><small>2027 土曜日</small></p>
+        <div class="sched__b"><p class="sched__tags"><span class="tg tg--e">イベント</span><span class="tg">参加費 2,000円</span><span class="stt stt--few">残りわずか</span></p><h3>地域の事業者<span class="nw">交流会</span></h3><p>業種をこえて、地域の<span class="nw">経営者</span>どうしが情報を交換できる場です。</p><p class="sched__meta">18:00–20:00　会場：確定後に掲載</p></div>
+        <a class="sched__go" href="#">詳細・お申し込み</a>
+      </li>
+      <li data-reveal class="rv">
+        <p class="sched__m"><b>6.09</b><small>全3回</small></p>
+        <div class="sched__b"><p class="sched__tags"><span class="tg tg--s">セミナー</span><span class="tg">有料</span><span class="stt">受付前</span></p><h3>連続講座　経営<span class="nw">計画づくり</span></h3><p>3回の講座で、自社の経営計画を実際に<span class="nw">作ります。</span></p></div>
+        <a class="sched__go" href="#">詳細を見る</a>
+      </li>
+    </ul>
+    <div class="ev__empty ev-none"><p class="ev__empty-h">現在、開催予定のセミナー・イベントはありません。</p><p>開催が決まり次第、このページとお知らせでご案内します。これまでの開催内容は「過去の開催」からご覧いただけます。</p></div>
+    <div class="past">
+      <p class="past__h">過去の開催</p>
+      <ul>
+        <li><a href="#"><time>2026.11.18</time><span>セミナー</span><b><span class="nw">事業承継</span>の準備セミナー　開催報告</b></a></li>
+        <li><a href="#"><time>2026.10.24</time><span>イベント</span><b>地域の事業者<span class="nw">交流会</span>　開催報告</b></a></li>
+        <li><a href="#"><time>2026.09.16</time><span>セミナー</span><b>経営計画の立て方　開催報告</b></a></li>
+      </ul>
+    </div>
+    <a class="more" href="#">セミナー・イベントの一覧</a>
+  </div>
+</section>
+
+<!-- ===== お知らせ・コラム ===== -->
+<section class="news" id="news">
+  <h2 class="sec-ttl" data-split>お知らせ・<br class="pc-br">コラム</h2>
+  <div class="news__body">
+    <a class="col" href="#">
+      <figure class="col__th"><img src="assets/gen/photo/P05-succession-desk.jpg" alt="窓辺の机で、年配の経営者と後継者が並んで書類を見ている写真" loading="lazy"></figure>
+      <div class="col__b">
+      <p class="col__k">コラム<time>2027.02.—</time></p>
+      <h3 class="col__ttl"><span class="nw">後継者が</span><span class="nw">決まっていないとき、</span><br class="pc-br"><span class="nw">事業承継は</span><span class="nw">何から</span><span class="nw">始める？</span></h3>
+      <p><span class="nw">親族や社員に</span>候補が見つからない場合に、まず確かめておきたい会社の数字、株式の持ち方、相談先についてまとめました。</p>
+      </div>
+    </a>
+    <ul class="brief">
+      <li><a href="#"><time>2027.02.—</time><span>お知らせ</span><b>セミナー「<span class="nw">事業承継</span>と<span class="nw">M&amp;A</span>の基本」のお申し込み受付を始めました</b></a></li>
+      <li><a href="#"><time>2027.02.—</time><span>コラム</span><b><span class="nw">M&amp;A</span>の相談先を選ぶときに<span class="nw">確かめたい</span>こと</b></a></li>
+      <li><a href="#"><time>2027.01.—</time><span>コラム</span><b>経営計画をつくる前に、決算書のどこを見ればいい？</b></a></li>
+      <li><a href="#"><time>2027.01.—</time><span>お知らせ</span><b>Webサイトを公開しました</b></a></li>
+    </ul>
+    <a class="more" href="#">お知らせ・<span class="nw">コラム</span>の一覧</a>
+  </div>
+</section>
+
+<!-- ===== お問い合わせ：通りの先にある事務所の景色（FVと同じ見せ方）。空に窓口の案内、入口で人を迎える ===== -->
+<section class="contact" id="contact" data-progress="enter">
+  <div class="contact__sky" aria-hidden="true">
+    <svg class="cl" style="--y:8%;--w:20rem;--dur:120s;--dl:-60s"><use href="#cloud1"/></svg>
+    <svg class="cl" style="--y:22%;--w:13rem;--dur:85s;--dl:-20s"><use href="#cloud2"/></svg>
+    <div class="birds" style="--y:16%;--dur:50s;--dl:-35s"><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg></div>
+  </div>
+  <div class="contact__box">
+    <img class="contact__scene" src="assets/gen/illust/c6/key/F08-contact.webp" alt="街路樹のある歩道に面した3階建ての事務所の入口で、支援者が来客を迎えて会釈しているイラスト" loading="lazy">
+    <div class="lane lane--walk" aria-hidden="true">
+      <img class="fvp" src="assets/gen/illust/c6/key/P03-04.webp" alt="" style="--h:199;--dur:60s;--dl:-12s">
+      <img class="fvp rev" src="assets/gen/illust/c6/key/P03-02.webp" alt="" style="--h:192;--dur:52s;--dl:-34s">
+      <img class="fvp" src="assets/gen/illust/c6/key/P03-06.webp" alt="" style="--h:190;--dur:68s;--dl:-48s">
+    </div>
+    <div class="lane lane--far" aria-hidden="true"><img class="fvc rev" src="assets/gen/illust/c6/key/P03-05.webp" alt="" style="--h:195;--dur:31s;--dl:-20s"></div>
+    <div class="lane lane--near" aria-hidden="true"><img class="fvc" src="assets/gen/illust/c6/key/P03-03.webp" alt="" style="--h:162;--dur:26s;--dl:-8s"></div>
+  </div>
+  <div class="contact__in">
+    <h2 class="contact__ttl" data-split>ご相談・<br><span class="nw">お問い合わせ</span></h2>
+    <p class="contact__lead"><span class="nw">相談内容が</span><span class="nw">まとまっていない</span><span class="nw">段階でも、</span><br class="pc-br"><span class="nw">お気軽に</span><span class="nw">ご連絡ください。</span></p>
+    <ol class="routes">
+      <li><a href="#"><small><span class="nw">事業承継</span>・<span class="nw">M&amp;A</span>、農業・<span class="nw">地域活性化</span>を含みます</small><b>経営のご相談</b></a></li>
+      <li><a href="#events"><small>各回の詳細ページから受け付けます</small><b><span class="nw">セミナー・イベント</span>の<span class="nw">お申し込み</span></b></a></li>
+      <li><a href="#office"><small><span class="nw">許認可</span>・各種の<span class="nw">手続き</span></small><b><span class="nw">行政書士事務所</span>へのご相談</b></a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<a class="totop" href="#" aria-label="ページの先頭へ戻る"><span aria-hidden="true"></span></a>
+<footer class="ft">
+  <div class="ft__co"><p class="ft__en">ROOTSEED</p><p>ルートシード株式会社</p><dl><div><dt>所在地</dt><dd>確定後に掲載</dd></div><div><dt>電話</dt><dd>番号・受付時間は確定後に掲載</dd></div></dl></div>
+  <nav class="ft__nav" aria-label="フッターメニュー"><a href="#business">事業紹介</a><a href="#about">私たちについて</a><a href="#works">実績・事例</a><a href="#events">セミナー・イベント</a><a href="#news">お知らせ・コラム</a><a href="#contact"><span class="nw">お問い合わせ</span></a><a href="#">会社概要</a><a href="#">プライバシーポリシー</a></nav>
+  <p class="ft__note">© ROOTSEED Inc.</p>
+</footer>
+<script src="js/motion.js?v=3"></script>
+<script src="js/c-walk.js?v=23"></script>
+<script src="js/totop.js?v=1"></script>
+</body>
+</html>

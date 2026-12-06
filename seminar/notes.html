@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja" data-theme="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料との対応表・デモの範囲・残っている課題｜ROOTSEED セミナー・イベント（v4）</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/seminar.css">
+<link rel="stylesheet" href="css/decor.css">
+<style>
+  .doc { padding: 8rem 0 12rem; }
+  .doc .wrap { max-width: 96rem; }
+  .doc h1 { font-size: 3.2rem; }
+  .doc .intro { margin-top: 2rem; color: var(--sub); }
+  .doc h2 { margin-top: 8rem; font-size: 2.4rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--ink); }
+  .doc h3 { margin-top: 4rem; font-family: var(--f-body); font-size: 1.7rem; font-weight: 700; }
+  .doc p { margin-top: 1.6rem; line-height: 2; }
+  .tbl { width: 100%; margin-top: 2.4rem; border-collapse: collapse; font-size: 1.45rem; line-height: 1.8; }
+  .tbl th, .tbl td { padding: 1.4rem 1.2rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .tbl thead th { font-size: 1.25rem; color: var(--sub); border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  .tbl tbody th { width: 22%; font-weight: 700; }
+  .tbl td:first-of-type { min-width: 8em; }
+  .tag { display:inline-block; padding:0 .8rem; font-size:1.2rem; font-weight:700; line-height:2; border-radius:2px; background:var(--bg-2); white-space:nowrap; }
+  .ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+  .no { color: var(--accent); font-weight: 700; white-space: nowrap; }
+  .doc ul.dot li { position: relative; padding-left: 1.8rem; margin-top: .8rem; line-height: 1.9; }
+  .doc ul.dot li::before { content: ""; position: absolute; left: 0; top: 1.4rem; width: .8rem; height: 1px; background: var(--ink); }
+  @media (max-width: 767px) { .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; width: 100% !important; } .tbl thead { display: none; } .tbl tbody th { padding-bottom: .2rem; border: 0; } .tbl td { padding-top: .2rem; } }
+  .doc .tbl td small { display: block; color: var(--sub); font-size: 1.25rem; }
+  .mid { color: var(--warn, #8a5a00); font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <div class="wrap">
+    <p><a class="txtlink" href="index.html"><span>プレビューに戻る</span></a></p>
+    <h1 style="margin-top:4rem">資料との対応表・デモの範囲・残っている課題</h1>
+    <p class="intro">提案資料「ROOTSEED_セミナー申込管理機能_20261204」と、今回の画面（v4）の対応をまとめたものです。資料と画面で内容が違う箇所は「2．資料と画面の相違点」に、まだ決まっていない事項は「5．決める必要があること」に分けて書いています。未決定の事項は、画面では「調整中」「予定」と表示し、正式な内容としては扱っていません。</p>
+
+    <h2>0．v4 の位置づけ</h2>
+    <ul class="dot">
+      <li>v3（rootseed-seminar-v3）はそのまま残し、v4 を別フォルダで制作しました。一覧の月ごとのまとまり、詳細の申込カード、SPの申込バー、入力・確認・完了の流れ、エラー表示、確認画面の「修正」、二重送信の防止、満席・受付終了の表示は v3 のものを引き継いでいます。</li>
+      <li>初期掲載は、資料と打ち合わせで決まっている2件（4月14日の無料セミナー、6月頃からの有料・全5回の勉強会）だけです。開催年は資料に合わせて2027年としています。</li>
+      <li>公開側のカンプ上の「今日」は2027年3月1日です（無料セミナーは受付中、勉強会は受付開始前）。管理画面は、勉強会の受付期間中である2027年5月20日の状態を見本にしています。</li>
+      <li>ページ名は、初期値を「セミナー・イベント」とし、「セミナー・勉強会」「セミナー・勉強会・イベント」にも切り替えられます（プレビューの「ページ名」、または各ページに <code>?name=event|study|all</code>）。</li>
+      <li>種別は「セミナー（1回）」「勉強会（全5回などの連続講座）」「イベント（交流会など）」の3つです。イベントの見本は、件数が増えたときの表示確認用（<code>?many</code>）にだけ入れています。</li>
+    </ul>
+
+    <h2>1．資料の機能と画面の対応</h2>
+    <p>「段階」は資料のスケジュールによるものです（2月中旬までに公開する範囲／6月の勉強会までに追加する範囲）。</p>
+    <table class="tbl"><thead><tr><th>資料の機能</th><th>段階</th><th>画面</th><th>カンプでの扱い</th></tr></thead><tbody>
+      <tr><th>告知ページ（一覧・詳細）</th><td>2月中旬まで</td><td>list.html／detail.html</td><td><span class="ok">画面あり</span><small>無料・有料、1回・全5回の違いを、タグと詳細の組み方で区別しています。受付状況（受付前・受付中・残りわずか・満席・受付終了・開催終了）を ?state= で確認できます。</small></td></tr>
+      <tr><th>申込フォーム（入力・確認・完了）</th><td>2月中旬まで</td><td>apply.html</td><td><span class="ok">画面あり</span><small>エラー表示、入力内容の保持、確認画面からの修正、二重送信の防止、送信時に満席だった場合の表示まで動きます。送信はしません。</small></td></tr>
+      <tr><th>自動返信メール</th><td>2月中旬まで</td><td>完了画面の案内／管理：メール配信のひな形</td><td><span class="mid">文面の見本のみ</span><small>送信はしません。</small></td></tr>
+      <tr><th>参加者管理・CSV出力</th><td>2月中旬まで</td><td>admin/applicants.html</td><td><span class="ok">画面あり</span><small>検索・絞り込み・申込者の詳細・キャンセルの操作と、CSV出力の確認画面まで。ファイルは作りません。</small></td></tr>
+      <tr><th>有料講座・オンライン決済</th><td>6月の勉強会まで</td><td>apply.html（確認 → 決済サービスへ移動 → 完了）</td><td><span class="ok">画面あり</span><small>決済サービス（Stripe）の画面は当サイトで作らず、外枠の見本と「結果を選ぶ」ボタンだけを置いています。カード情報を入力・保存する画面はありません。</small></td></tr>
+      <tr><th>決済の各状態</th><td>6月の勉強会まで</td><td>apply.html?pay=…</td><td><span class="ok">画面あり</span><small>移動中・確認中・完了・失敗・中断・再決済の案内。申込（受付済み）・お支払い（入金）・受講（確定）を分けて表示しています。</small></td></tr>
+      <tr><th>入金管理</th><td>6月の勉強会まで</td><td>admin/applicants.html・admin/index.html</td><td><span class="ok">画面あり</span><small>申込状況（受付済み・キャンセル）と決済状況（入金済み・お支払い待ち・決済失敗・返金済み）を別の列・別の集計にしています。数値は資料の画面例（申込28／入金済23／未入金5）に合わせた見本です。</small></td></tr>
+      <tr><th>連続講座（一括・各回の申込）</th><td>6月の勉強会まで</td><td>detail.html・apply.html（?unit=each）・admin/edit.html</td><td><span class="ok">画面あり</span><small>「全5回まとめて」を基本の候補として表示し、「回ごと」は対応するか調整中の案として切り替えて確認できます。</small></td></tr>
+      <tr><th>リマインドメール</th><td>6月の勉強会まで</td><td>admin/mail.html</td><td><span class="mid">画面あり（送信しない）</span><small>「開催1週間前」は打ち合わせで出た例として、ひな形の名前に「例」と付けています。</small></td></tr>
+      <tr><th>当日受付（名簿・QR）・集計</th><td>6月の勉強会まで</td><td>admin/checkin.html</td><td><span class="mid">名簿での受付は動く／QRは画面の例</span><small>全5回の勉強会は、回ごとに出席を記録します。QRの読み取りは未実装です。</small></td></tr>
+      <tr><th>キャンセル・返金</th><td>追加の機能（p.12）</td><td>admin/applicants.html の詳細</td><td><span class="mid">状態の変更のみ</span><small>返金の手続きは Stripe の管理画面で行う前提で、ここでは状態を「返金済み」にするだけです。条件は未定です。</small></td></tr>
+      <tr><th>インボイス対応の領収書</th><td>追加の機能（p.12）</td><td>決済完了画面の案内</td><td><span class="no">画面なし</span><small>「発行方法は調整中」と案内するだけです。</small></td></tr>
+      <tr><th>管理画面（概要・一覧・登録・申込者・メール・集計）</th><td>—</td><td>admin/ の6画面</td><td><span class="ok">画面あり</span><small>登録・編集では、項目ごとに「調整中と表示する」を選べるようにし、公開前の確認で一覧にしています。</small></td></tr>
+      <tr><th>データの扱い（p.11）</th><td>—</td><td>申込フォームの同意欄／管理画面</td><td><span class="ok">画面に反映</span><small>カードを保存しない旨の表示、メール・電話番号を一部伏せた一覧、CSVは権限のある担当者だけ、担当者ごとのアカウントを画面に書いています。保存期間は未定です。</small></td></tr>
+      <tr><th>特定商取引法に基づく表記</th><td>有料の開始前</td><td>—</td><td><span class="no">未制作</span><small>有料の受付を始める前に必要なページです。</small></td></tr>
+      <tr><th>決済手数料（3.6%）</th><td>—</td><td>admin/edit.html</td><td><span class="mid">注記のみ</span></td></tr>
+    </tbody></table>
+
+    <h2>2．資料と画面の相違点</h2>
+    <p>指示書の内容を優先した箇所と、資料にない表示を加えた箇所です。どちらに合わせるかを確認させてください。</p>
+    <table class="tbl"><thead><tr><th>項目</th><th>資料</th><th>画面（v4）</th></tr></thead><tbody>
+      <tr><th>ページ名・メニュー名</th><td>「セミナー」「セミナー一覧」</td><td>初期値は「セミナー・イベント」。指示書の「セミナー・勉強会」と、「セミナー・勉強会・イベント」に切り替えられます。<small>正式名が未定のためです。</small></td></tr>
+      <tr><th>電話番号</th><td>必須（p.5）</td><td>任意<small>指示書に合わせました。会社名も任意です。</small></td></tr>
+      <tr><th>カード情報の入力</th><td>サイト内のカード番号入力欄（p.6）</td><td>決済サービス（Stripe）の画面に移動して入力<small>カード情報をサイトで扱わないためです（資料p.11の「カード情報を保存しない」とも合います）。</small></td></tr>
+      <tr><th>開催名</th><td>「事業承継・M&amp;Aセミナー」「専門家向け連続講座（6/10）」</td><td>「M&amp;Aオープニングセミナー（仮称）」「士業向けM&amp;A勉強会（仮称）・6月頃」<small>指示書に合わせました。日付も確定していないため「6月頃」としています。</small></td></tr>
+      <tr><th>管理画面のメニュー</th><td>当日受付のメニューなし</td><td>「当日受付・集計」を追加<small>資料p.3の流れ（05 当日受付）と p.12 の QR受付・集計に合わせました。「開催後の集計」はこの画面に含めています。</small></td></tr>
+      <tr><th>申込者一覧のメールアドレス</th><td>すべて表示（p.9）</td><td>一部を伏せて表示し、詳細で「すべて表示」<small>不要な個人情報を画面に出さないためです。</small></td></tr>
+      <tr><th>開催一覧の3件目</th><td>「経営者向け勉強会（準備中）」（p.7）</td><td>載せていません<small>指示書の初期掲載にないためです。</small></td></tr>
+      <tr><th>申込番号</th><td>RS-XXXX</td><td>RS-1001 などの見本<small>形式は未定です。</small></td></tr>
+      <tr><th>定員（管理画面）</th><td>48／60、28／40（p.7）</td><td>資料の数値を見本として使用<small>公開側の詳細では、定員は「調整中」と表示しています。</small></td></tr>
+    </tbody></table>
+
+    <h2>3．初期掲載の2件で「調整中」としている項目</h2>
+    <table class="tbl"><thead><tr><th>開催</th><th>決まっていること</th><th>調整中として表示している項目</th></tr></thead><tbody>
+      <tr><th>M&amp;Aオープニングセミナー（仮称）</th><td>2027年4月14日（水）／無料／パネルディスカッション（M&amp;Aを経験した経営者・専門家）／主催 ROOTSEED（想定）</td><td>時間、開催形式、会場、定員、登壇者、受付開始日（2月中旬の予定）、申込期限、パネルのテーマ</td></tr>
+      <tr><th>士業向けM&amp;A勉強会（仮称）</th><td>6月頃開始／有料／全5回／年2〜3回の開催を構想</td><td>各回の日程・形式・テーマ、時間、会場、定員、講師、受講料、申込の単位（全5回まとめて／回ごと）、受付開始日、申込期限</td></tr>
+    </tbody></table>
+
+    <h2>4．デモで動く範囲・動かない範囲</h2>
+    <table class="tbl"><thead><tr><th>動く（画面の動きを確認できる）</th><th>動かない（本番で作る）</th></tr></thead><tbody>
+      <tr><td><ul class="dot">
+        <li>一覧の絞り込み（件数が増えたとき）、受付状況の切り替え（?state=）</li>
+        <li>申込フォームの入力チェック・エラー表示・確認・修正・完了、ブラウザの「戻る」での値の保持</li>
+        <li>有料の流れ（確認 → 移動 → 決済サービスの見本 → 確認中 → 完了／失敗／中断 → やり直し）</li>
+        <li>管理画面：絞り込み、申込者の詳細、キャンセル・返金の状態変更、複製、公開停止、メールの作成とプレビュー、名簿での受付・取り消し</li>
+        <li>確認ダイアログ（公開・公開停止・キャンセル・送信・CSV出力）</li>
+      </ul></td><td><ul class="dot">
+        <li>申込データの保存、受付状況・残席のサーバーでの判定</li>
+        <li>メールの送信（自動返信・リマインド・一斉配信）</li>
+        <li>決済（Stripe との連携、入金の自動反映、返金）</li>
+        <li>CSV の出力、QRコードの発行と読み取り</li>
+        <li>ログイン・担当者ごとの権限、操作の記録</li>
+        <li>管理画面での保存（ページを開き直すと元に戻ります）</li>
+      </ul></td></tr>
+    </tbody></table>
+
+    <h2>5．決める必要があること</h2>
+    <table class="tbl"><thead><tr><th>事項</th><th>画面での扱い</th></tr></thead><tbody>
+      <tr><th>ページ・メニューの正式名</th><td>3案を切り替えられます（初期値「セミナー・イベント」）。</td></tr>
+      <tr><th>2件の正式な開催名</th><td>どちらも「（仮称）」と表示しています。</td></tr>
+      <tr><th>勉強会の申込の単位</th><td>全5回まとめて（基本の候補）と、回ごとの両方の画面を用意しています。</td></tr>
+      <tr><th>受講料・お支払いの期限</th><td>金額は「XX,XXX円（調整中）」。お支払い待ちの席をいつまで確保するかも未定です。</td></tr>
+      <tr><th>キャンセル・返金の条件</th><td>「受付開始までにお知らせします」と表示しています。</td></tr>
+      <tr><th>領収書（インボイス対応）の発行方法</th><td>決済完了画面で「調整中」と案内しています。</td></tr>
+      <tr><th>QRコードの方式</th><td>当日受付の画面に「画面の例・未実装」として置いています。</td></tr>
+      <tr><th>リマインドを送る時期</th><td>「開催1週間前」は打ち合わせで出た例として扱っています。</td></tr>
+      <tr><th>電話番号を必須にするか</th><td>指示書に合わせて任意にしています（資料は必須）。</td></tr>
+      <tr><th>申込番号の形式</th><td>見本の番号を表示しています。</td></tr>
+      <tr><th>イベント（交流会など）を載せる運用</th><td>種別として登録・表示はできますが、実際に載せる催しは決まっていません。</td></tr>
+    </tbody></table>
+
+    <h2 id="check">6．確認したこと・残っている課題</h2>
+    <h3>確認したこと</h3>
+    <ul class="dot" id="checked">
+      <li>ヘッドレスChromeで全画面を PC1440・SP390 で撮影し、横スクロール・はみ出し・画像切れ・コンソールエラー・11px未満の文字を検査しました（screenshots/check.json）。</li>
+      <li>内蔵ブラウザで、有料の申込を入力から決済完了まで操作し、失敗・やり直し、完了後にブラウザの「戻る」を押しても決済の画面に戻らないことを確認しました。</li>
+      <li>管理画面で、申込者の詳細 → キャンセルの確認 → 状態の反映、当日受付の受付・取り消し・出席数の反映を確認しました。</li>
+    </ul>
+    <h3>残っている課題</h3>
+    <ul class="dot">
+      <li>iPhone・Android の実機、Safari・Firefox では確認していません。</li>
+      <li>JavaScript が無効の環境では、一覧・詳細・フォーム・管理画面は表示されません（本番では CMS から HTML を出力する想定です）。</li>
+      <li>特定商取引法に基づく表記、領収書、QRコードの画面は未制作です。</li>
+      <li>管理画面は業務用の共通デザインで、A・B・C案の切り替えには合わせていません。</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

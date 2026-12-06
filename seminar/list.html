@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja" data-theme="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>セミナー・イベント｜ROOTSEED ルートシード株式会社（カンプ）</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/seminar.css">
+<link rel="stylesheet" href="css/decor.css">
+<link rel="stylesheet" href="css/v4.css">
+<script src="js/data.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/list.js" defer></script>
+</head>
+<body data-page="list">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="lh" aria-labelledby="pg-title">
+    <div class="wrap">
+      <nav class="bc" aria-label="現在の位置"><ol><li><a href="#" data-dummy="トップページ">トップ</a></li><li><span aria-current="page" data-sec>セミナー・イベント</span></li></ol></nav>
+      <div class="lh__grid">
+        <div class="lh__text">
+          <p class="eb" data-sec-en>Seminar &amp; Event</p>
+          <h1 class="lh__h1" id="pg-title" data-sec-h1><span class="mk">セミナー</span>・<br>イベント</h1>
+          <p class="lh__lead">M&amp;Aや事業承継について、経営者の方に向けたセミナーと、士業の方に向けた連続講座の勉強会を開催します。交流会などのイベントを開催する場合も、このページでお知らせします。</p>
+          <dl class="lh__kinds">
+            <div><dt><span class="kd kd--seminar">セミナー<span>1回</span></span></dt><dd>1回で完結する催しです。経験者や専門家の話を聞き、考えるきっかけにしていただく内容です。</dd></div>
+            <div><dt><span class="kd kd--course">勉強会<span>全5回</span></span></dt><dd>全5回などで、テーマを順に学ぶ有料の講座です。まとめてのお申し込みを基本に考えています。</dd></div>
+            <div><dt><span class="kd kd--event">イベント<span>1回</span></span></dt><dd>講演や講座の形に限らない催しです（交流会など）。開催する場合は、内容と参加方法をこのページでご案内します。</dd></div>
+          </dl>
+        </div>
+        <div class="lh__visual">
+          <figure>
+            <div class="pic pic--lg"><img id="hero-img" alt="" width="1536" height="1024" fetchpriority="high"></div>
+            <figcaption class="lh__cap" id="hero-cap">写真はイメージです</figcaption>
+          </figure>
+          <div class="lh__deco" id="hero-deco" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="lbar">
+        <a class="lbar__n" href="#upcoming"><span>開催予定</span><b><span id="count-up">–</span><small>件</small></b><svg class="arw" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="lbar__n" href="#past"><span>終了済み</span><b><span id="count-past">–</span><small>件</small></b><svg class="arw" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <div id="next-slot" class="lbar__slot"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="upcoming" aria-labelledby="up-title">
+    <div class="wrap">
+      <div class="sec__hd">
+        <div>
+          <p class="eb">Upcoming</p>
+          <h2 class="sec__h2" id="up-title">開催予定</h2>
+        </div>
+        <p class="sec__desc">お申し込みは、各詳細ページから受け付けます。有料の勉強会は、お申し込みの後にオンライン決済（クレジットカード）へ進みます。日時・会場など「調整中」の項目は、決まり次第このページに掲載します。</p>
+      </div>
+      <div class="flt" role="group" aria-labelledby="flt-title">
+        <h3 class="vh" id="flt-title">開催予定を絞り込む</h3>
+        <div class="flt__rows">
+          <div class="flt__row"><span class="flt__lb" id="lb-kind">種別</span><div class="flt__chips" id="flt-kind" role="group" aria-labelledby="lb-kind"></div></div>
+          <div class="flt__row"><span class="flt__lb" id="lb-fee">参加費</span><div class="flt__chips" id="flt-fee" role="group" aria-labelledby="lb-fee"></div></div>
+        </div>
+        <div class="flt__state">
+          <p aria-live="polite" id="flt-live"><b id="flt-n">–</b>件を表示<span id="flt-cond"></span></p>
+          <button class="flt__clear" type="button" id="flt-clear" hidden><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>絞り込みを解除</button>
+        </div>
+      </div>
+      <div class="nores" id="up-empty" hidden>
+        <p class="nores__t">条件に合う開催はありません</p>
+        <p id="nores-msg"></p>
+        <div class="nores__acts" id="nores-acts"></div>
+      </div>
+      <div id="up-list"></div>
+      <noscript><p class="empty">セミナーの一覧を表示するには、JavaScriptを有効にしてください。</p></noscript>
+    </div>
+  </section>
+
+  <section class="past" id="past" aria-labelledby="past-title">
+    <div class="wrap">
+      <div class="sec__hd">
+        <div>
+          <p class="eb">Archive</p>
+          <h2 class="sec__h2" id="past-title" data-sec>終了したセミナー・イベント</h2>
+        </div>
+        <p class="sec__desc">終了した回は、内容を確認できるよう詳細ページを残します。</p>
+      </div>
+      <p class="past-empty" id="past-empty" hidden data-sec>終了したセミナー・イベントは、まだありません。開催後は、この欄に内容を残します。</p>
+      <ol class="pl" id="past-list"></ol>
+    </div>
+  </section>
+
+  <section class="cband" aria-labelledby="c-title">
+    <div class="wrap">
+      <div class="cband__in">
+        <div>
+          <h2 id="c-title" data-sec>セミナー・イベントの内容や、個別のご相談について</h2>
+          <p>参加を迷っている方、日程が合わない方は、お問い合わせフォームからご連絡ください。</p>
+        </div>
+        <a class="btn btn--line" href="#" data-dummy="お問い合わせ">お問い合わせ<svg class="arw" viewBox="0 0 20 10" aria-hidden="true"><path d="M0 5h18M14 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>

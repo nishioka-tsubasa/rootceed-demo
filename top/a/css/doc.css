@@ -1,0 +1,96 @@
+/* 比較ページ・画像一覧ページ用（カンプ本体とは別の、確認用の簡素なスタイル） */
+:root {
+  --ink: #1d2320;
+  --sub: #5b625e;
+  --line: #d9dcda;
+  --bg: #fff;
+  --soft: #f3f4f3;
+  --green: #2f5d46;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.doc {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+  font-feature-settings: "palt";
+  letter-spacing: .02em;
+}
+.doc a { color: var(--green); }
+.doc code { font-size: .9em; background: var(--soft); padding: .1em .35em; border-radius: 3px; word-break: break-all; }
+.doc h1, .doc h2, .doc h3 { line-height: 1.4; word-break: auto-phrase; font-weight: 700; }
+.doc h1 { font-size: 30px; margin: 0 0 16px; }
+.doc h2 { font-size: 22px; margin: 0 0 20px; padding-top: 8px; }
+.doc h3 { font-size: 17px; margin: 28px 0 8px; }
+.doc small { color: var(--sub); }
+
+.doc__hd, .doc__sec { max-width: 1120px; margin: 0 auto; padding: 48px 32px; }
+.doc__hd { padding-top: 56px; }
+.doc__sec { border-top: 1px solid var(--line); }
+.doc__lead { font-size: 16px; max-width: 46em; }
+.doc ul, .doc ol { padding-left: 1.4em; }
+.doc li { margin: 4px 0; }
+
+/* 3案の入口 */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+.plan { display: flex; flex-direction: column; gap: 10px; }
+.plan__shot { display: block; aspect-ratio: 1440 / 900; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; }
+.plan__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.plan__ttl { font-size: 18px; font-weight: 700; margin: 6px 0 0; }
+.plan__links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.plan p { margin: 0; }
+
+/* 表 */
+.doc__tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc__tbl th, .doc__tbl td { border-bottom: 1px solid var(--line); padding: 12px 10px; vertical-align: top; text-align: left; }
+.doc__tbl th { font-size: 12px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+.doc__tbl img { width: 150px; height: auto; display: block; border-radius: 3px; }
+body.doc > .doc__tbl { max-width: 1120px; margin: 0 auto 80px; }
+
+.st { display: inline-block; font-size: 12px; line-height: 1.7; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; }
+.doc__tbl a, .doc__tbl code, .doc__sec code { overflow-wrap: anywhere; }
+.st--ok { color: var(--green); }
+.st--part { color: #8a6a1f; }
+.st--ng { color: #a33a2c; }
+
+/* 画面写真の並び */
+.shots { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; align-items: start; margin: 12px 0 28px; }
+.shots a { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.shots img { width: 100%; display: block; }
+.shots figcaption { font-size: 12px; color: var(--sub); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.note { background: var(--soft); padding: 18px 22px; border-radius: 4px; }
+
+@media (max-width: 767px) {
+  body.doc { font-size: 14px; }
+  .doc__hd, .doc__sec { padding: 32px 16px; }
+  .doc h1 { font-size: 24px; }
+  .plans, .two { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: 1fr 1fr; }
+  /* SPでは表を行ごとの縦積みにする */
+  .doc__tbl, .doc__tbl tbody, .doc__tbl tr, .doc__tbl td { display: block; width: auto; }
+  .doc__tbl thead { display: none; }
+  .doc__tbl tr { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .doc__tbl td { border: 0; padding: 2px 0; }
+  .doc__tbl td:first-child { font-size: 12px; color: var(--sub); }
+  body.doc > .doc__tbl { padding: 0 16px; }
+  body.doc > .doc__tbl td:first-child { font-size: inherit; color: inherit; }
+  .doc__tbl img { width: 100%; max-width: 240px; margin-bottom: 6px; }
+}
+
+/* top6 と top8 の並べ比べ（top8で追加） */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 8px; }
+.ba figure { margin: 0; }
+.ba img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; }
+.ba figcaption { font-size: 13px; color: var(--sub); margin-top: 6px; }
+.ba--sp { grid-template-columns: repeat(4, 1fr); }
+.keep, .fix { margin: 0; }
+.keep b, .fix b { display: inline-block; min-width: 5.5em; }
+@media (max-width: 767px) {
+  .ba { grid-template-columns: 1fr; }
+  .ba--sp { grid-template-columns: 1fr 1fr; }
+}

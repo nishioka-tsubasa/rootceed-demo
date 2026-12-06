@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTSEED セミナー・イベント（v4）｜画面一覧（JavaScriptなしで読める版）</title>
+<style>
+  body { margin: 0; padding: 32px 20px 64px; font: 16px/1.85 "Hiragino Sans", "Yu Gothic", sans-serif; color: #18201c; background: #fff; }
+  main { max-width: 880px; margin: 0 auto; }
+  h1 { font-size: 24px; line-height: 1.5; margin: 0; }
+  h2 { font-size: 19px; margin: 48px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #18201c; }
+  h3 { font-size: 16px; margin: 28px 0 6px; }
+  p, li { margin: 0; }
+  p + p { margin-top: 10px; }
+  ul { padding-left: 1.4em; margin: 8px 0 0; }
+  li + li { margin-top: 6px; }
+  a { color: #1f4a37; overflow-wrap: anywhere; }
+  .note { margin-top: 16px; padding: 14px 16px; background: #f3f5f4; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #e2e6e3; text-align: left; vertical-align: top; }
+  th { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ROOTSEED セミナー・イベント（v4）画面一覧</h1>
+  <p class="note">このページは、JavaScriptを実行しなくても内容が読めるように書いたものです。各画面はスクリーンショット（PC 1440px・SP 390px）で確認できます。開催情報は仮の内容で「調整中」の項目を含み、申込・決済・メール送信は行われません。管理画面の申込者は自動で作った見本です。</p>
+
+  <h2>このカンプについて</h2>
+  <p>経営支援会社「ROOTSEED（ルートシード株式会社）」のWebサイトに追加する、セミナー・イベントの告知・申込・決済の画面と、管理画面のデザインカンプです。提案資料「ROOTSEED_セミナー申込管理機能_20261204」に合わせて、前回の版（v3）をもとに作りました。</p>
+  <ul>
+    <li>初期掲載：M&amp;Aオープニングセミナー（2027年4月14日・無料・パネルディスカッション）と、士業向けM&amp;A勉強会（2027年6月頃開始・有料・全5回）。開催名はどちらも仮称です。</li>
+    <li>種別：セミナー（1回）／勉強会（連続講座）／イベント（交流会など）。ページ名は「セミナー・イベント」を初期値とし、ほかの案にも切り替えられます。</li>
+    <li>有料の申込は、確認画面の後に決済サービス（Stripe）の画面へ移動します。カード情報を当サイトで入力・保存する画面はありません。</li>
+    <li>申込の受付と入金の確認は別の状態として表示し、管理画面でも別に集計しています。</li>
+  </ul>
+
+  <h2>画面</h2>
+  <table>
+    <tr><th>画面</th><th>画像</th><th>見どころ</th></tr>
+<tr><td>一覧（初期掲載の2件）</td><td><a href="screenshots/01_list_pc_full.png">PC</a>　<a href="screenshots/01_list_sp_full.png">SP</a></td><td>単発のセミナーと全5回の勉強会をタグで区別。2件でも間延びしない大きな組み方</td></tr>
+<tr><td>一覧：件数が増えたとき</td><td><a href="screenshots/01m_list-many_pc_full.png">PC</a>　<a href="screenshots/01m_list-many_sp_full.png">SP</a></td><td>4件以上で絞り込み（種別・参加費）が出る。表示確認用の項目を追加</td></tr>
+<tr><td>無料セミナー詳細（4/14）</td><td><a href="screenshots/03_detail-open_pc_full.png">PC</a>　<a href="screenshots/03_detail-open_sp_full.png">SP</a></td><td>パネルディスカッションの内容、登壇者（調整中）、主催・協力、開催概要。未定の項目は「調整中」</td></tr>
+<tr><td>無料セミナー詳細：満席</td><td><a href="screenshots/05_detail-full_pc_full.png">PC</a>　<a href="screenshots/05_detail-full_sp_full.png">SP</a></td><td>申込ボタンの代わりに理由と一覧への導線</td></tr>
+<tr><td>全5回の勉強会詳細：受付開始前</td><td><a href="screenshots/07_course-soon_pc_full.png">PC</a>　<a href="screenshots/07_course-soon_sp_full.png">SP</a></td><td>受付開始の予定と、受講料が調整中であること</td></tr>
+<tr><td>全5回の勉強会詳細：受付中</td><td><a href="screenshots/07o_course-open_pc_full.png">PC</a>　<a href="screenshots/07o_course-open_sp_full.png">SP</a></td><td>第1〜5回のカリキュラム（テーマ案）、申込方法（全5回まとめてが基本の候補）、お支払いの流れ</td></tr>
+<tr><td>全5回の勉強会詳細：回ごとの申込</td><td><a href="screenshots/07u_course-each_pc_full.png">PC</a>　<a href="screenshots/07u_course-each_sp_full.png">SP</a></td><td>回ごとの申込にした場合の表示（対応するか調整中）</td></tr>
+<tr><td>イベント詳細（表示確認用）</td><td><a href="screenshots/08_event-open_pc_full.png">PC</a>　<a href="screenshots/08_event-open_sp_full.png">SP</a></td><td>交流会などの種別の表示例</td></tr>
+<tr><td>申込：入力（無料）</td><td><a href="screenshots/09_apply-input_pc_full.png">PC</a>　<a href="screenshots/09_apply-input_sp_full.png">SP</a></td><td>会社名・電話番号は任意、必須・任意の表示、個人情報の同意</td></tr>
+<tr><td>申込：エラー表示</td><td><a href="screenshots/10_apply-error_pc_full.png">PC</a>　<a href="screenshots/10_apply-error_sp_full.png">SP</a></td><td>上部のエラー一覧と各項目の下のエラー</td></tr>
+<tr><td>申込：確認</td><td><a href="screenshots/11_apply-confirm_pc_full.png">PC</a>　<a href="screenshots/11_apply-confirm_sp_full.png">SP</a></td><td>項目ごとの「修正」</td></tr>
+<tr><td>申込：完了（イメージ）</td><td><a href="screenshots/12_apply-done_pc_full.png">PC</a>　<a href="screenshots/12_apply-done_sp_full.png">SP</a></td><td>本番での表示を点線の枠で区別</td></tr>
+<tr><td>勉強会の申込：入力（回を選ぶ）</td><td><a href="screenshots/13e_course-each_pc_full.png">PC</a>　<a href="screenshots/13e_course-each_sp_full.png">SP</a></td><td>受講する回の選択</td></tr>
+<tr><td>勉強会の申込：確認</td><td><a href="screenshots/14_course-confirm_pc_full.png">PC</a>　<a href="screenshots/14_course-confirm_sp_full.png">SP</a></td><td>お支払い金額（調整中）と、決済サービスへ移動する流れ</td></tr>
+<tr><td>決済：Stripeへ移動</td><td><a href="screenshots/15_pay-redirect_pc_full.png">PC</a>　<a href="screenshots/15_pay-redirect_sp_full.png">SP</a></td><td>申込は受付済み・お支払いは待ち・受講は未確定</td></tr>
+<tr><td>決済：Stripeの画面（作らない）</td><td><a href="screenshots/15s_pay-stripe_pc_full.png">PC</a>　<a href="screenshots/15s_pay-stripe_sp_full.png">SP</a></td><td>当サイトの外であることを示す外枠と、結果を選ぶボタンだけ</td></tr>
+<tr><td>決済：確認中</td><td><a href="screenshots/16_pay-processing_pc_full.png">PC</a>　<a href="screenshots/16_pay-processing_sp_full.png">SP</a></td><td></td></tr>
+<tr><td>決済：完了</td><td><a href="screenshots/17_pay-success_pc_full.png">PC</a>　<a href="screenshots/17_pay-success_sp_full.png">SP</a></td><td>申込（受付済み）・入金（確認済み）・受講（確定）を分けて表示</td></tr>
+<tr><td>決済：失敗</td><td><a href="screenshots/18_pay-failed_pc_full.png">PC</a>　<a href="screenshots/18_pay-failed_sp_full.png">SP</a></td><td>料金は請求されていないこと、やり直しの導線</td></tr>
+<tr><td>決済：中断</td><td><a href="screenshots/19_pay-canceled_pc_full.png">PC</a>　<a href="screenshots/19_pay-canceled_sp_full.png">SP</a></td><td></td></tr>
+<tr><td>決済：やり直し（メールのリンクから）</td><td><a href="screenshots/20_pay-retry_pc_full.png">PC</a>　<a href="screenshots/20_pay-retry_sp_full.png">SP</a></td><td></td></tr>
+<tr><td>管理：概要</td><td><a href="screenshots/30_admin-dash_pc_full.png">PC</a>　<a href="screenshots/30_admin-dash_sp_full.png">SP</a></td><td>開催予定、公開・下書き、申込数、入金済み、対応が必要な申込</td></tr>
+<tr><td>管理：一覧</td><td><a href="screenshots/31_admin-events_pc_full.png">PC</a>　<a href="screenshots/31_admin-events_sp_full.png">SP</a></td><td>複製・公開停止（確認あり）</td></tr>
+<tr><td>管理：登録・編集（全5回）</td><td><a href="screenshots/32_admin-edit_pc_full.png">PC</a>　<a href="screenshots/32_admin-edit_sp_full.png">SP</a></td><td>種別、回ごとの日程、項目ごとの「調整中と表示」、公開状態と受付状態</td></tr>
+<tr><td>管理：申込者・決済</td><td><a href="screenshots/33_admin-applicants_pc_full.png">PC</a>　<a href="screenshots/33_admin-applicants_sp_full.png">SP</a></td><td>申込状況と決済状況を別に集計・絞り込み、メールは一部を伏せて表示</td></tr>
+<tr><td>管理：メール配信</td><td><a href="screenshots/34_admin-mail_pc_full.png">PC</a>　<a href="screenshots/34_admin-mail_sp_full.png">SP</a></td><td>ひな形、宛先の選択、差し込みのプレビュー、送信前の確認、履歴</td></tr>
+<tr><td>管理：当日受付・集計</td><td><a href="screenshots/35_admin-checkin_pc_full.png">PC</a>　<a href="screenshots/35_admin-checkin_sp_full.png">SP</a></td><td>名簿での受付、QRの画面例（未実装）、回ごとの出席</td></tr>
+  </table>
+
+  <h2>資料</h2>
+  <ul>
+    <li><a href="notes.html">notes.html</a>：資料の機能と画面の対応、資料と画面の相違点、調整中の項目、デモの範囲、決める必要があること、残っている課題</li>
+    <li><a href="compare/index.html">compare/index.html</a>：v3・v4 の比較</li>
+    <li><a href="screenshots/index.html">screenshots/index.html</a>：すべてのスクリーンショット（375・430・768・1366px、A・B・C案を含む）</li>
+    <li><a href="index.html">index.html</a>：操作できるプレビュー（ブラウザで開く場合）</li>
+  </ul>
+</main>
+</body>
+</html>

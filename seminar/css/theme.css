@@ -1,0 +1,134 @@
+/* =========================================================
+   ROOTSEED セミナー・イベント｜テーマの値（色・書体・形・写真の扱い）
+   ---------------------------------------------------------
+   トップページ案が決まったら、このファイルと decor.css を差し替えます。
+   レイアウト（seminar.css）はここで定義した変数だけを参照します。
+     <html data-theme="base|a|b|c" data-media="photo|illust">
+   base … 共通（どの案とも合わせやすい標準）
+   a    … A案　大きな明朝と図形（Zen Old Mincho／深緑・からし・セージ）
+   b    … B案　雑誌の特集号のような誌面（Shippori Mincho B1／深緑・金茶）
+   c    … C案　町の一角をたどるイラスト（Zen Maru Gothic／墨・朱・黄土・灰青）
+   ヘッダー・フッターの形は js/app.js の HEADERS / FOOTERS、
+   見出しまわりの装飾は css/decor.css で、テーマごとに切り替えます。
+   ========================================================= */
+
+:root,
+[data-theme="base"] {
+  --ink: #18201c;
+  --sub: #48514c;
+  --mute: #6c746f;
+  --line: #e2e6e3;
+  --line-2: #c9d0cb;
+  --bg: #ffffff;
+  --bg-2: #f3f5f4;          /* 帯・パネル（クリーム色は使わない） */
+  --bg-ink: #17241e;        /* フッター */
+  --ft-ink: rgba(255,255,255,.86);
+
+  --key: #1f4a37;           /* 主ボタン・受付中 */
+  --key-hover: #163829;
+  --key-ink: #ffffff;
+  --key-soft: #e3eee7;
+  --accent: #8a5d0a;        /* 残りわずか（文字として読める濃さ） */
+  --accent-soft: #f8eccf;
+  --off: #5d6560;           /* 満席・受付終了の文字 */
+  --off-soft: #eceeed;
+
+  --error: #b3261e;
+  --error-soft: #fdf0ef;
+  --ok: #1d6a44;
+  --focus: #2b62d9;
+
+  --f-head: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-num: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --head-weight: 600;
+  --num-weight: 300;
+  --head-tracking: .06em;
+
+  --radius: 0px;            /* パネル・入力欄 */
+  --radius-btn: 0px;
+  --radius-tag: 2px;
+  --img-radius: 0px;        /* 写真の角（大きい写真） */
+  --img-radius-s: 0px;      /* 写真の角（一覧・小さい写真） */
+  --img-ratio-row: 4 / 3;   /* 一覧の写真の比率 */
+  --img-bg: var(--bg-2);
+}
+
+/* ---- A案：大きな明朝と図形 ---- */
+[data-theme="a"] {
+  --ink: #1b2420;
+  --sub: #434c46;
+  --line: #e6ece7;
+  --line-2: #cbd5cd;
+  --bg-2: #f1f5f1;
+  --bg-ink: #1b2a22;
+  --key: #1f4a37;
+  --key-hover: #173a2b;
+  --key-soft: #e1ebe1;
+  --accent: #87590b;
+  --accent-soft: #f6e9cb;
+  --mustard: #cf9d38;
+  --sage: #a9bea9;
+  --f-head: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
+  --f-num: "Jost", "Helvetica Neue", sans-serif;
+  --head-weight: 700;
+  --img-radius: 0 12rem 0 0;     /* 図形の案：写真の1つの角を大きく丸める */
+  --img-radius-s: 0 4.8rem 0 0;
+}
+
+/* ---- B案：雑誌の特集号のような誌面 ---- */
+[data-theme="b"] {
+  --ink: #15191b;
+  --sub: #4b5154;
+  --mute: #6d7275;
+  --line: #e3e4e1;
+  --line-2: #cfd1cd;
+  --bg-2: #f3f3f1;
+  --bg-ink: #15191b;
+  --key: #23493a;
+  --key-hover: #19372b;
+  --key-soft: #e4ebe6;
+  --accent: #7d5d1f;
+  --accent-soft: #f2eadb;
+  --gold: #a8853f;
+  --f-head: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+  --f-num: "Cormorant Garamond", "Times New Roman", serif;
+  --head-weight: 600;
+  --num-weight: 500;
+  --head-tracking: .04em;
+  --img-ratio-row: 3 / 2;
+}
+
+/* ---- C案：町の一角をたどるイラスト（top9 C案に合わせる） ---- */
+[data-theme="c"] {
+  --ink: #2b2724;
+  --sub: #5a534d;
+  --mute: #6f6862;
+  --line: #e4e0da;
+  --line-2: #cfc9c1;
+  --bg-2: #f4f2ef;
+  --bg-ink: #2b2724;
+  --key: #c9472c;          /* 朱（白文字が読める濃さに調整） */
+  --key-hover: #ab3a23;
+  --key-ink: #ffffff;
+  --key-soft: #fbe9e4;
+  --accent: #8a5a0c;
+  --accent-soft: #f8ebcf;
+  --odo: #dca543;          /* 黄土：見出しの下線 */
+  --hai: #6f8b96;          /* 灰青 */
+  --off: #5f5953;
+  --off-soft: #eeebe7;
+  --focus: #2b62d9;
+  --f-head: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --f-num: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --head-weight: 700;
+  --num-weight: 700;
+  --head-tracking: .04em;
+  --radius: 10px;
+  --radius-btn: 999px;
+  --radius-tag: 999px;
+  --img-radius: 14px;
+  --img-radius-s: 10px;
+  --img-bg: #f4f2ef;
+}

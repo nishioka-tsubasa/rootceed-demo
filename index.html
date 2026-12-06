@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTSEED Webサイト　デザイン確認用</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #f4f5f7; color: #1d2433; font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; font-size: 15px; line-height: 1.85; letter-spacing: .02em; }
+a { color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 56px 32px 80px; }
+h1 { margin: 0; font-size: 26px; line-height: 1.5; }
+.lead { margin: 12px 0 0; color: #4a5263; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 40px 0 0; padding: 0; list-style: none; }
+.plan { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dde1e8; border-radius: 10px; background: #fff; }
+.plan__ph { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid #dde1e8; background: #eef0f4; }
+.plan__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.plan__b { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 22px; }
+.plan__k { font-size: 13px; font-weight: 700; color: #6a7387; }
+.plan h2 { margin: 2px 0 0; font-size: 20px; line-height: 1.5; }
+.plan p { margin: 10px 0 0; color: #4a5263; }
+.plan__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+.btn { display: inline-block; padding: 8px 16px; border-radius: 99px; background: #14213d; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.btn--line { background: #fff; color: #14213d; box-shadow: inset 0 0 0 1px #14213d; }
+.btn:hover { opacity: .85; }
+.note { margin-top: 40px; padding: 20px 24px; border-radius: 10px; background: #fff; border: 1px solid #dde1e8; }
+.note h2 { margin: 0; font-size: 16px; }
+.note ul { margin: 8px 0 0; padding-left: 1.2em; color: #4a5263; }
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .wrap { padding: 40px 20px 64px; } }
+</style>
+<style>.sec { margin-top: 56px; } .sec > h2 { margin: 0; font-size: 20px; } .sec > p { margin: 6px 0 0; color: #4a5263; } .plans--2 { grid-template-columns: repeat(2, 1fr); } @media (max-width: 900px) { .plans--2 { grid-template-columns: 1fr; } }</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ROOTSEED Webサイト　デザイン確認用</h1>
+  <p class="lead">トップページのA・B・C案と、セミナー・イベントの公開ページ・管理画面のデザインです。確認用のページのため、検索結果には表示されない設定にしています。</p>
+
+  <section class="sec">
+    <h2>トップページ（A・B・C案）</h2>
+    <p>3案はどれも対等な提案候補です。</p>
+    <ul class="plans">
+      <li class="plan"><a class="plan__ph" href="top/a/a.html"><img src="top/a/screenshots/A_pc_fv.png" alt="A案のFV"></a><div class="plan__b"><span class="plan__k">A案</span><h2>文字と図形で見せるページ</h2><div class="plan__links"><a class="btn" href="top/a/a.html">ページを開く</a><a class="btn btn--line" href="top/a/index.html">説明を見る</a></div></div></li>
+      <li class="plan"><a class="plan__ph" href="top/b/b.html"><img src="top/b/screenshots/B_pc_fv.png" alt="B案のFV"></a><div class="plan__b"><span class="plan__k">B案</span><h2>写真が主役のページ</h2><div class="plan__links"><a class="btn" href="top/b/b.html">ページを開く</a><a class="btn btn--line" href="top/b/index.html">説明を見る</a></div></div></li>
+      <li class="plan"><a class="plan__ph" href="top/c/c.html"><img src="top/c/screenshots/C_fv_1440.png" alt="C案のFV"></a><div class="plan__b"><span class="plan__k">C案</span><h2>通りを進みながら事業を知るページ</h2><div class="plan__links"><a class="btn" href="top/c/c.html">ページを開く</a><a class="btn btn--line" href="top/c/index.html">説明を見る</a></div></div></li>
+    </ul>
+    <p style="margin-top:16px"><a href="top/index.html">3案の一覧（各案の「開催予定なし」の表示もこちら）</a></p>
+  </section>
+
+  <section class="sec">
+    <h2>セミナー・イベント</h2>
+    <p>申込・決済・メール送信・CSV出力は行われません。開催情報は仮の内容で、管理画面の申込者は自動で作った見本です。</p>
+    <ul class="plans plans--2">
+      <li class="plan"><div class="plan__b"><span class="plan__k">公開ページ</span><h2>一覧・詳細・申込</h2><p>プレビューでは、画面・ページ名・配色（A・B・C案に合わせた色）・幅を切り替えて確認できます。</p><div class="plan__links"><a class="btn" href="seminar/index.html">プレビューを開く</a><a class="btn btn--line" href="seminar/list.html">一覧ページ</a><a class="btn btn--line" href="seminar/notes.html">説明を見る</a></div></div></li>
+      <li class="plan"><div class="plan__b"><span class="plan__k">管理画面</span><h2>セミナーの登録・申込者の管理</h2><p>概要・一覧・登録／編集・申込者と決済・メール配信・当日受付と集計の画面です。</p><div class="plan__links"><a class="btn" href="seminar/admin/index.html">管理画面を開く</a></div></div></li>
+    </ul>
+  </section>
+
+  <div class="note">
+    <h2>見るときの注意</h2>
+    <ul>
+      <li>写真・イラストの多くはカンプ用に生成した画像で、実在の人物・現場ではありません。実績・事例の写真は kanoto.co.jp に掲載されている実際の写真で、新しいサイトに掲載してよいかは確認が必要です。</li>
+      <li>所在地・電話番号、セミナーの日程、お知らせ・コラムの記事は、表示を確認するための見本です。</li>
+      <li>確認はパソコンの Chrome で行いました。実機（iPhone・Android）と Safari では、まだ確認していません。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

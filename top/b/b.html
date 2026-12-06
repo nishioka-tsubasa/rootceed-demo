@@ -8,9 +8,9 @@
 <meta name="description" content="経営コンサルティングを中心に、事業承継・M&amp;A支援、農業・地域活性化の支援を行うルートシード株式会社のWebサイトです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@400;500&family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/b.css?v=3">
+<link rel="stylesheet" href="css/b.css?v=5">
 </head>
 <body>
 <header class="hd">
@@ -24,184 +24,189 @@
 </header>
 
 <main>
-<!-- ===== FV：1枚の大きな写真の上に、キャッチを置く。下に仕事の場面の写真を3枚並べる ===== -->
-<section class="fv">
-  <div class="fv__ph"><img src="assets/photo/BY01-fv-meeting.jpg" alt="明るい事務所で、社員がノートパソコンと資料を見ながら話している" width="1536" height="1024" fetchpriority="high"></div>
-  <div class="fv__copy">
-    <p class="fv__kick">経営コンサルティング<span>／</span>事業承継・M&amp;A支援</p>
-    <h1 class="fv__h"><span>いまの経営を整えて、</span><span>事業を次へつなぐ。</span></h1>
-    <a class="fv__go" href="#business">事業紹介を見る</a>
-  </div>
-  <a class="fv__ev ev-has" href="#events"><small>セミナー・イベント</small><span>開催予定 2件　次回 4月14日（水）</span></a>
-  <a class="fv__ev ev-none" href="#events"><small>セミナー・イベント</small><span>現在、開催予定はありません</span></a>
-</section>
-<div class="strip" aria-label="仕事の場面">
-  <figure><img src="assets/photo/BL02-strip-shop.jpg" alt="朝のベーカリーで、店主がパンを棚に並べている" width="1536" height="1024"></figure>
-  <figure><img src="assets/photo/BL03-strip-desk.jpg" alt="ノートパソコンとグラフの資料を前に、数字を確かめる手元" width="1536" height="1024"></figure>
-  <figure><img src="assets/photo/BL04-strip-factory.jpg" alt="明るい工場で、部品を手に取って確かめ、タブレットに記録している手元" width="1536" height="1024"></figure>
-</div>
-
-<!-- ===== 私たちについて：考え方（ブランドの一文）→ 社名の意味 ===== -->
-<section class="about" id="about" aria-labelledby="about-h">
-  <div class="about__l">
-    <p class="eyebrow" id="about-h">私たちについて<span>About</span></p>
-    <p class="about__h" data-reveal>事業の本質を追求し、<br>お客さまとともに前進し、<br>ビジネスの成功と継承を<br class="sp-br">目指します。</p>
-  </div>
-  <div class="about__r" data-reveal>
-    <p>ルートシード株式会社は、経営コンサルティングを中心に、事業承継・<span class="nw">M&amp;A</span>の支援と、<span class="nw">農業・地域活性化</span>の支援を行っています。決算書の数字だけで判断せず、店や工場、事務所に足を運び、働く方の話を伺うところから始めます。</p>
-    <dl class="name">
-      <div><dt>Root</dt><dd>本質を捉え、経営の根幹を強くする</dd></div>
-      <div><dt>Proceed</dt><dd>クライアントとともに、次のステージへ進む</dd></div>
-      <div><dt>Succeed</dt><dd>事業の成功と、未来への承継を実現する</dd></div>
-    </dl>
-    <a class="more" href="#">代表あいさつ・会社概要</a>
-  </div>
-</section>
-
-<!-- ===== 事業紹介：主軸の経営コンサルティング → 支援分野2つ → 別事業の行政書士事務所 ===== -->
-<section class="biz" id="business" aria-labelledby="biz-h">
-  <div class="sec-hd">
-    <p class="eyebrow">事業紹介<span>Business</span></p>
-    <h2 class="sec-hd__h" id="biz-h">経営コンサルティングを中心に、<br class="pc-br">事業承継・<span class="nw">M&amp;A</span>と、<span class="nw">農業・地域活性化</span>を<span class="nw">支援しています。</span></h2>
-  </div>
-
-  <article class="main" data-reveal>
-    <figure class="main__ph ph"><img src="assets/photo/BY05-consult-floor.jpg" alt="明るい倉庫で、社員が棚の在庫を示しながら説明している" width="1536" height="1024" loading="lazy"></figure>
-    <div class="main__tx">
-      <p class="tag">中心となる事業</p>
-      <h3 class="main__h">経営コンサルティング</h3>
-      <p>売上や利益の推移、資金繰り、人や設備の状況を、決算書と現場の両方から確かめます。そのうえで、何から手をつけるかを決めて経営計画にまとめ、実行に移したあとも、定期的に進み具合を確認します。</p>
-      <ul class="main__list"><li>経営計画の作成</li><li>資金繰りと金融機関への説明</li><li>収益の見直し</li><li>補助金の活用</li></ul>
-      <a class="more" href="#">経営コンサルティングについて</a>
+<!-- ===== FV：縦組みのキャッチと1枚の写真。スクロールすると写真が縮み、支援先の現場の写真9枚の中央の1枚になる（PCのみ） ===== -->
+<section class="fv" id="top">
+  <div class="fv__pin">
+    <div class="fv__grid" aria-hidden="true">
+      <figure class="fv__t"><img src="assets/photo/BL02-strip-shop.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BY05-consult-floor.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BL04-strip-factory.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BY07-region-produce.jpg" alt="" width="1536" height="1024"></figure>
+      <div class="fv__cell"></div>
+      <figure class="fv__t"><img src="assets/photo/BY09-way-listen.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BL03-strip-desk.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BY13-column-shop.jpg" alt="" width="1536" height="1024"></figure>
+      <figure class="fv__t"><img src="assets/photo/BY06-succession-talk.jpg" alt="" width="1536" height="1024"></figure>
     </div>
-  </article>
-
-  <p class="biz__sub">支援分野</p>
-  <div class="cards">
-    <article class="card" data-reveal>
-      <a href="#">
-        <figure class="card__ph ph"><img src="assets/photo/BY06-succession-talk.jpg" alt="事務所で、後継者と社員が資料を見ながら話している" width="1536" height="1024" loading="lazy"></figure>
-        <h3 class="card__h">事業承継・<span class="nw">M&amp;A</span>支援</h3>
-        <p>親族や社員への引き継ぎと、ほかの会社への譲渡（<span class="nw">M&amp;A</span>）のどちらが合うかを、会社の状況とご希望から比べます。後継者の育成、株式や資産の整理、譲渡先との交渉、引き継いだあとの体制づくりまで支援します。</p>
-        <span class="arw" aria-hidden="true"></span>
-      </a>
-    </article>
-    <article class="card" data-reveal>
-      <a href="#">
-        <figure class="card__ph ph"><img src="assets/photo/BY07-region-produce.jpg" alt="直売所で、生産者が野菜を手に取りながら話している" width="1536" height="1024" loading="lazy"></figure>
-        <h3 class="card__h">農業・地域活性化</h3>
-        <p>農業経営の改善、地域の事業者の取り組み、自治体の事業への協力に携わってきました。生産者や自治体の担当者と、現場で話し合いながら進めます。</p>
-        <span class="arw" aria-hidden="true"></span>
-      </a>
-    </article>
-  </div>
-
-  <article class="office" data-reveal>
-    <figure class="office__ph ph"><img src="assets/photo/BL08-office-docs.jpg" alt="白い机の上の申請書類と印鑑" width="1536" height="1024" loading="lazy"></figure>
-    <div class="office__tx">
-      <p class="tag">別事業</p>
-      <h3 class="office__h">ROOTSEED 行政書士事務所</h3>
-      <p>事業に必要な許認可の申請や、官公署への届出・書類の作成を行います。会社の設立や事業承継にともなう手続きも、経営のご相談とあわせてお問い合わせいただけます。</p>
-      <a class="more" href="#">行政書士事務所について</a>
+    <figure class="fv__hero"><img src="assets/photo/BY01-fv-meeting.jpg" alt="明るい事務所で、社員がノートパソコンと資料を見ながら、支援する人と話している" width="1536" height="1024" fetchpriority="high"></figure>
+    <div class="fv__copy">
+      <h1 class="fv__h" data-split="catch"><span>いまの経営を整えて、</span><span>事業を次へつなぐ。</span></h1>
+      <p class="fv__kick">経営コンサルティング<br>事業承継・<span class="nw">M&amp;A</span>支援</p>
     </div>
-  </article>
-</section>
-
-<!-- ===== 仕事の進め方：3つの場面の写真 ===== -->
-<section class="way" aria-labelledby="way-h">
-  <div class="sec-hd sec-hd--row">
-    <p class="eyebrow">仕事の進め方<span>How we work</span></p>
-    <h2 class="sec-hd__h" id="way-h">現場で話を聞き、計画のあとも<br class="pc-br">一緒に<span class="nw">確かめます。</span></h2>
+    <p class="fv__end">店、工場、事務所、直売所。<br>支援先の現場に足を運び、話を聞くところから始めます。</p>
+    <a class="fv__ev ev-has" href="#events"><small>セミナー・イベント</small><span>開催予定 2件　次回 4月14日（水）</span></a>
+    <a class="fv__ev ev-none" href="#events"><small>セミナー・イベント</small><span>現在、開催予定はありません</span></a>
+    <p class="fv__sc" aria-hidden="true"><span>Scroll</span></p>
   </div>
-  <ol class="way__list">
-    <li data-reveal><figure class="ph"><img src="assets/photo/BY09-way-listen.jpg" alt="工房で、職人が器を手に仕事の流れを話している" width="1536" height="1024" loading="lazy"></figure><i>01</i><b>現場で話を聞く</b><p>数字を確かめるのと同じように、店や工場、事務所に足を運び、働く方の話を伺います。</p></li>
-    <li data-reveal><figure class="ph"><img src="assets/photo/BY10-way-plan.jpg" alt="壁に貼った付箋の計画表の前で、社員が話している" width="1024" height="1536" loading="lazy"></figure><i>02</i><b>計画のあとも動きを確かめる</b><p>計画書をお渡しして終わりにせず、実行の段階でも打ち合わせを重ね、必要に応じて計画を見直します。</p></li>
-    <li data-reveal><figure class="ph"><img src="assets/photo/BY11-way-future.jpg" alt="工場で、後継者が社員とタブレットを見ながら段取りを話している" width="1536" height="1024" loading="lazy"></figure><i>03</i><b>引き継ぐ先まで考える</b><p>目の前の課題に取り組むときも、その事業を将来どのように引き継ぐのかを考えに入れて提案します。</p></li>
-  </ol>
 </section>
 
-<!-- ===== 実績・事例：左に一覧、右に1件ずつ大きな写真と名称 ===== -->
-<section class="works" id="works" aria-labelledby="works-h">
-  <div class="works__side">
-    <p class="eyebrow">実績・事例<span>Works</span></p>
-    <h2 class="works__h" id="works-h">これまでに携わった研修や事業の一部を紹介します。</h2>
-    <ol class="works__idx" aria-label="実績の一覧">
-      <li><a href="#w1"><i>01</i>令和元年度 かがわ農業MBA塾</a></li>
-      <li><a href="#w2"><i>02</i>平成30年度 しまねアグリビジネス実践スクール</a></li>
-      <li><a href="#w3"><i>03</i>平成28年度 しまねアグリビジネス実践スクール</a></li>
+<!-- ===== 私たちについて：縦組みのブランド文と、社名の意味 ===== -->
+<section class="sec about" id="about" aria-labelledby="about-h">
+  <div class="vh"><span class="vh__n">01</span><h2 class="vh__t" id="about-h">私たちについて</h2></div>
+  <div class="about__in">
+    <p class="about__brand" data-reveal><span>事業の本質を追求し、</span><span>お客さまとともに前進し、</span><span>ビジネスの成功と継承を目指します。</span></p>
+    <div class="about__body" data-reveal>
+      <p class="about__lead">ルートシード株式会社は、経営コンサルティングを中心に、事業承継・<span class="nw">M&amp;A</span>の支援と、<span class="nw">農業・地域活性化</span>の支援を行っています。決算書の数字だけで判断せず、店や工場、事務所に足を運び、働く方の話を伺うところから始めます。</p>
+      <dl class="name">
+        <div><dt>Root</dt><dd>本質を捉え、経営の根幹を強くする</dd></div>
+        <div><dt>Proceed</dt><dd>クライアントとともに、次のステージへ進む</dd></div>
+        <div><dt>Succeed</dt><dd>事業の成功と、未来への承継を実現する</dd></div>
+      </dl>
+      <a class="more" href="#">代表あいさつ・会社概要</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 事業紹介：左に目次（固定）、右に写真の大きな面が下から重なっていく ===== -->
+<section class="sec biz" id="business" aria-labelledby="biz-h">
+  <div class="vh"><span class="vh__n">02</span><h2 class="vh__t" id="biz-h">事業紹介</h2></div>
+  <div class="biz__in">
+    <div class="biz__side">
+      <p class="biz__lead">経営コンサルティングを中心に、事業承継・<span class="nw">M&amp;A</span>と、<span class="nw">農業・地域活性化</span>を支援しています。</p>
+      <ol class="biz__idx">
+        <li class="biz__g">中心となる事業</li>
+        <li><a href="#p1" data-i="0"><i>01</i><span>経営コンサルティング</span></a></li>
+        <li class="biz__g">支援分野</li>
+        <li><a href="#p2" data-i="1"><i>02</i><span>事業承継・<span class="nw">M&amp;A</span>支援</span></a></li>
+        <li><a href="#p3" data-i="2"><i>03</i><span>農業・地域活性化</span></a></li>
+        <li class="biz__g">別事業</li>
+        <li><a href="#p4" data-i="3"><i>04</i><span>行政書士事務所</span></a></li>
+      </ol>
+    </div>
+    <div class="biz__stack">
+      <article class="panel panel--main" id="p1">
+        <figure class="panel__ph"><img src="assets/photo/BY05-consult-floor.jpg" alt="明るい倉庫で、社員が棚の在庫を示しながら説明している" width="1536" height="1024" loading="lazy"></figure>
+        <div class="panel__tx">
+          <div><p class="panel__k"><i>01</i>中心となる事業</p><h3 class="panel__h">経営コンサルティング</h3></div>
+          <div>
+            <p>売上や利益の推移、資金繰り、人や設備の状況を、決算書と現場の両方から確かめます。そのうえで、何から手をつけるかを決めて経営計画にまとめ、実行に移したあとも、定期的に進み具合を確認します。</p>
+            <ul class="panel__list"><li>経営計画の作成</li><li>資金繰りと金融機関への説明</li><li>収益の見直し</li><li>補助金の活用</li></ul>
+            <a class="more" href="#">経営コンサルティングについて</a>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="p2">
+        <figure class="panel__ph"><img src="assets/photo/BY06-succession-talk.jpg" alt="事務所で、後継者と社員が資料を見ながら話している" width="1536" height="1024" loading="lazy"></figure>
+        <div class="panel__tx">
+          <div><p class="panel__k"><i>02</i>支援分野</p><h3 class="panel__h">事業承継・<span class="nw">M&amp;A</span>支援</h3></div>
+          <div>
+            <p>親族や社員への引き継ぎと、ほかの会社への譲渡（<span class="nw">M&amp;A</span>）のどちらが合うかを、会社の状況とご希望から比べます。後継者の育成、株式や資産の整理、譲渡先との交渉、引き継いだあとの体制づくりまで支援します。</p>
+            <a class="more" href="#">事業承継・<span class="nw">M&amp;A</span>支援について</a>
+          </div>
+        </div>
+      </article>
+      <article class="panel" id="p3">
+        <figure class="panel__ph"><img src="assets/photo/BY07-region-produce.jpg" alt="直売所で、生産者が野菜を手に取りながら話している" width="1536" height="1024" loading="lazy"></figure>
+        <div class="panel__tx">
+          <div><p class="panel__k"><i>03</i>支援分野</p><h3 class="panel__h">農業・地域活性化</h3></div>
+          <div>
+            <p>農業経営の改善、地域の事業者の取り組み、自治体の事業への協力に携わってきました。生産者や自治体の担当者と、現場で話し合いながら進めます。</p>
+            <a class="more" href="#">農業・地域活性化について</a>
+          </div>
+        </div>
+      </article>
+      <article class="panel panel--office" id="p4">
+        <figure class="panel__ph"><img src="assets/photo/BL08-office-docs.jpg" alt="白い机の上の申請書類と印鑑" width="1536" height="1024" loading="lazy"></figure>
+        <div class="panel__tx">
+          <div><p class="panel__k"><i>04</i>別事業</p><h3 class="panel__h">ROOTSEED 行政書士事務所</h3></div>
+          <div>
+            <p>事業に必要な許認可の申請や、官公署への届出・書類の作成を行います。会社の設立や事業承継にともなう手続きも、経営のご相談とあわせてお問い合わせいただけます。</p>
+            <a class="more" href="#">行政書士事務所について</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 仕事の進め方：左の写真の枠（固定）が、読んでいる段階の写真に切り替わる ===== -->
+<section class="sec way" aria-labelledby="way-h">
+  <div class="vh"><span class="vh__n">03</span><h2 class="vh__t" id="way-h">仕事の進め方</h2></div>
+  <div class="way__in">
+    <div class="way__frame" aria-hidden="true" data-cur="0">
+      <figure><img src="assets/photo/BY09-way-listen.jpg" alt="" width="1536" height="1024" loading="lazy"></figure>
+      <figure><img src="assets/photo/BY10-way-plan.jpg" alt="" width="1024" height="1536" loading="lazy"></figure>
+      <figure><img src="assets/photo/BY11-way-future.jpg" alt="" width="1536" height="1024" loading="lazy"></figure>
+      <p class="way__cnt"><b>01</b> / 03</p>
+    </div>
+    <ol class="way__steps">
+      <li data-step="0"><figure class="way__ph"><img src="assets/photo/BY09-way-listen.jpg" alt="工房で、職人が器を手に仕事の流れを話している" width="1536" height="1024" loading="lazy"></figure><i>01</i><b>現場で話を聞く</b><p>数字を確かめるのと同じように、店や工場、事務所に足を運び、働く方の話を伺います。</p></li>
+      <li data-step="1"><figure class="way__ph"><img src="assets/photo/BY10-way-plan.jpg" alt="壁に貼った付箋の計画表の前で、社員が話している" width="1024" height="1536" loading="lazy"></figure><i>02</i><b>計画のあとも<br class="pc-br">動きを確かめる</b><p>計画書をお渡しして終わりにせず、実行の段階でも打ち合わせを重ね、必要に応じて計画を見直します。</p></li>
+      <li data-step="2"><figure class="way__ph"><img src="assets/photo/BY11-way-future.jpg" alt="工場で、後継者が社員とタブレットを見ながら段取りを話している" width="1536" height="1024" loading="lazy"></figure><i>03</i><b>引き継ぐ先まで考える</b><p>目の前の課題に取り組むときも、その事業を将来どのように引き継ぐのかを考えに入れて提案します。</p></li>
     </ol>
-    <a class="more works__all" href="#">実績・事例の一覧へ</a>
   </div>
-  <div class="works__main">
-    <article class="pj" id="w1" data-reveal>
-      <a href="#">
-        <figure class="pj__ph ph"><img src="assets/photo/W01-kagawa-r1.jpg" alt="かがわ農業MBA塾の講義で、講師の説明を聞く受講者" width="980" height="735" loading="lazy"></figure>
-        <div class="pj__tx"><i>(01)</i><p class="pj__meta">農業・地域活性化<span>2019年8月</span></p><h3 class="pj__h">令和元年度<br>かがわ農業MBA塾</h3><span class="pj__go">実績を見る</span></div>
-      </a>
-    </article>
-    <article class="pj" id="w2" data-reveal>
-      <a href="#">
-        <figure class="pj__ph ph"><img src="assets/photo/W02-shimane-h30.jpg" alt="しまねアグリビジネス実践スクールの講義の様子" width="1400" height="1050" loading="lazy"></figure>
-        <div class="pj__tx"><i>(02)</i><p class="pj__meta">農業・地域活性化<span>2018年8月</span></p><h3 class="pj__h">平成30年度<br>しまねアグリビジネス実践スクール</h3><span class="pj__go">実績を見る</span></div>
-      </a>
-    </article>
-    <article class="pj" id="w3" data-reveal>
-      <a href="#">
-        <figure class="pj__ph ph"><img src="assets/photo/W03-shimane-h28.jpg" alt="島根県立農林大学校の教室で、受講者が資料を広げて講義を受けている様子" width="1400" height="930" loading="lazy"></figure>
-        <div class="pj__tx"><i>(03)</i><p class="pj__meta">農業・地域活性化<span>2016年8月</span></p><h3 class="pj__h">平成28年度<br>しまねアグリビジネス実践スクール</h3><span class="pj__go">実績を見る</span></div>
-      </a>
-    </article>
+</section>
+
+<!-- ===== 実績・事例：名称を大きく並べた一覧。写真は各行の決まった列に置く ===== -->
+<section class="sec works" id="works" aria-labelledby="works-h">
+  <div class="vh"><span class="vh__n">04</span><h2 class="vh__t" id="works-h">実績・事例</h2></div>
+  <div class="works__in">
+    <p class="sec__lead">これまでに携わった研修や事業の一部を紹介します。</p>
+    <ol class="wl">
+      <li data-reveal><a href="#"><span class="wl__no">01</span><span class="wl__y">2019.08</span><span class="wl__t">令和元年度<br>かがわ農業MBA塾</span><span class="wl__c">農業・地域活性化</span><span class="wl__go" aria-hidden="true"></span><span class="wl__ph"><img src="assets/photo/W01-kagawa-r1.jpg" alt="かがわ農業MBA塾の講義で、講師の説明を聞く受講者" width="980" height="735" loading="lazy"></span></a></li>
+      <li data-reveal><a href="#"><span class="wl__no">02</span><span class="wl__y">2018.08</span><span class="wl__t">平成30年度<br>しまねアグリビジネス実践スクール</span><span class="wl__c">農業・地域活性化</span><span class="wl__go" aria-hidden="true"></span><span class="wl__ph"><img src="assets/photo/W02-shimane-h30.jpg" alt="しまねアグリビジネス実践スクールの講義の様子" width="1400" height="1050" loading="lazy"></span></a></li>
+      <li data-reveal><a href="#"><span class="wl__no">03</span><span class="wl__y">2016.08</span><span class="wl__t">平成28年度<br>しまねアグリビジネス実践スクール</span><span class="wl__c">農業・地域活性化</span><span class="wl__go" aria-hidden="true"></span><span class="wl__ph"><img src="assets/photo/W03-shimane-h28.jpg" alt="島根県立農林大学校の教室で、受講者が資料を広げて講義を受けている様子" width="1400" height="930" loading="lazy"></span></a></li>
+    </ol>
+    <a class="more" href="#">実績・事例の一覧へ</a>
   </div>
 </section>
 
 <!-- ===== セミナー・イベント ===== -->
-<section class="ev" id="events" aria-labelledby="ev-h">
-  <div class="ev__side">
-    <p class="eyebrow">セミナー・イベント<span>Seminar &amp; Event</span></p>
-    <h2 class="ev__h" id="ev-h">経営者の方に向けたセミナーと、地域の事業者の交流会を開いています。</h2>
-    <p>テーマは、事業承継や<span class="nw">M&amp;A</span>、経営計画です。お申し込みは各回の詳細ページから受け付けます。</p>
-    <figure class="ev__ph ph"><img src="assets/photo/BY12-seminar-room.jpg" alt="明るいセミナールームで、参加者が講師の話を聞いている" width="1536" height="1024" loading="lazy"></figure>
-  </div>
-  <div class="ev__main">
-    <ul class="sched ev-has">
-      <li data-reveal>
-        <p class="sched__d"><b>4.14</b><span>2027 水曜日</span></p>
-        <div class="sched__b"><p class="sched__tags"><span class="t t--k">セミナー</span><span class="t">無料</span><span class="st st--open">受付中</span></p><h3>事業承継と<span class="nw">M&amp;A</span>の基本</h3><p>親族や社員への承継と<span class="nw">M&amp;A</span>の違い、準備にかかる期間と手順を、基本から説明します。</p><p class="sched__meta">14:00–16:00　会場：確定後に掲載　定員 20名</p></div>
-        <a class="sched__go" href="#">詳細・お申し込み</a>
-      </li>
-      <li data-reveal>
-        <p class="sched__d"><b>5.22</b><span>2027 土曜日</span></p>
-        <div class="sched__b"><p class="sched__tags"><span class="t t--e">イベント</span><span class="t">参加費 2,000円</span><span class="st st--few">残りわずか</span></p><h3>地域の事業者交流会</h3><p>業種をこえて、地域の経営者どうしが情報を交換できる場です。</p><p class="sched__meta">18:00–20:00　会場：確定後に掲載</p></div>
-        <a class="sched__go" href="#">詳細・お申し込み</a>
-      </li>
-      <li data-reveal>
-        <p class="sched__d"><b>6.09</b><span>全3回</span></p>
-        <div class="sched__b"><p class="sched__tags"><span class="t t--k">セミナー</span><span class="t">有料</span><span class="st">受付前</span></p><h3>連続講座　経営計画づくり</h3><p>3回の講座で、自社の経営計画を実際に作ります。</p></div>
-        <a class="sched__go" href="#">詳細を見る</a>
-      </li>
-    </ul>
-    <div class="ev__empty ev-none"><p class="ev__empty-h">現在、開催予定のセミナー・イベントはありません。</p><p>開催が決まり次第、このページとお知らせでご案内します。これまでの開催内容は「過去の開催」からご覧いただけます。</p></div>
-    <div class="past">
-      <p class="past__h">過去の開催</p>
-      <ul>
-        <li><a href="#"><time>2026.11.18</time><span>セミナー</span><b>事業承継の準備セミナー　開催報告</b></a></li>
-        <li><a href="#"><time>2026.10.24</time><span>イベント</span><b>地域の事業者交流会　開催報告</b></a></li>
-        <li><a href="#"><time>2026.09.16</time><span>セミナー</span><b>経営計画の立て方　開催報告</b></a></li>
-      </ul>
+<section class="sec ev" id="events" aria-labelledby="ev-h">
+  <div class="vh"><span class="vh__n">05</span><h2 class="vh__t" id="ev-h">セミナー・イベント</h2></div>
+  <div class="ev__in">
+    <div class="ev__side">
+      <figure class="ev__ph rv" data-reveal><img src="assets/photo/BY12-seminar-room.jpg" alt="明るいセミナールームで、参加者が講師の話を聞いている" width="1536" height="1024" loading="lazy"></figure>
+      <p class="sec__lead">経営者の方に向けて、事業承継や<span class="nw">M&amp;A</span>、経営計画をテーマにしたセミナーと、地域の事業者の交流会を開いています。お申し込みは各回の詳細ページから受け付けます。</p>
     </div>
-    <a class="more" href="#">セミナー・イベントの一覧</a>
+    <div class="ev__main">
+      <ul class="sched ev-has">
+        <li data-reveal>
+          <p class="sched__d"><b>04.14</b><span>2027 水曜日</span></p>
+          <div class="sched__b"><p class="sched__tags"><span class="t t--k">セミナー</span><span class="t">無料</span><span class="st st--open">受付中</span></p><h3>事業承継と<span class="nw">M&amp;A</span>の基本</h3><p>親族や社員への承継と<span class="nw">M&amp;A</span>の違い、準備にかかる期間と手順を、基本から説明します。</p><p class="sched__meta">14:00–16:00　会場：確定後に掲載　定員 20名</p></div>
+          <a class="sched__go" href="#">詳細・お申し込み</a>
+        </li>
+        <li data-reveal>
+          <p class="sched__d"><b>05.22</b><span>2027 土曜日</span></p>
+          <div class="sched__b"><p class="sched__tags"><span class="t t--e">イベント</span><span class="t">参加費 2,000円</span><span class="st st--few">残りわずか</span></p><h3>地域の事業者交流会</h3><p>業種をこえて、地域の経営者どうしが情報を交換できる場です。</p><p class="sched__meta">18:00–20:00　会場：確定後に掲載</p></div>
+          <a class="sched__go" href="#">詳細・お申し込み</a>
+        </li>
+        <li data-reveal>
+          <p class="sched__d"><b>06.09</b><span>全3回</span></p>
+          <div class="sched__b"><p class="sched__tags"><span class="t t--k">セミナー</span><span class="t">有料</span><span class="st">受付前</span></p><h3>連続講座　経営計画づくり</h3><p>3回の講座で、自社の経営計画を実際に作ります。</p></div>
+          <a class="sched__go" href="#">詳細を見る</a>
+        </li>
+      </ul>
+      <div class="ev__empty ev-none"><p class="ev__empty-h">現在、開催予定のセミナー・イベントはありません。</p><p>開催が決まり次第、このページとお知らせでご案内します。これまでの開催内容は「過去の開催」からご覧いただけます。</p></div>
+      <div class="past">
+        <p class="past__h">過去の開催</p>
+        <ul>
+          <li><a href="#"><time>2026.11.18</time><span>セミナー</span><b>事業承継の準備セミナー　開催報告</b></a></li>
+          <li><a href="#"><time>2026.10.24</time><span>イベント</span><b>地域の事業者交流会　開催報告</b></a></li>
+          <li><a href="#"><time>2026.09.16</time><span>セミナー</span><b>経営計画の立て方　開催報告</b></a></li>
+        </ul>
+      </div>
+      <a class="more" href="#">セミナー・イベントの一覧</a>
+    </div>
   </div>
 </section>
 
 <!-- ===== お知らせ・コラム ===== -->
-<section class="news" id="news" aria-labelledby="news-h">
-  <div class="sec-hd sec-hd--row">
-    <p class="eyebrow">お知らせ・コラム<span>News &amp; Column</span></p>
-    <h2 class="sec-hd__h" id="news-h">お知らせ・コラム</h2>
-  </div>
+<section class="sec news" id="news" aria-labelledby="news-h">
+  <div class="vh"><span class="vh__n">06</span><h2 class="vh__t" id="news-h">お知らせ・コラム</h2></div>
   <div class="news__in">
-    <a class="col" href="#" data-reveal>
-      <figure class="col__ph ph"><img src="assets/photo/BY13-column-shop.jpg" alt="開店前の器の店で、後継者が棚に器を並べている" width="1536" height="1024" loading="lazy"></figure>
+    <a class="col" href="#">
+      <figure class="col__ph rv" data-reveal><img src="assets/photo/BY13-column-shop.jpg" alt="開店前の器の店で、後継者が棚に器を並べている" width="1536" height="1024" loading="lazy"></figure>
       <p class="col__k">コラム<time>2027.02.—</time></p>
       <h3 class="col__h">後継者が決まっていないとき、<br class="pc-br">事業承継は何から始める？</h3>
       <p>親族や社員に候補が見つからない場合に、まず確かめておきたい会社の数字、株式の持ち方、相談先についてまとめました。</p>
@@ -218,12 +223,12 @@
   </div>
 </section>
 
-<!-- ===== ご相談・お問い合わせ ===== -->
-<section class="contact" id="contact" aria-labelledby="contact-h">
-  <figure class="contact__ph ph"><img src="assets/photo/BY14-contact-walk.jpg" alt="明るい朝の通りを、二人が話しながら歩いている" width="1024" height="1536" loading="lazy"></figure>
-  <div class="contact__tx">
-    <p class="eyebrow">ご相談・お問い合わせ<span>Contact</span></p>
-    <h2 class="contact__h" id="contact-h">相談内容がまとまっていない段階でも、<br class="pc-br">お気軽にご連絡ください。</h2>
+<!-- ===== ご相談・お問い合わせ：写真の枠がスクロールに合わせて画面いっぱいに広がる ===== -->
+<section class="contact" id="contact" aria-labelledby="contact-h" data-progress="enter">
+  <figure class="contact__ph"><img src="assets/photo/BY14-contact-walk.jpg" alt="明るい朝の通りを、二人が話しながら歩いている" width="1024" height="1536" loading="lazy"></figure>
+  <div class="contact__card">
+    <div class="vh vh--row"><span class="vh__n">07</span><h2 class="vh__t" id="contact-h">ご相談・お問い合わせ</h2></div>
+    <p class="contact__h">相談内容がまとまっていない段階でも、<br class="pc-br">お気軽にご連絡ください。</p>
     <ol class="routes">
       <li><a href="#"><small>事業承継・<span class="nw">M&amp;A</span>を含みます</small><b>経営のご相談</b></a></li>
       <li><a href="#events"><small>各回の詳細ページから受け付けます</small><b>セミナー・イベントのお申し込み</b></a></li>
@@ -240,6 +245,6 @@
   <p class="ft__c">© ROOTSEED Inc.</p>
 </footer>
 <script src="js/motion.js"></script>
-<script src="js/b.js"></script>
+<script src="js/b.js?v=5"></script>
 </body>
 </html>

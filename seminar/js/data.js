@@ -53,7 +53,7 @@ RS.SEMINARS = [
     fee: 0, capacity: null, booked: 48,
     opensAt: '2027-02-15T10:00:00+09:00', deadline: '2027-04-09T17:00:00+09:00',
     tbd: { time: true, format: true, venue: true, capacity: true, speakers: true, deadline: true, opensAt: true },
-    organizer: 'ROOTSEED（ルートシード株式会社）', organizerNote: '主催者の名義は確定後に掲載します',
+    organizer: 'ROOTCEED（ルートシード株式会社）', organizerNote: '主催者の名義は確定後に掲載します',
     partners: 'M&Aの実務に携わる専門家（調整中）',
     img: 'assets/photo/PA1-fv-workbench.jpg', imgW: 1024, imgH: 1024, imgPos: '50% 45%',
     illust: 'assets/illust/K02-consult.jpg', illustW: 1536, illustH: 1024, illustPos: '50% 50%',
@@ -70,7 +70,7 @@ RS.SEMINARS = [
     panel: [
       { role: 'パネリスト', who: 'M&Aを経験した経営者', note: '調整中' },
       { role: 'パネリスト', who: 'M&Aの専門家（士業・仲介会社など）', note: '調整中' },
-      { role: 'モデレーター', who: 'ROOTSEED 担当者', note: '予定' },
+      { role: 'モデレーター', who: 'ROOTCEED 担当者', note: '予定' },
     ],
   },
   {
@@ -91,7 +91,7 @@ RS.SEMINARS = [
     tbd: { time: true, format: true, venue: true, capacity: true, speakers: true, fee: true, deadline: true, opensAt: true, dates: true, themes: true, unit: true },
     applyUnit: 'bundle',
     term: '第1期', termNote: '年2〜3回の開催を構想しています（回数・時期は調整中）',
-    organizer: 'ROOTSEED（ルートシード株式会社）', organizerNote: '主催者の名義は確定後に掲載します',
+    organizer: 'ROOTCEED（ルートシード株式会社）', organizerNote: '主催者の名義は確定後に掲載します',
     img: 'assets/photo/PB4-succession-prep.jpg', imgW: 1536, imgH: 1024, imgPos: '50% 55%',
     illust: 'assets/illust/K06-docs.jpg', illustW: 1024, illustH: 1024, illustPos: '50% 50%',
     lead: 'M&Aの相談を受けた士業の方が、全体の流れと、各段階で自分の専門分野がどう関わるかを整理するための連続講座です。全5回を通して受講していただく形を基本に考えています。',

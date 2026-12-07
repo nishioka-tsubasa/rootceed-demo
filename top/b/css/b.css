@@ -1,4 +1,4 @@
-/* ROOTSEED B案：縦組みの誌面 × 写真（白基調）
+/* ROOTCEED B案：縦組みの誌面 × 写真（白基調）
    1rem＝設計上の10px（PCは1440px幅、SPは390px幅で設計）
    動きは html.js かつ html:not(.rm) のときだけ。JSなし・動きを減らす設定では最終の状態で表示する */
 :root {

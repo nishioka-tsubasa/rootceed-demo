@@ -401,7 +401,7 @@
           <h2 class="xsite__h" tabindex="-1" id="step-h">決済サービスの画面（制作しません）</h2>
           <p class="xsite__lead">本番では、Stripe が用意するお支払い画面が表示されます。当サイトではこの画面を作らず、カード番号の入力欄も持ちません。</p>
           <div class="xsite__mock" aria-hidden="true">
-            <p><span>お支払い先</span><b>ROOTSEED（ルートシード株式会社）</b></p>
+            <p><span>お支払い先</span><b>ROOTCEED（ルートシード株式会社）</b></p>
             <p><span>内容</span><b>${esc(sem().title)}</b></p>
             <p><span>金額</span><b>${amount().text}円</b></p>
             <i class="xsite__ph">カード情報の入力欄（Stripeの画面）</i>
@@ -566,7 +566,7 @@
     else if (step === 'done') renderDone();
     else focused = renderInput();
     if (step === 'done' || pay === 'success') main.insertAdjacentHTML('beforeend', `<div class="done__acts"><a class="btn btn--primary" href="list.html">${RS.SEC}一覧へ${icon.arrow}</a><a class="btn btn--line" href="#" data-dummy="トップページ">トップページへ</a></div>`);
-    document.title = `${pay ? PTITLES[pay] : TITLES[step]}｜お申し込み｜ROOTSEED（カンプ）`;
+    document.title = `${pay ? PTITLES[pay] : TITLES[step]}｜お申し込み｜ROOTCEED（カンプ）`;
     RS.reveal();
     if (focus && !focused) {
       scrollTo({ top: 0, behavior: 'auto' });

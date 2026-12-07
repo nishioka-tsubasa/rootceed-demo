@@ -1,5 +1,5 @@
 /* =========================================================
-   ROOTSEED セミナー・イベント（ページ名は切り替え可）｜共通処理（v4）
+   ROOTCEED セミナー・イベント（ページ名は切り替え可）｜共通処理（v4）
    - テーマ：配色・書体（theme.css）、ヘッダー・フッター（下の HEADERS）、
              装飾（decor.css）、写真かイラストか（data-media）
    - 受付状況の判定・日付の表示
@@ -150,7 +150,7 @@
   const NAV = [['事業紹介', '#'], ['私たちについて', '#'], ['実績・事例', '#'], [RS.SEC, 'list.html'], ['お知らせ・コラム', '#']];
   const navList = () => `<ul>${NAV.map(([t, h]) => `<li><a href="${h}"${h === 'list.html' ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>`;
   const menuBtn = `<button class="hd__menu" type="button" aria-expanded="false" aria-controls="gnav"><span class="hd__bars" aria-hidden="true"><i></i><i></i></span><span class="hd__menu-t">メニュー</span></button>`;
-  const logo = `<a class="hd__logo" href="#" data-dummy="トップページ"><span class="hd__en">ROOTSEED</span><span class="hd__ja">ルートシード株式会社</span></a>`;
+  const logo = `<a class="hd__logo" href="#" data-dummy="トップページ"><span class="hd__en">ROOTCEED</span><span class="hd__ja">ルートシード株式会社</span></a>`;
   const cta = `<a class="hd__cta" href="#" data-dummy="お問い合わせ">お問い合わせ</a>`;
   const HEADERS = {
     // 共通・A案：左にロゴ、右にメニューと四角いボタン
@@ -161,9 +161,9 @@
     c: () => `<div class="hd__in">${logo}<nav class="hd__nav" id="gnav" aria-label="メインメニュー">${navList()}${cta}</nav>${menuBtn}</div>`,
   };
   HEADERS.a = HEADERS.base;
-  const footer = `<div class="wrap ft__in"><div class="ft__brand"><span class="hd__en">ROOTSEED</span><span class="ft__ja">ルートシード株式会社</span></div>
+  const footer = `<div class="wrap ft__in"><div class="ft__brand"><span class="hd__en">ROOTCEED</span><span class="ft__ja">ルートシード株式会社</span></div>
       <ul class="ft__nav">${NAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="#" data-dummy="お問い合わせ">お問い合わせ</a></li><li><a href="privacy.html">個人情報の取り扱い（仮）</a></li></ul>
-      <p class="ft__copy"><small>© ROOTSEED Inc.（カンプ用の仮表記）</small></p></div>`;
+      <p class="ft__copy"><small>© ROOTCEED Inc.（カンプ用の仮表記）</small></p></div>`;
 
   document.getElementById('site-header')?.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">本文へ移動</a>

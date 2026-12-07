@@ -99,7 +99,7 @@
     <p class="ad-demo">管理画面のデザインカンプです。操作しても保存・送信・決済・返金・CSV出力は行われません。表示している申込者は自動で作った見本です。</p>
     <div class="ad">
       <aside class="side" id="side" aria-label="管理メニュー">
-        <div class="side__logo"><b>ROOTSEED</b><span>${esc(RS.SEC)} 管理</span></div>
+        <div class="side__logo"><b>ROOTCEED</b><span>${esc(RS.SEC)} 管理</span></div>
         <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a></li>`).join('')}</ul>
           <p class="side__g">公開ページ</p>
           <ul><li><a href="../list.html" target="_blank" rel="noopener">${ico('ext')}<span>公開側の一覧を開く</span></a></li></ul>
@@ -258,7 +258,7 @@
      ========================================================= */
   const edit = () => {
     const src = evById(qs.get('id'));
-    const s = src || { kind: 'seminar', title: '', sub: '', category: 'M&A', date: '', start: '', end: '', format: null, venue: '', fee: 0, capacity: null, organizer: 'ROOTSEED（ルートシード株式会社）', tbd: {}, pub: 'draft', series: null, applyUnit: 'bundle' };
+    const s = src || { kind: 'seminar', title: '', sub: '', category: 'M&A', date: '', start: '', end: '', format: null, venue: '', fee: 0, capacity: null, organizer: 'ROOTCEED（ルートシード株式会社）', tbd: {}, pub: 'draft', series: null, applyUnit: 'bundle' };
     const tb = (k) => (s.tbd && s.tbd[k] ? ' checked' : '');
     const tbdChk = (k, t = '「調整中」と表示する') => `<label class="tbd-chk"><input type="checkbox" data-tbd="${k}"${tb(k)}>${t}</label>`;
     const series = s.series || Array.from({ length: 5 }, (_, i) => ({ no: i + 1, when: '', theme: '' }));
@@ -513,12 +513,12 @@
      ========================================================= */
   const mail = () => {
     const TPL = [
-      { k: 'thanks', t: '受付完了', auto: '申込のたびに自動', subj: '【ROOTSEED】お申し込みを受け付けました（{開催名}）', body: '{氏名} 様\n\n{開催名} へのお申し込みを受け付けました。\n\n申込番号：{申込番号}\n日時：{開催日時}\n\n当日の詳細は、開催前にあらためてご案内します。' },
-      { k: 'paid', t: '入金確認・受講確定', auto: '入金の確認時に自動', subj: '【ROOTSEED】お支払いを確認しました（{開催名}）', body: '{氏名} 様\n\n受講料のお支払いを確認し、受講が確定しました。\n\n申込番号：{申込番号}\nお支払い金額：{金額}\n\n各回の日程・会場は、確定後にご案内します。' },
-      { k: 'repay', t: 'お支払いのお願い', auto: '', subj: '【ROOTSEED】お支払いの手続きのお願い（{開催名}）', body: '{氏名} 様\n\nお申し込みいただいた {開催名} のお支払いが、まだ完了していません。\n下のリンクから、お支払いの手続きをお願いします。\n\n{お支払いのリンク}\n\nお支払いの期限：{期限}' },
-      { k: 'info', t: '開催のご案内', auto: '', subj: '【ROOTSEED】{開催名} のご案内', body: '{氏名} 様\n\n{開催名} の当日のご案内です。\n\n日時：{開催日時}\n会場：{会場}\n\n当日は、受付でお名前または申込番号をお伝えください。' },
-      { k: 'remind', t: 'リマインド（1週間前の例）', auto: '日時を指定して送信', subj: '【ROOTSEED】来週開催の {開催名} について', body: '{氏名} 様\n\n来週、{開催名} を開催します。\n\n日時：{開催日時}\n会場：{会場}\n\nご都合が悪くなった場合は、このメールへの返信でお知らせください。' },
-      { k: 'change', t: '変更・中止のお知らせ', auto: '', subj: '【ROOTSEED】{開催名} の変更のお知らせ', body: '{氏名} 様\n\nお申し込みいただいた {開催名} について、次のとおり変更があります。\n\n（変更の内容）\n\nご不便をおかけしますが、よろしくお願いいたします。' },
+      { k: 'thanks', t: '受付完了', auto: '申込のたびに自動', subj: '【ROOTCEED】お申し込みを受け付けました（{開催名}）', body: '{氏名} 様\n\n{開催名} へのお申し込みを受け付けました。\n\n申込番号：{申込番号}\n日時：{開催日時}\n\n当日の詳細は、開催前にあらためてご案内します。' },
+      { k: 'paid', t: '入金確認・受講確定', auto: '入金の確認時に自動', subj: '【ROOTCEED】お支払いを確認しました（{開催名}）', body: '{氏名} 様\n\n受講料のお支払いを確認し、受講が確定しました。\n\n申込番号：{申込番号}\nお支払い金額：{金額}\n\n各回の日程・会場は、確定後にご案内します。' },
+      { k: 'repay', t: 'お支払いのお願い', auto: '', subj: '【ROOTCEED】お支払いの手続きのお願い（{開催名}）', body: '{氏名} 様\n\nお申し込みいただいた {開催名} のお支払いが、まだ完了していません。\n下のリンクから、お支払いの手続きをお願いします。\n\n{お支払いのリンク}\n\nお支払いの期限：{期限}' },
+      { k: 'info', t: '開催のご案内', auto: '', subj: '【ROOTCEED】{開催名} のご案内', body: '{氏名} 様\n\n{開催名} の当日のご案内です。\n\n日時：{開催日時}\n会場：{会場}\n\n当日は、受付でお名前または申込番号をお伝えください。' },
+      { k: 'remind', t: 'リマインド（1週間前の例）', auto: '日時を指定して送信', subj: '【ROOTCEED】来週開催の {開催名} について', body: '{氏名} 様\n\n来週、{開催名} を開催します。\n\n日時：{開催日時}\n会場：{会場}\n\nご都合が悪くなった場合は、このメールへの返信でお知らせください。' },
+      { k: 'change', t: '変更・中止のお知らせ', auto: '', subj: '【ROOTCEED】{開催名} の変更のお知らせ', body: '{氏名} 様\n\nお申し込みいただいた {開催名} について、次のとおり変更があります。\n\n（変更の内容）\n\nご不便をおかけしますが、よろしくお願いいたします。' },
       { k: 'free', t: '自由に作成', auto: '', subj: '', body: '' },
     ];
     const HIST = [
@@ -668,5 +668,5 @@
   bindMenu();
   main.addEventListener('click', (e) => { const b = e.target.closest('[data-toast]'); if (b) toast(b.dataset.toast); });
   document.addEventListener('click', (e) => { if (side.classList.contains('is-open') && !side.contains(e.target) && !e.target.closest('#menu-btn')) { side.classList.remove('is-open'); document.getElementById('menu-btn')?.setAttribute('aria-expanded', 'false'); } });
-  document.title = `${({ dash: '概要', events: `${RS.SEC}一覧`, edit: qs.get('id') ? '開催情報の編集' : '新規登録', applicants: '申込者・決済', mail: 'メール配信', checkin: '当日受付・集計' })[page]}｜管理画面（カンプ）｜ROOTSEED`;
+  document.title = `${({ dash: '概要', events: `${RS.SEC}一覧`, edit: qs.get('id') ? '開催情報の編集' : '新規登録', applicants: '申込者・決済', mail: 'メール配信', checkin: '当日受付・集計' })[page]}｜管理画面（カンプ）｜ROOTCEED`;
 })();

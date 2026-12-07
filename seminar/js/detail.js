@@ -27,7 +27,7 @@
   const applyHref = `apply.html?id=${s.id}${keep}`;
   const T = (k) => (RS.isTbd(s, k) ? RS.TBD : '');
   const kindWord = RS.kindWord(s);
-  document.title = `${s.title}｜${RS.SEC}｜ROOTSEED（カンプ）`;
+  document.title = `${s.title}｜${RS.SEC}｜ROOTCEED（カンプ）`;
 
   /* ---------- 表示用の文言 ---------- */
   const venueText = !s.format ? '会場で開催するか、オンラインで開催するかを調整中です' : s.format === 'online' ? 'オンライン（Zoom）' : s.format === 'hybrid' ? `${s.venue}／オンライン（Zoom）` : s.venue;

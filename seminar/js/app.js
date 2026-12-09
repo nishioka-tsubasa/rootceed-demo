@@ -1,6 +1,6 @@
 /* =========================================================
    ROOTCEED セミナー・イベント（ページ名は切り替え可）｜共通処理（v4）
-   - テーマ：配色・書体（theme.css）、ヘッダー・フッター（下の HEADERS）、
+   - テーマ：配色・書体（theme.css）、ヘッダー・フッター（下の header()／footer）、
              装飾（decor.css）、写真かイラストか（data-media）
    - 受付状況の判定・日付の表示
    - 未制作のリンク（href="#"）の扱い
@@ -17,9 +17,10 @@
   /* ---------- テーマ ---------- */
   const FONT_URLS = {
     base: 'https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&display=swap',
-    a: 'https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&display=swap',
-    b: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap',
-    c: 'https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap',
+    // A・B・C案はトップページ（top11）と同じ書体
+    a: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter+Tight:wght@500;600;700;800&display=swap',
+    b: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Inter+Tight:wght@200;300;400;500&display=swap',
+    c: 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap',
   };
   // 写真かイラストか：C案はイラスト、ほかは写真。?media=photo|illust で上書きできる
   const DEFAULT_MEDIA = { base: 'photo', a: 'photo', b: 'photo', c: 'illust' };
@@ -147,27 +148,23 @@
   RS.formatText = (s) => (s.format ? RS.FORMAT_LABEL[s.format] : '調整中');
 
   /* ---------- ヘッダー・フッター（テーマごとに形を変える） ---------- */
-  const NAV = [['事業紹介', '#'], ['私たちについて', '#'], ['実績・事例', '#'], [RS.SEC, 'list.html'], ['お知らせ・コラム', '#']];
+  // メニューの並びと問い合わせボタンの文言は、各案のトップページに合わせる
+  const NAV_ITEMS = { about: ['私たちについて', '#'], biz: ['事業紹介', '#'], works: ['実績・事例', '#'], sem: [RS.SEC, 'list.html'], news: ['お知らせ・コラム', '#'] };
+  const NAV = (theme === 'b' ? ['about', 'biz', 'works', 'sem', 'news'] : ['biz', 'about', 'works', 'sem', 'news']).map((k) => NAV_ITEMS[k]);
   const navList = () => `<ul>${NAV.map(([t, h]) => `<li><a href="${h}"${h === 'list.html' ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul>`;
   const menuBtn = `<button class="hd__menu" type="button" aria-expanded="false" aria-controls="gnav"><span class="hd__bars" aria-hidden="true"><i></i><i></i></span><span class="hd__menu-t">メニュー</span></button>`;
   const logo = `<a class="hd__logo" href="#" data-dummy="トップページ"><span class="hd__en">ROOTCEED</span><span class="hd__ja">ルートシード株式会社</span></a>`;
-  const cta = `<a class="hd__cta" href="#" data-dummy="お問い合わせ">お問い合わせ</a>`;
-  const HEADERS = {
-    // 共通・A案：左にロゴ、右にメニューと四角いボタン
-    base: () => `<div class="hd__in">${logo}<nav class="hd__nav" id="gnav" aria-label="メインメニュー">${navList()}${cta}</nav>${menuBtn}</div>`,
-    // B案：上段にロゴと柱（誌名のような小さな見出し）、下段に罫線で区切ったメニュー
-    b: () => `<div class="hd__in">${logo}<p class="hd__issue" aria-hidden="true"><span>${RS.SEC_EN}</span></p><nav class="hd__nav" id="gnav" aria-label="メインメニュー">${navList()}${cta}</nav>${menuBtn}</div>`,
-    // C案：ロゴと社名を横に並べ、朱の丸いボタン、下に墨の線（top9 C案と同じ形）
-    c: () => `<div class="hd__in">${logo}<nav class="hd__nav" id="gnav" aria-label="メインメニュー">${navList()}${cta}</nav>${menuBtn}</div>`,
-  };
-  HEADERS.a = HEADERS.base;
+  const ctaText = theme === 'b' ? 'ご相談・お問い合わせ' : 'お問い合わせ';
+  const cta = `<a class="hd__cta" href="#" data-dummy="お問い合わせ">${ctaText}</a>`;
+  // ヘッダーの形（ロゴ・メニュー・ボタンの見た目）は decor.css で案ごとに変える
+  const header = () => `<div class="hd__in">${logo}<nav class="hd__nav" id="gnav" aria-label="メインメニュー">${navList()}${cta}</nav>${menuBtn}</div>`;
   const footer = `<div class="wrap ft__in"><div class="ft__brand"><span class="hd__en">ROOTCEED</span><span class="ft__ja">ルートシード株式会社</span></div>
       <ul class="ft__nav">${NAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="#" data-dummy="お問い合わせ">お問い合わせ</a></li><li><a href="privacy.html">個人情報の取り扱い（仮）</a></li></ul>
       <p class="ft__copy"><small>© ROOTCEED Inc.</small></p></div>`;
 
   document.getElementById('site-header')?.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">本文へ移動</a>
-  <header class="hd" id="hd">${(HEADERS[theme] || HEADERS.base)()}</header>`);
+  <header class="hd" id="hd">${header()}</header>`);
   document.getElementById('site-footer')?.insertAdjacentHTML('afterbegin', `<footer class="ft">${footer}</footer>`);
 
   /* SPメニュー */

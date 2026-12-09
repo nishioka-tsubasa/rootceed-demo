@@ -22,7 +22,7 @@
   himg.closest('.pic').style.setProperty('--pos', hero.pos);
   document.getElementById('hero-cap').textContent = RS.picCap();
   const DECO = {
-    a: '<i></i><i></i>',
+    a: '<i></i><i></i><i></i>',
     b: `<span>Seminar &amp; Study　2027</span><b>${RS.picCap()}</b>`,
     c: '<span>1回の<br>セミナーと<br>連続講座</span>',
   };

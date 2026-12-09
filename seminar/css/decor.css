@@ -1,7 +1,7 @@
 /* =========================================================
    ROOTCEED セミナー・イベント｜テーマごとの装飾・ヘッダー/フッターの形
    ---------------------------------------------------------
-   色と書体だけでなく、採用されたトップページ案に合わせて
+   色と書体だけでなく、トップページA・B・C案（top11 の最新版）に合わせて
    「ヘッダー・フッターの形／見出しまわり／写真・イラストの扱い／冒頭の飾り」
    を切り替えます。レイアウトと操作（seminar.css・js）は3案共通です。
    ========================================================= */
@@ -19,102 +19,112 @@ html { scroll-padding-top: calc(var(--hd-h) + 2rem); }
    ========================================================= */
 [data-theme="base"] .eb::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--key); }
 
+
 /* =========================================================
-   A案：大きな明朝と図形（からしの四分円・セージの半円）
+   A案：文字と図形（トップA案）
+   ・ロゴ：Inter Tight 800 の英字＋社名を横に並べる
+   ・ボタン：紺の丸いボタン（ホバーで青）
+   ・見出し：上に青の英字（Inter Tight 700）、太い角ゴシック
+   ・3色（緑・青・橙）の丸を小さな印に使う
+   ・フッター：紺
    ========================================================= */
-[data-theme="a"] .eb { color: var(--key); font-weight: 500; }
-[data-theme="a"] .eb::before { content: ""; width: 1.2rem; height: 1.2rem; border-radius: 0 100% 0 0; background: var(--mustard); }
-[data-theme="a"] .lh__h1, [data-theme="a"] .dh__h1 { letter-spacing: .06em; }
-[data-theme="a"] .sec__h2 { font-size: clamp(2.8rem, 3vw, 4rem); }
-/* 冒頭の図形：写真の左下に四分円、上にセージの半円 */
-[data-theme="a"] .lh__deco { display: block; position: absolute; inset: 0; pointer-events: none; }
-[data-theme="a"] .lh__deco i { position: absolute; display: block; }
-[data-theme="a"] .lh__deco i:nth-child(1) { left: -4.8rem; bottom: -4.8rem; width: 14rem; height: 14rem; border-radius: 0 100% 0 0; background: var(--mustard); }
-[data-theme="a"] .lh__deco i:nth-child(2) { right: 18%; top: -3.2rem; width: 9.6rem; height: 4.8rem; border-radius: 9.6rem 9.6rem 0 0; background: var(--sage); }
+[data-theme="a"] .hd { background: rgba(255, 255, 255, .92); }
+[data-theme="a"] .hd__logo { display: flex; align-items: baseline; gap: 1.2rem; }
+[data-theme="a"] .hd__en { font-family: var(--f-num); font-weight: 800; font-size: 2.3rem; letter-spacing: .08em; }
+[data-theme="a"] .hd__ja { font-size: 1.1rem; font-weight: 700; letter-spacing: .05em; color: var(--mute); }
+[data-theme="a"] .hd__nav ul a { font-weight: 700; background: none; }
+[data-theme="a"] .hd__nav ul a:hover, [data-theme="a"] .hd__nav ul a[aria-current="page"] { color: var(--blue); }
+[data-theme="a"] .hd__cta { height: 4.6rem; padding: 0 2.6rem; }
+[data-theme="a"] .eb { font-family: var(--f-num); font-weight: 700; font-size: 1.4rem; letter-spacing: .14em; color: var(--blue); }
+[data-theme="a"] .lh__h1 { letter-spacing: .02em; line-height: 1.25; }
+[data-theme="a"] .sec__h2, [data-theme="a"] .ds__h2 { letter-spacing: .02em; }
+[data-theme="a"] .ev__day .d { letter-spacing: -.01em; }
+[data-theme="a"] .mg__hd .m { font-family: var(--f-num); font-weight: 800; }
+[data-theme="a"] .ds__h2 .num { font-family: var(--f-num); font-weight: 700; color: var(--blue); }
+[data-theme="a"] .btn--line { box-shadow: inset 0 0 0 2px var(--ink); }
+/* 冒頭：写真の左上に、トップA案と同じ3色の丸を重ねる */
+[data-theme="a"] .lh__deco { display: flex; gap: .8rem; position: absolute; left: 2.4rem; top: 2.4rem; z-index: 2; pointer-events: none; }
+[data-theme="a"] .lh__deco i { display: block; width: 1.4rem; height: 1.4rem; border-radius: 50%; }
+[data-theme="a"] .lh__deco i:nth-child(1) { background: var(--green); }
+[data-theme="a"] .lh__deco i:nth-child(2) { background: var(--blue); }
+[data-theme="a"] .lh__deco i:nth-child(3) { background: var(--orange); }
 [data-theme="a"] .lh__visual { z-index: 0; }
-[data-theme="a"] .lh__visual .pic { position: relative; z-index: 1; }
-[data-theme="a"] .dh__deco { display: block; position: absolute; left: -2.4rem; bottom: -2.4rem; width: 9.6rem; height: 9.6rem; border-radius: 0 100% 0 0; background: var(--sage); z-index: -1; }
-[data-theme="a"] .dh__fig { position: relative; z-index: 0; }
-[data-theme="a"] .ev__day .d { font-weight: 300; }
-[data-theme="a"] .panel { border-radius: 0 4.8rem 0 0; }
-[data-theme="a"] .dcta { border-radius: 0 9.6rem 0 0; }
-[data-theme="a"] .sel { border-radius: 0 3.2rem 0 0; }
-[data-theme="a"] .ft { position: relative; overflow: hidden; }
-[data-theme="a"] .ft::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 18rem; height: 18rem; border-radius: 50%; background: color-mix(in srgb, var(--sage) 22%, transparent); pointer-events: none; }
-@media (max-width: 767px) {
-  [data-theme="a"] .lh__deco i:nth-child(1) { left: -2rem; bottom: -2.4rem; width: 8rem; height: 8rem; }
-  [data-theme="a"] .lh__deco i:nth-child(2) { top: -2rem; width: 6.4rem; height: 3.2rem; }
-  [data-theme="a"] .dh__deco { display: none; }
-}
+[data-theme="a"] .ft .hd__en { font-family: var(--f-num); font-weight: 800; letter-spacing: .08em; }
 
 /* =========================================================
-   B案：雑誌の特集号（2段のヘッダー、柱、細い罫、Cormorantの英字）
+   B案：写真と縦の見出し（トップB案）
+   ・ヘッダー：1段。細い字間の広い英字ロゴ、右に深いオリーブの丸いボタン
+   ・見出し：Shippori Mincho、上に細い英数字（Inter Tight 200〜300）
+   ・罫線は細い墨の線。フッターは白地
    ========================================================= */
-[data-theme="b"] { --hd-h: 12rem; }
-[data-theme="b"] .eb { font-family: var(--f-num); font-style: italic; font-size: 1.7rem; font-weight: 500; letter-spacing: .04em; text-transform: none; color: var(--gold); }
-[data-theme="b"] .eb::after { content: ""; flex: 1; max-width: 6.4rem; height: 1px; background: currentColor; opacity: .6; }
-@media (min-width: 1024px) {
-  [data-theme="b"] .hd__in { display: grid; grid-template-columns: auto minmax(0, 1fr); height: auto; gap: 0 4rem; padding-top: 1.4rem; }
-  [data-theme="b"] .hd__issue { display: flex; justify-content: flex-end; align-items: center; gap: 1.6rem; font-family: var(--f-num); font-style: italic; font-size: 1.6rem; color: var(--sub); }
-  [data-theme="b"] .hd__issue::before { content: ""; width: 4.8rem; height: 1px; background: var(--line-2); }
-  [data-theme="b"] .hd__nav { grid-column: 1 / -1; justify-content: space-between; margin-top: 1.2rem; border-top: 1px solid var(--ink); height: 5.2rem; }
-  [data-theme="b"] .hd__nav ul { gap: 4rem; }
-  [data-theme="b"] .hd__cta { height: 3.6rem; padding: 0 1.8rem; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-  [data-theme="b"] .hd__cta:hover { background: var(--ink); color: var(--bg); }
-  [data-theme="b"] .hd.is-scrolled { box-shadow: 0 1px 0 var(--ink); }
-}
-[data-theme="b"] .hd__en { font-family: var(--f-num); font-weight: 600; letter-spacing: .24em; }
-[data-theme="b"] .lh__h1, [data-theme="b"] .dh__h1, [data-theme="b"] .sec__h2 { font-weight: 600; }
-[data-theme="b"] .lh__deco { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-family: var(--f-num); font-style: italic; font-size: 1.5rem; color: var(--sub); }
-[data-theme="b"] .lh__deco b { font-style: normal; font-weight: 500; }
-[data-theme="b"] .ev__day .d { font-size: 7.2rem; font-weight: 500; }
-[data-theme="b"] .mg__hd .m { font-family: var(--f-num); font-style: italic; font-weight: 500; font-size: 2.8rem; }
-[data-theme="b"] .when__d { font-weight: 500; }
+[data-theme="b"] { --hd-h: 8.4rem; }
+[data-theme="b"] .hd { background: rgba(255, 255, 255, .94); }
+[data-theme="b"] .hd__in { height: 8.4rem; }
+[data-theme="b"] .hd__en { font-family: var(--f-num); font-weight: 400; font-size: 2.1rem; letter-spacing: .3em; }
+[data-theme="b"] .hd__ja { display: none; }
+[data-theme="b"] .hd__nav ul { gap: 3.2rem; }
+[data-theme="b"] .hd__nav ul a { font-size: 1.3rem; font-weight: 400; letter-spacing: .04em; }
+[data-theme="b"] .hd__nav ul a[aria-current="page"] { color: var(--ink); }
+[data-theme="b"] .hd__cta { height: auto; padding: 1.1rem 2.2rem; font-size: 1.3rem; font-weight: 500; letter-spacing: .04em; }
+[data-theme="b"] .eb { font-family: var(--f-num); font-weight: 300; font-size: 1.2rem; letter-spacing: .1em; color: var(--mute); }
+[data-theme="b"] .eb::after { content: ""; width: 4rem; height: 1px; background: var(--ink); }
+[data-theme="b"] .lh__h1, [data-theme="b"] .dh__h1, [data-theme="b"] .sec__h2 { font-weight: 500; }
+[data-theme="b"] .ev__day .d { letter-spacing: -.02em; }
+[data-theme="b"] .mg__hd .m { font-family: var(--f-num); font-weight: 300; }
 [data-theme="b"] .ds__h2 { padding-top: 1.6rem; border-top: 1px solid var(--ink); }
-[data-theme="b"] .ds__h2 .num { font-family: var(--f-num); font-style: italic; font-size: 1.8rem; color: var(--gold); }
-[data-theme="b"] .ds__lead { font-size: 2.4rem; }
-[data-theme="b"] .ds__lead::first-letter { font-size: 1.5em; }
-[data-theme="b"] .pic, [data-theme="b"] .pic--lg { border-radius: 0; }
-[data-theme="b"] .dh__cap, [data-theme="b"] .lh__cap { font-family: var(--f-num); font-style: italic; font-size: 1.3rem; }
-[data-theme="b"] .ft__in { border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); padding-top: 3.2rem; }
-[data-theme="b"] .ft .hd__en { font-family: var(--f-num); }
-@media (max-width: 767px) {
-  [data-theme="b"] .ev__day .d { font-size: 4.4rem; }
-  [data-theme="b"] .lh__deco { font-size: 1.3rem; }
-}
+[data-theme="b"] .ds__h2 .num { font-family: var(--f-num); font-weight: 300; color: var(--mute); }
+[data-theme="b"] .btn { font-weight: 500; letter-spacing: .04em; }
+[data-theme="b"] .lh__deco { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-family: var(--f-num); font-weight: 300; font-size: 1.3rem; letter-spacing: .08em; color: var(--mute); }
+[data-theme="b"] .lh__deco b { font-family: var(--f-body); font-weight: 400; letter-spacing: .02em; }
+[data-theme="b"] .lh__cap { display: none; }
+[data-theme="b"] .ft { border-top: 1px solid var(--line); }
+[data-theme="b"] .ft .hd__en { font-family: var(--f-num); font-weight: 400; letter-spacing: .3em; }
+[data-theme="b"] .ft__ja { color: var(--sub); opacity: 1; }
+[data-theme="b"] .ft__copy { font-family: var(--f-num); color: var(--mute); opacity: 1; border-top-color: var(--line); }
+@media (min-width: 1024px) { [data-theme="b"] .lh__deco { padding-right: calc((100vw - min(100vw - 12rem, 124rem)) / 2); } }
+@media (max-width: 1023px) { [data-theme="b"] .lh__deco { padding-right: var(--gut); } [data-theme="b"] .hd__in { height: 6.4rem; } [data-theme="b"] .hd__en { font-size: 1.7rem; letter-spacing: .24em; } [data-theme="b"] .hd__cta { justify-content: center; height: 5.6rem; } }
 
 /* =========================================================
-   C案：町の一角をたどるイラスト（top9 C案：墨の線・朱の丸ボタン・黄土の下線）
+   C案：町の通りのイラスト（トップC案）
+   ・ヘッダー：白地に細い罫、Zen Kaku Gothic New 900 の英字ロゴ、
+     右端は高さいっぱいの紺の四角いボタン（ホバーで朱）
+   ・見出し：900の太い角ゴシック、上に朱の小さな印
+   ・予定の一覧は白いカードを淡い面に並べる。フッターは紺、ロゴはからし色
    ========================================================= */
-[data-theme="c"] .hd { border-bottom: 2px solid var(--ink); background: var(--bg); backdrop-filter: none; }
+[data-theme="c"] .hd { border-bottom: 1px solid rgba(35, 33, 31, .18); background: #fff; backdrop-filter: none; }
 [data-theme="c"] .hd.is-scrolled { box-shadow: none; }
-[data-theme="c"] .hd__en { font-family: var(--f-head); letter-spacing: .12em; }
-[data-theme="c"] .hd__cta { padding: 0 2.8rem; }
-[data-theme="c"] .eb { font-family: var(--f-head); font-weight: 700; font-size: 1.3rem; letter-spacing: .12em; color: var(--key); }
-[data-theme="c"] .eb::before { content: ""; width: .9rem; height: .9rem; border-radius: 2px; background: var(--key); transform: rotate(45deg); }
-/* 見出しの下線：黄土の手描き風の線 */
-[data-theme="c"] .mk { padding-bottom: .3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8c40-5 90-6 194-3' fill='none' stroke='%23dca543' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 100% .4em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-[data-theme="c"] .lh__h1 { letter-spacing: .04em; line-height: 1.45; }
-[data-theme="c"] .ev__day .d { color: var(--ink); }
-[data-theme="c"] .mg__hd .m { font-size: 2.4rem; }
-[data-theme="c"] .mg__hd .m::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: 1rem; border-radius: 50%; background: var(--odo); vertical-align: .25em; }
-[data-theme="c"] .lbar, [data-theme="c"] .flt, [data-theme="c"] .kf, [data-theme="c"] .cband__in, [data-theme="c"] .vt, [data-theme="c"] .cfl, [data-theme="c"] .done__card { border-top-width: 2px; }
-[data-theme="c"] .chip[aria-pressed="true"] { background: var(--ink); }
-[data-theme="c"] .ds__h2 .num { color: var(--key); font-weight: 700; }
-[data-theme="c"] .lh__deco { display: block; position: absolute; right: 2.4rem; top: -2.4rem; z-index: 2; width: 9.6rem; height: 9.6rem; border-radius: 50%; background: var(--odo); color: var(--ink); font-family: var(--f-head); font-weight: 700; font-size: 1.3rem; line-height: 1.5; text-align: center; display: grid; place-items: center; transform: rotate(-8deg); }
+[data-theme="c"] .hd__logo { display: flex; align-items: baseline; gap: 1.4rem; }
+[data-theme="c"] .hd__en { font-weight: 900; font-size: 2rem; letter-spacing: .22em; }
+[data-theme="c"] .hd__ja { font-size: 1.2rem; letter-spacing: .2em; }
+[data-theme="c"] .hd__nav ul a { font-size: 1.45rem; letter-spacing: .08em; background: none; }
+[data-theme="c"] .hd__nav ul a:hover, [data-theme="c"] .hd__nav ul a[aria-current="page"] { color: var(--shu); }
+[data-theme="c"] .eb { font-family: var(--f-head); font-weight: 700; font-size: 1.3rem; letter-spacing: .12em; color: var(--shu); }
+[data-theme="c"] .eb::before { content: ""; width: .9rem; height: .9rem; border-radius: 50%; background: var(--shu); }
+[data-theme="c"] .lh__h1 { letter-spacing: .06em; line-height: 1.35; }
+[data-theme="c"] .ev__day .d { color: var(--navy); }
+[data-theme="c"] .mg__hd .m::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: 1rem; border-radius: 50%; background: var(--mus); vertical-align: .25em; }
+[data-theme="c"] .chip[aria-pressed="true"] { background: var(--navy); }
+[data-theme="c"] .ds__h2 .num { color: var(--shu); font-weight: 700; }
+[data-theme="c"] .btn { letter-spacing: .12em; }
+/* 冒頭：からし色の丸い札（トップC案の地図の印と同じ色） */
+[data-theme="c"] .lh__deco { display: grid; place-items: center; position: absolute; right: 2.4rem; top: -2.4rem; z-index: 2; width: 9.6rem; height: 9.6rem; border-radius: 50%; background: var(--mus); color: var(--ink); font-family: var(--f-head); font-weight: 900; font-size: 1.3rem; line-height: 1.5; text-align: center; }
 [data-theme="c"] .lh__visual { z-index: 0; }
-[data-theme="c"] .ft { background: var(--bg-2); color: var(--ink); --ft-ink: var(--ink); border-top: 2px solid var(--ink); }
-[data-theme="c"] .ft__copy { border-top-color: var(--line-2); }
+[data-theme="c"] .ft .hd__en { font-weight: 900; letter-spacing: .22em; color: var(--mus); }
+@media (min-width: 1024px) {
+  [data-theme="c"] .hd__in { width: auto; height: 7.2rem; margin: 0; padding-left: 6rem; align-items: stretch; gap: 3.6rem; }
+  [data-theme="c"] .hd__logo, [data-theme="c"] .hd__nav ul { align-self: center; }
+  [data-theme="c"] .hd__nav { align-items: stretch; }
+  [data-theme="c"] .hd__nav ul { align-items: center; }
+  [data-theme="c"] .hd__cta { height: auto; padding: 0 3.6rem; border-radius: 0; letter-spacing: .14em; }
+}
+@media (max-width: 767px) {
+  [data-theme="c"] .lh__deco { width: 7.2rem; height: 7.2rem; font-size: 1.1rem; right: 1.6rem; top: -2rem; }
+}
+
 /* イラストは写真より明るく、白黒にせず薄くして状態を伝える */
 [data-media="illust"] .pic { background: #fff; }
 [data-media="illust"] .ev.is-muted .ev__img img, [data-media="illust"] .rc.is-muted .rc__img img, [data-media="illust"] .pl__img img { filter: grayscale(.6); opacity: .6; }
 [data-media="illust"] .lh__visual .pic img, [data-media="illust"] .dh__fig .pic img { animation: none; }
-@media (max-width: 767px) {
-  [data-theme="c"] .lh__deco { width: 7.2rem; height: 7.2rem; font-size: 1.1rem; right: 1.6rem; top: -2rem; }
-}
-[data-theme="b"] .lh__cap { display: none; }
-@media (min-width: 1024px) { [data-theme="b"] .lh__deco { padding-right: calc((100vw - min(100vw - 12rem, 124rem)) / 2); } }
-@media (max-width: 1023px) { [data-theme="b"] .lh__deco { padding-right: var(--gut); } }
 /* 冒頭のイラストは画像の周りに白い余白があるため、少し拡大して余白を切る */
 [data-media="illust"] .lh__visual .pic img { transform: scale(1.28); transform-origin: 50% 100%; }
 @media (max-width: 1023px) { [data-media="illust"] .lh__visual .pic { aspect-ratio: 2.3 / 1; } }

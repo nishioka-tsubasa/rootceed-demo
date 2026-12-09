@@ -5,9 +5,9 @@
    レイアウト（seminar.css）はここで定義した変数だけを参照します。
      <html data-theme="base|a|b|c" data-media="photo|illust">
    base … 共通（どの案とも合わせやすい標準）
-   a    … A案　大きな明朝と図形（Zen Old Mincho／深緑・からし・セージ）
-   b    … B案　雑誌の特集号のような誌面（Shippori Mincho B1／深緑・金茶）
-   c    … C案　町の一角をたどるイラスト（Zen Maru Gothic／墨・朱・黄土・灰青）
+   a    … A案　文字と図形（Noto Sans JP・Inter Tight／紺・青・緑・橙）トップA案に合わせる
+   b    … B案　写真と縦の見出し（Shippori Mincho B1・Inter Tight／墨・深いオリーブ）トップB案に合わせる
+   c    … C案　町の通りのイラスト（Zen Kaku Gothic New 900／紺・朱・からし）トップC案に合わせる
    ヘッダー・フッターの形は js/app.js の HEADERS / FOOTERS、
    見出しまわりの装飾は css/decor.css で、テーマごとに切り替えます。
    ========================================================= */
@@ -54,81 +54,109 @@
   --img-bg: var(--bg-2);
 }
 
-/* ---- A案：大きな明朝と図形 ---- */
+/* ---- A案：文字と図形（トップA案 top11-a の値） ---- */
 [data-theme="a"] {
-  --ink: #1b2420;
-  --sub: #434c46;
-  --line: #e6ece7;
-  --line-2: #cbd5cd;
-  --bg-2: #f1f5f1;
-  --bg-ink: #1b2a22;
-  --key: #1f4a37;
-  --key-hover: #173a2b;
-  --key-soft: #e1ebe1;
-  --accent: #87590b;
-  --accent-soft: #f6e9cb;
-  --mustard: #cf9d38;
-  --sage: #a9bea9;
-  --f-head: "Zen Old Mincho", "Hiragino Mincho ProN", serif;
-  --f-num: "Jost", "Helvetica Neue", sans-serif;
+  --ink: #14213d;
+  --sub: #3b4458;
+  --mute: #5f6879;
+  --line: #dfe4ec;
+  --line-2: #c5cdd9;
+  --bg-2: #edf1f6;
+  --bg-ink: #14213d;
+  --ft-ink: #ffffff;
+  --key: #14213d;           /* 主ボタン：紺（トップと同じ。ホバーで青） */
+  --key-hover: #2f68dc;
+  --key-ink: #ffffff;
+  --key-soft: #e3e8f2;
+  --open: #17734e;          /* 受付中：緑を読める濃さに */
+  --open-soft: #d6efe3;
+  --accent: #a84a12;        /* 残りわずか：橙を読める濃さに */
+  --accent-soft: #fde3d2;
+  --blue: #2f68dc;
+  --green: #1f9a68;
+  --orange: #ee7a32;
+  --focus: #2f66db;
+  --f-head: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --f-num: "Inter Tight", "Noto Sans JP", sans-serif;
   --head-weight: 700;
-  --img-radius: 0 12rem 0 0;     /* 図形の案：写真の1つの角を大きく丸める */
-  --img-radius-s: 0 4.8rem 0 0;
+  --num-weight: 800;
+  --head-tracking: .02em;
+  --radius: 12px;
+  --radius-btn: 999px;
+  --radius-tag: 4px;
+  --img-radius: 12px;
+  --img-radius-s: 12px;
 }
 
-/* ---- B案：雑誌の特集号のような誌面 ---- */
+/* ---- B案：写真と縦の見出し（トップB案 top11-b の値） ---- */
 [data-theme="b"] {
-  --ink: #15191b;
-  --sub: #4b5154;
-  --mute: #6d7275;
-  --line: #e3e4e1;
-  --line-2: #cfd1cd;
-  --bg-2: #f3f3f1;
-  --bg-ink: #15191b;
-  --key: #23493a;
-  --key-hover: #19372b;
-  --key-soft: #e4ebe6;
-  --accent: #7d5d1f;
-  --accent-soft: #f2eadb;
-  --gold: #a8853f;
-  --f-head: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
-  --f-num: "Cormorant Garamond", "Times New Roman", serif;
-  --head-weight: 600;
-  --num-weight: 500;
-  --head-tracking: .04em;
+  --ink: #1b1f1d;
+  --sub: #555b57;
+  --mute: #6b716d;
+  --line: #e3e5e2;
+  --line-2: #cdd0cb;
+  --bg-2: #f3f4f2;
+  --bg-ink: #ffffff;        /* フッターは白地（トップB案と同じ） */
+  --ft-ink: #1b1f1d;
+  --key: #2f3b2a;           /* 深いオリーブ */
+  --key-hover: #1f281b;
+  --key-ink: #ffffff;
+  --key-soft: #e7ede4;
+  --open: #3f6a37;
+  --open-soft: #e7ede4;
+  --accent: #8a5622;
+  --accent-soft: #f4eadc;
+  --ac2: #5b6b4f;
+  --f-head: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --f-num: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --head-weight: 500;
+  --num-weight: 200;
+  --head-tracking: .08em;
+  --radius: 0px;
+  --radius-btn: 999px;
+  --radius-tag: 0px;
+  --img-radius: 0px;
+  --img-radius-s: 0px;
   --img-ratio-row: 3 / 2;
 }
 
-/* ---- C案：町の一角をたどるイラスト（top9 C案に合わせる） ---- */
+/* ---- C案：町の通りのイラスト（トップC案 top11-c の値） ---- */
 [data-theme="c"] {
-  --ink: #2b2724;
-  --sub: #5a534d;
-  --mute: #6f6862;
-  --line: #e4e0da;
-  --line-2: #cfc9c1;
-  --bg-2: #f4f2ef;
-  --bg-ink: #2b2724;
-  --key: #c9472c;          /* 朱（白文字が読める濃さに調整） */
-  --key-hover: #ab3a23;
+  --ink: #23211f;
+  --sub: #5b564e;
+  --mute: #6a645c;
+  --line: #e2ddd4;
+  --line-2: #cbc5ba;
+  --bg-2: #f1f6f3;
+  --bg-ink: #2c3550;        /* フッター：紺 */
+  --ft-ink: #eeeae2;
+  --key: #2c3550;           /* 主ボタン：紺（ホバーで朱） */
+  --key-hover: #c9472b;
   --key-ink: #ffffff;
-  --key-soft: #fbe9e4;
-  --accent: #8a5a0c;
-  --accent-soft: #f8ebcf;
-  --odo: #dca543;          /* 黄土：見出しの下線 */
-  --hai: #6f8b96;          /* 灰青 */
+  --key-soft: #e4e7ef;
+  --open: #2f6b4f;
+  --open-soft: #e1eee7;
+  --accent: #b23d24;        /* 残りわずか：朱 */
+  --accent-soft: #fbe9e4;
+  --shu: #c9472b;
+  --mus: #e8b440;
+  --navy: #2c3550;
+  --sky: #e8f7fc;
   --off: #5f5953;
   --off-soft: #eeebe7;
   --focus: #2b62d9;
-  --f-head: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+  --f-head: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
   --f-body: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
-  --f-num: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
-  --head-weight: 700;
-  --num-weight: 700;
-  --head-tracking: .04em;
-  --radius: 10px;
+  --f-num: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --head-weight: 900;
+  --num-weight: 900;
+  --head-tracking: .06em;
+  --radius: 12px;
   --radius-btn: 999px;
-  --radius-tag: 999px;
-  --img-radius: 14px;
-  --img-radius-s: 10px;
-  --img-bg: #f4f2ef;
+  --radius-tag: 0px;
+  --img-radius: 16px;
+  --img-radius-s: 12px;
+  --img-bg: #f1f6f3;
 }

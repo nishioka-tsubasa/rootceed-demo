@@ -26,8 +26,8 @@ button { cursor: pointer; }
 
 /* ---------- 枠組み ---------- */
 .ad-demo { position: sticky; top: 0; z-index: 30; padding: .6rem 1.6rem; background: var(--warn-soft); color: #5c4100; font-size: 1.2rem; font-weight: 700; text-align: center; }
-.ad { display: grid; grid-template-columns: 24rem minmax(0, 1fr); min-height: calc(100vh - 3.1rem); }
-.side { position: sticky; top: 3.1rem; align-self: start; height: calc(100vh - 3.1rem); display: flex; flex-direction: column; background: var(--ink); color: #dfe6e2; }
+.ad { display: grid; grid-template-columns: 24rem minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; background: var(--ink); color: #dfe6e2; }
 .side__logo { padding: 2.2rem 2.4rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .side__logo b { display: block; font-family: var(--num); font-weight: 500; font-size: 1.7rem; letter-spacing: .18em; color: #fff; }
 .side__logo span { font-size: 1.15rem; color: #a9b5ae; }
@@ -63,6 +63,10 @@ button { cursor: pointer; }
 .btn--sm { min-height: 3.2rem; padding: 0 1.2rem; font-size: 1.25rem; }
 .btn--txt { min-height: 3.2rem; padding: 0 .6rem; background: none; box-shadow: none; color: var(--key); text-decoration: underline; text-underline-offset: .25em; }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn__tag { margin-left: -.2rem; padding: .1rem .6rem; border: 1px solid var(--line-2); border-radius: 4px; font-size: 1.1rem; font-weight: 700; color: var(--sub); line-height: 1.5; }
+.tbl--mini { font-size: 1.2rem; }
+.tbl--mini th, .tbl--mini td { padding: .6rem .8rem; white-space: nowrap; }
+.tbl--mini td:last-child { white-space: normal; min-width: 10em; }
 .card { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .card__hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; padding: 1.8rem 2.4rem; border-bottom: 1px solid var(--line); }
 .card__hd h2 { font-size: 1.6rem; font-weight: 700; }
@@ -178,7 +182,7 @@ textarea.inp { min-height: 12rem; line-height: 1.8; resize: vertical; }
 .pv__m { margin-top: .8rem; font-size: 1.2rem; color: var(--sub); }
 
 /* 詳細パネル（申込者） */
-.drawer { position: fixed; inset: 3.1rem 0 0 auto; z-index: 40; width: min(52rem, 100%); background: var(--bg); box-shadow: -8px 0 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s; visibility: hidden; }
+.drawer { position: fixed; inset: 0 0 0 auto; z-index: 40; width: min(52rem, 100%); background: var(--bg); box-shadow: -8px 0 32px rgba(0, 0, 0, .14); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s; visibility: hidden; }
 .drawer.is-open { transform: none; visibility: visible; }
 .drawer__hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.6rem; padding: 2rem 2.4rem; border-bottom: 1px solid var(--line); }
 .drawer__hd h2 { font-size: 1.8rem; }
@@ -204,6 +208,7 @@ textarea.inp { min-height: 12rem; line-height: 1.8; resize: vertical; }
 
 /* ダイアログ */
 dialog { width: min(52rem, calc(100% - 3.2rem)); padding: 0; border: 0; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); color: var(--ink); }
+dialog:has(.tbl--mini) { width: min(80rem, calc(100% - 3.2rem)); }
 dialog::backdrop { background: rgba(20, 28, 24, .45); }
 .dlg__hd { padding: 2.4rem 2.8rem 0; }
 .dlg__hd h2 { font-size: 1.8rem; line-height: 1.5; }
@@ -257,7 +262,7 @@ dialog::backdrop { background: rgba(20, 28, 24, .45); }
 }
 @media (max-width: 1023px) {
   .ad { grid-template-columns: 1fr; }
-  .side { position: fixed; inset: 3.1rem auto 0 0; z-index: 50; width: 28rem; height: auto; transform: translateX(-100%); transition: transform .25s; visibility: hidden; }
+  .side { position: fixed; inset: 0 auto 0 0; z-index: 50; width: 28rem; height: auto; transform: translateX(-100%); transition: transform .25s; visibility: hidden; }
   .side.is-open { transform: none; visibility: visible; box-shadow: 8px 0 32px rgba(0, 0, 0, .25); }
   .btn.menu-btn { display: inline-flex; }
   .main { padding: 0 2rem 8rem; }
@@ -305,4 +310,52 @@ dialog::backdrop { background: rgba(20, 28, 24, .45); }
   .tbl--cards .t-main { grid-column: 1 / -1; }
   .tbl--cards .t-acts { grid-column: 1 / -1; justify-content: flex-start; }
   .tbl--cards .t-hide-sp { display: none; }
+}
+
+/* ---------- 請求書払い（検討案）：申込者の詳細・請求書の作成 ---------- */
+.bill-to .auto, .af-key { display: inline-block; margin-left: .8rem; padding: 0 .6rem; border-radius: 2px; background: var(--ok-soft); color: var(--ok); font-size: 1.1rem; font-weight: 700; line-height: 1.9; vertical-align: .1em; }
+.dl dd small.t-sub { display: block; }
+.st2 > div:nth-child(3) { grid-column: 1 / -1; }
+.inv-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.sheet { position: relative; max-width: 64rem; margin: 0 auto; padding: 4.8rem 4.8rem 4rem; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 1px 0 var(--line), 0 8px 24px -16px rgba(27, 36, 32, .25); font-size: 1.3rem; line-height: 1.8; }
+.sheet__tag { position: absolute; top: 1.2rem; right: 1.4rem; font-size: 1.1rem; font-weight: 700; color: var(--mute); }
+.sheet__h { text-align: center; font-family: "Zen Old Mincho", serif; font-size: 2.6rem; letter-spacing: .6em; text-indent: .6em; }
+.sheet__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.4rem; margin-top: 3.2rem; align-items: start; }
+.sheet__to { padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+.sheet__to1 { font-size: 1.9rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.sheet__to2 { margin-top: .2rem; font-size: 1.6rem; font-weight: 700; overflow-wrap: anywhere; }
+.sheet__to small { margin-left: .4em; font-size: .85em; }
+.sheet__to3 { margin-top: .8rem; font-size: 1.15rem; color: var(--sub); overflow-wrap: anywhere; }
+.sheet__meta { display: grid; grid-template-columns: auto auto; gap: .2rem 1.2rem; font-size: 1.2rem; }
+.sheet__meta dt { color: var(--sub); }
+.sheet__from { margin-top: 2rem; margin-left: auto; width: fit-content; max-width: 100%; font-size: 1.2rem; line-height: 1.8; color: var(--sub); }
+.sheet__from b { color: var(--ink); font-size: 1.35rem; }
+.sheet__lead { margin-top: 2.4rem; }
+.sheet__total { display: flex; justify-content: space-between; align-items: baseline; gap: 1.6rem; margin-top: 1.2rem; padding: 1.2rem 1.6rem; background: var(--bg-2); }
+.sheet__total b { font-family: var(--num); font-size: 2.2rem; }
+.sheet__tbl { width: 100%; margin-top: 2rem; border-collapse: collapse; font-size: 1.25rem; }
+.sheet__tbl th, .sheet__tbl td { padding: .9rem .8rem; border-bottom: 1px solid var(--line); text-align: left; }
+.sheet__tbl thead th { border-bottom: 1px solid var(--ink); font-size: 1.15rem; color: var(--sub); }
+.sheet__tbl tfoot th { font-weight: 500; color: var(--sub); text-align: right; }
+.sheet__tbl .t-r { text-align: right; white-space: nowrap; }
+.sheet__pay { display: grid; grid-template-columns: 10rem minmax(0, 1fr); margin-top: 2.4rem; border-top: 1px solid var(--line); font-size: 1.2rem; }
+.sheet__pay dt, .sheet__pay dd { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.sheet__pay dt { color: var(--sub); font-weight: 700; }
+.sheet__ft { margin-top: 1.6rem; font-size: 1.15rem; color: var(--mute); }
+.sheet.is-af .af { background: var(--ok-soft); box-shadow: 0 0 0 2px var(--ok-soft); border-radius: 2px; }
+@media (max-width: 1279px) { .inv-grid { grid-template-columns: 1fr; } }
+@media (max-width: 767px) {
+  .sheet { padding: 3.6rem 1.8rem 2.4rem; }
+  .sheet__top { grid-template-columns: 1fr; }
+  .sheet__h { font-size: 2.2rem; }
+  .sheet__pay { grid-template-columns: 1fr; }
+  .sheet__pay dt { padding-bottom: 0; border: 0; }
+}
+/* 会計ソフト用CSVの見本（B案）：狭い画面では1件ずつ縦に並べる */
+@media (max-width: 599px) {
+  .tbl--mini thead { display: none; }
+  .tbl--mini, .tbl--mini tbody, .tbl--mini tr, .tbl--mini td { display: block; }
+  .tbl--mini tr { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .tbl--mini td, .tbl--mini td.t-r { display: flex; justify-content: flex-start; gap: 1rem; padding: .2rem 0; border: 0; white-space: normal; text-align: left; }
+  .tbl--mini td::before { content: attr(data-l); flex: 0 0 7.5em; color: var(--sub); font-weight: 400; }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ROOTCEED セミナー・イベント（v4）｜プレビュー</title>
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,7 @@
 <header>
   <h1>ROOTCEED セミナー・イベント　デザインカンプ（v4：提案資料に合わせた修正版）<small>開催情報は仮の内容で、調整中の項目を含みます。申込・決済・メール送信は行われません。</small></h1>
   <div class="seg" id="names" role="group" aria-label="ページ名"><span>ページ名</span></div>
+  <div class="seg" id="methods" role="group" aria-label="有料のお支払い方法"><span>お支払い</span></div>
   <div class="seg" id="themes" role="group" aria-label="配色・書体"><span>配色・書体</span></div>
   <div class="seg" id="media" role="group" aria-label="写真・イラスト"><span>画像</span></div>
   <div class="seg" id="widths" role="group" aria-label="画面の幅"><span>幅</span></div>
@@ -106,6 +107,16 @@ const SCREENS = [
     ['apply.html?id=shigyo-ma&state=open&pay=canceled', '決済中断', ''],
     ['apply.html?id=shigyo-ma&state=open&pay=retry', '再決済の案内', 'メールのリンクから'],
   ]],
+  ['請求書払い（ご要望4・検討案）', [
+    ['detail.html?id=shigyo-ma&state=open&method=invoice', '詳細：お支払いの説明', '請求書払いのみの場合'],
+    ['apply.html?id=shigyo-ma&state=open&method=invoice', '入力：請求書の宛名', '会社名・氏名から自動で入る'],
+    ['apply.html?id=shigyo-ma&state=open&method=both', '入力：お支払い方法を選ぶ', 'カード・請求書の両方に対応する場合'],
+    ['apply.html?id=shigyo-ma&state=open&method=invoice&step=confirm', '確認', '宛名・送付先を確認'],
+    ['apply.html?id=shigyo-ma&state=open&method=invoice&step=done', '完了（イメージ）', '申込・入金・受講を分けて表示'],
+    ['admin/applicants.html?method=both', '管理：申込者・決済', '支払方法・請求書の状態を表示'],
+    ['admin/applicants.html?method=both&open=RC-2022', '管理：申込者の詳細', '請求書の宛名（自動入力）'],
+    ['admin/invoice.html?id=RC-2022&method=both', '管理：請求書の作成', '宛名の確認・修正、作る場所の案'],
+  ]],
   ['管理画面', [
     ['admin/index.html', '概要', 'ダッシュボード'],
     ['admin/events.html', '一覧', '複製・公開停止'],
@@ -119,22 +130,23 @@ const SCREENS = [
     ['admin/checkin.html?ev=shigyo-ma', '当日受付（全5回）', '回ごとの出席'],
   ]],
 ];
+const METHODS = [['card', 'カード決済（資料）'], ['invoice', '請求書払い（案）'], ['both', '両方から選ぶ（案）']];
 const NAMES = [['event', 'セミナー・イベント'], ['study', 'セミナー・勉強会'], ['all', 'セミナー・勉強会・イベント']];
 const THEMES = [['base', '共通'], ['a', 'A案'], ['b', 'B案'], ['c', 'C案']];
 const MEDIA = [['auto', '案に合わせる'], ['photo', '写真'], ['illust', 'イラスト']];
 const WIDTHS = [[1440, 'PC 1440'], [1366, '1366'], [768, '768'], [430, '430'], [390, 'SP 390'], [375, '375']];
 // フォルダから直接開いた（file://）場合も動くよう、保存の失敗は無視する
 const store = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }, del(k) { try { sessionStorage.removeItem(k); } catch {} } };
-const st = Object.assign({ screen: SCREENS[0][1][0][0], theme: 'base', media: 'auto', width: 1440, name: 'event' }, JSON.parse(store.get('rs4-preview') || '{}'));
+const st = Object.assign({ screen: SCREENS[0][1][0][0], theme: 'base', media: 'auto', width: 1440, name: 'event', method: 'card' }, JSON.parse(store.get('rs4-preview') || '{}'));
 
 const nav = document.getElementById('screens');
 nav.innerHTML = SCREENS.map(([g, items]) => `<h2>${g}</h2>` + items.map(([u, t, d]) => `<button type="button" data-u="${u}">${t}${d ? `<small>${d}</small>` : ''}</button>`).join('')).join('')
   + '<h2>資料</h2><a class="doc" href="notes.html" target="_blank">資料との対応表・デモの範囲・残っている課題</a><a class="doc" href="compare/index.html" target="_blank">v3・v4の比較</a><a class="doc" href="screenshots/index.html" target="_blank">スクリーンショット一覧</a>';
 const seg = (id, items, key) => document.getElementById(id).insertAdjacentHTML('beforeend', items.map(([v, t]) => `<button type="button" data-${key}="${v}">${t}</button>`).join(''));
-seg('names', NAMES, 'name'); seg('themes', THEMES, 'theme'); seg('media', MEDIA, 'media'); seg('widths', WIDTHS, 'width');
+seg('names', NAMES, 'name'); seg('methods', METHODS, 'method'); seg('themes', THEMES, 'theme'); seg('media', MEDIA, 'media'); seg('widths', WIDTHS, 'width');
 
 const ifr = document.getElementById('ifr'), frame = document.getElementById('frame'), stage = document.getElementById('stage');
-const url = () => { const u = new URL(st.screen, location.href); u.searchParams.set('theme', st.theme); u.searchParams.set('name', st.name); if (st.media !== 'auto') u.searchParams.set('media', st.media); return (st.screen.startsWith('admin/') ? 'admin/' : '') + u.pathname.split('/').pop() + u.search; };
+const url = () => { const u = new URL(st.screen, location.href); u.searchParams.set('theme', st.theme); u.searchParams.set('name', st.name); if (!u.searchParams.has('method')) u.searchParams.set('method', st.method); if (st.media !== 'auto') u.searchParams.set('media', st.media); return (st.screen.startsWith('admin/') ? 'admin/' : '') + u.pathname.split('/').pop() + u.search; };
 const layout = () => {
   const avail = stage.clientWidth - 48;
   const scale = Math.min(1, avail / st.width);
@@ -150,6 +162,7 @@ const sync = (reload = true) => {
   store.set('rs4-preview', JSON.stringify(st));
   document.querySelectorAll('[data-u]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.u === st.screen)));
   document.querySelectorAll('[data-name]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.name === st.name)));
+  document.querySelectorAll('[data-method]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.method === st.method)));
   document.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === st.theme)));
   document.querySelectorAll('[data-media]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.media === st.media)));
   document.querySelectorAll('[data-width]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.width === st.width)));
@@ -162,6 +175,9 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.u) st.screen = b.dataset.u;
   if (b.dataset.name) st.name = b.dataset.name;
+  if (b.dataset.method) st.method = b.dataset.method;
+  // 画面に支払方法が決めてあるもの（請求書払いの画面など）を選んだときは、切り替えの表示も合わせる
+  if (b.dataset.u) { const m = new URL(b.dataset.u, location.href).searchParams.get('method'); if (m) st.method = m; }
   if (b.dataset.theme) st.theme = b.dataset.theme;
   if (b.dataset.media) st.media = b.dataset.media;
   if (b.dataset.width) { st.width = +b.dataset.width; sync(); return; }

@@ -163,11 +163,10 @@
   HEADERS.a = HEADERS.base;
   const footer = `<div class="wrap ft__in"><div class="ft__brand"><span class="hd__en">ROOTCEED</span><span class="ft__ja">ルートシード株式会社</span></div>
       <ul class="ft__nav">${NAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join('')}<li><a href="#" data-dummy="お問い合わせ">お問い合わせ</a></li><li><a href="privacy.html">個人情報の取り扱い（仮）</a></li></ul>
-      <p class="ft__copy"><small>© ROOTCEED Inc.（カンプ用の仮表記）</small></p></div>`;
+      <p class="ft__copy"><small>© ROOTCEED Inc.</small></p></div>`;
 
   document.getElementById('site-header')?.insertAdjacentHTML('afterbegin', `
   <a class="skip" href="#main">本文へ移動</a>
-  <p class="demo-bar"><b>デザインカンプ</b><span>開催情報は仮の内容です（調整中の項目を含みます）。</span><span>申込・決済・メール送信は行われません。</span></p>
   <header class="hd" id="hd">${(HEADERS[theme] || HEADERS.base)()}</header>`);
   document.getElementById('site-footer')?.insertAdjacentHTML('afterbegin', `<footer class="ft">${footer}</footer>`);
 
@@ -204,7 +203,7 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href="#"]'); if (!a) return;
     e.preventDefault();
-    RS.toast(`「${a.dataset.dummy || a.textContent.trim()}」のページは、このカンプでは制作していません。`);
+    RS.toast(`「${a.dataset.dummy || a.textContent.trim()}」のページは、今回の制作範囲に含まれていません。`);
   });
 
   /* ---------- スクロールで表示 ---------- */

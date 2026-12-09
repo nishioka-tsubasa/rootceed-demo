@@ -33,6 +33,23 @@ RS.NAMES = {
   RS.nameKey = k;
   [RS.SEC, RS.SEC_EN] = RS.NAMES[k];
 })();
+/* 有料の開催のお支払い方法。資料の案は「カード決済（Stripe）」
+   お客さまのご要望（請求書の作成と連動・宛名の自動入力）を受けた「請求書払い」は、正式な仕様ではなく検討案として切り替えて確認する
+   ?method=card（初期値：資料の案）｜invoice（請求書払いのみ・検討案）｜both（申込者がどちらかを選ぶ・検討案） */
+RS.METHODS = {
+  card: ['カード決済', '資料の案'],
+  invoice: ['請求書払い', '検討案'],
+  both: ['カード・請求書から選ぶ', '検討案'],
+};
+(() => {
+  let k = new URLSearchParams(location.search).get('method');
+  try { if (!RS.METHODS[k]) k = localStorage.getItem('rs4-method'); } catch {}
+  if (!RS.METHODS[k]) k = 'card';
+  try { localStorage.setItem('rs4-method', k); } catch {}
+  RS.METHOD = k;
+})();
+// 詳細ページなどで使う、お支払い方法の短い説明
+RS.payLine = () => ({ card: 'オンライン決済（クレジットカード）', invoice: '請求書払い（銀行振込）', both: 'クレジットカード、または請求書（銀行振込）' })[RS.METHOD];
 RS.CATEGORIES = ['M&A', '事業承継', '経営改善', '手続き'];
 RS.FORMAT_LABEL = { venue: '会場', online: 'オンライン', hybrid: '会場＋オンライン' };
 

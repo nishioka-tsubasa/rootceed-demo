@@ -27,7 +27,7 @@
   const applyHref = `apply.html?id=${s.id}${keep}`;
   const T = (k) => (RS.isTbd(s, k) ? RS.TBD : '');
   const kindWord = RS.kindWord(s);
-  document.title = `${s.title}｜${RS.SEC}｜ROOTCEED（カンプ）`;
+  document.title = `${s.title}｜${RS.SEC}｜ROOTCEED`;
 
   /* ---------- 表示用の文言 ---------- */
   const venueText = !s.format ? '会場で開催するか、オンラインで開催するかを調整中です' : s.format === 'online' ? 'オンライン（Zoom）' : s.format === 'hybrid' ? `${s.venue}／オンライン（Zoom）` : s.venue;
@@ -50,7 +50,9 @@
   const ctaLabel = course ? (unit === 'each' ? '受講する回を選んで申し込む' : `全${s.series.length}回まとめて申し込む`) : `この${kindWord}に申し込む`;
   const ctaBtn = () => `<a class="btn btn--primary btn--wide btn--lg" href="${applyHref}">${ctaLabel}${icon.arrow}</a>`;
   const ctaHelp = paid
-    ? '入力は3分ほどです。確認画面の後、決済サービス（Stripe）の画面でお支払いいただきます。お支払いの確認後に受講が確定します。'
+    ? { card: '入力は3分ほどです。確認画面の後、決済サービス（Stripe）の画面でお支払いいただきます。お支払いの確認後に受講が確定します。',
+      invoice: '入力は3分ほどです。お申し込みの後、請求書をメールでお送りします。お振り込みの確認後に受講が確定します。',
+      both: '入力は3分ほどです。お支払いは、クレジットカードと請求書（銀行振込）から選べます。お支払いの確認後に受講が確定します。' }[RS.METHOD]
     : '入力は3分ほどで終わります。お申し込みの後、受付完了のメールをお送りします。';
   const closedBox = () => (closedMsg
     ? `<div class="closed-box"><b>${RS.statusTag(st)}</b><p><strong>${closedMsg[0]}</strong><br>${closedMsg[1]}</p><a class="txtlink" href="list.html"><span>開催予定を見る</span>${icon.arrow}</a></div>` : '');
@@ -109,10 +111,11 @@
               <div class="unit__o${unit === 'bundle' ? ' is-on' : ''}"><p class="unit__lb">基本の候補${unit === 'bundle' ? '<span class="unit__now">このページの表示</span>' : ''}</p><p class="unit__t">全${s.series.length}回まとめてのお申し込み</p><p class="unit__d">1回のお申し込みで、全${s.series.length}回の受講を申し込みます。受講料も全${s.series.length}回分をまとめてお支払いいただきます。</p></div>
               <div class="unit__o${unit === 'each' ? ' is-on' : ''}"><p class="unit__lb">対応するか調整中${unit === 'each' ? '<span class="unit__now">このページの表示</span>' : ''}</p><p class="unit__t">回ごとのお申し込み</p><p class="unit__d">受講したい回を選んで申し込みます。受講料は回ごとにお支払いいただきます。</p></div>
             </div>
-            <ol class="pflow">
+            <ol class="pflow${RS.METHOD === 'both' ? ' pflow--4' : ''}">
               <li><b>申込内容の入力・確認</b><span>お名前・連絡先を入力し、内容を確認します。</span></li>
-              <li><b>オンライン決済</b><span>決済サービス（Stripe）の画面で、クレジットカードでお支払いいただきます。カード番号は当サイトには保存しません。</span></li>
-              <li><b>受講の確定</b><span>お支払いを確認した時点で受講が確定し、確認のメールをお送りします。</span></li>
+              ${RS.METHOD !== 'invoice' ? `<li><b>オンライン決済${RS.METHOD === 'both' ? '（カードの場合）' : ''}</b><span>決済サービス（Stripe）の画面で、クレジットカードでお支払いいただきます。カード番号は当サイトには保存しません。</span></li>` : ''}
+              ${RS.METHOD !== 'card' ? `<li><b>請求書払い${RS.METHOD === 'both' ? '（請求書の場合）' : ''}</b><span>請求書をメールでお送りします。宛名は、お申し込みの会社名・氏名から自動で入ります。銀行振込でお支払いください。</span></li>` : ''}
+              <li><b>受講の確定</b><span>${RS.METHOD === 'invoice' ? 'お振り込み' : 'お支払い'}を確認した時点で受講が確定し、確認のメールをお送りします。</span></li>
             </ol>
             <p class="ds__note">お支払いが完了しなかった場合、お申し込みは「お支払い待ち」のままになり、受講は確定しません。お支払いの手続きをやり直す方法を、画面とメールでご案内します。領収書の発行方法、キャンセル・返金の条件は、受付開始までにお知らせします。</p>`);
 
@@ -122,7 +125,7 @@
               <div>
                 <p class="spk__role">各回のテーマに応じて、M&amp;Aの実務に携わる専門家が担当する予定です</p>
                 <p class="spk__name">講師は確定後に掲載します <span class="tag-dummy">調整中</span></p>
-                <p class="spk__note">プロフィール・経歴は、ご本人の確認を得たうえで掲載します。カンプでは名前や経歴の文章を入れず、枠だけを用意しています。</p>
+                <p class="spk__note">プロフィール・経歴は、ご本人の確認を得たうえで掲載します。</p>
               </div>
             </div>`);
 
@@ -138,7 +141,7 @@
               <div><dt>開催形式</dt><dd>${RS.formatText(s)}${s.format ? '' : '<small>会場で開催するか、オンラインでも参加できるようにするかを調整中です。</small>'}</dd></div>
               <div><dt>会場</dt><dd>${s.venue ? esc(s.venue) : '未定'}${T('venue')}<small>所在地・地図は、会場の確定後に掲載します。</small></dd></div>
               <div><dt>対象</dt><dd>${esc(s.target)}</dd></div>
-              <div><dt>${course ? '受講料' : '参加費'}</dt><dd>${RS.fmtFee(s)}${paid ? '<small>オンライン決済（クレジットカード）でのお支払いを予定しています。</small>' : ''}</dd></div>
+              <div><dt>${course ? '受講料' : '参加費'}</dt><dd>${RS.fmtFee(s)}${paid ? `<small>${RS.payLine()}でのお支払いを予定しています。</small>` : ''}</dd></div>
               <div><dt>定員</dt><dd>${s.capacity ? `${s.capacity}${u}（先着順）` : '未定'}${T('capacity')}</dd></div>
               ${course ? `<div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごとのお申し込み' : `全${s.series.length}回まとめてのお申し込み（基本の候補）`}${T('unit')}</dd></div>` : ''}
               <div><dt>受付期間</dt><dd>${RS.fmtDeadline(s.opensAt).replace(/（.）.*/, '')}〜${RS.fmtDeadline(s.deadline).replace(/（.）.*/, '')}（予定）${T('deadline')}<small>定員に達した場合は、期限の前に受付を終了します。</small></dd></div>
@@ -195,7 +198,7 @@
                    <div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごと' : `全${s.series.length}回まとめて`}<small>${unit === 'each' ? '回ごとの申込に対応するかは調整中' : '基本の候補（回ごとの申込は調整中）'}</small></dd></div>`
                 : `<div><dt>日時</dt><dd><span class="big num">${p.m}.${p.d}</span>（${p.dow}）<small>${p.y}年　${RS.fmtTime(s)}</small></dd></div>`}
               <div><dt>形式</dt><dd>${RS.formatText(s)}</dd></div>
-              <div><dt>${course ? '受講料' : '参加費'}</dt><dd><b>${RS.fmtFee(s)}</b>${paid ? '<small>オンライン決済（クレジットカード）</small>' : ''}</dd></div>
+              <div><dt>${course ? '受講料' : '参加費'}</dt><dd><b>${RS.fmtFee(s)}</b>${paid ? `<small>${RS.payLine()}</small>` : ''}</dd></div>
               <div><dt>定員</dt><dd>${st === 'full' ? '満席' : s.capacity == null ? '調整中' : can ? `残り${rem}${RS.seatWord(s)}<small>定員${s.capacity}${u}</small>` : `${s.capacity}${u}`}</dd></div>
               <div><dt>申込期限</dt><dd>${RS.fmtDeadline(s.deadline)}${RS.isTbd(s, 'deadline') ? '<small>予定（受付開始時に確定）</small>' : ''}</dd></div>
             </dl>

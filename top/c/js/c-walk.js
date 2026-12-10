@@ -9,12 +9,12 @@
   const d = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 進む区間：[始まり, 長さ]（.walk 全体の進み具合 0〜1 に対する割合）。その間は止まって読む
-  const SEG = [[.08, .17], [.40, .16], [.70, .14]];
+  const SEG = [[.06, .15], [.33, .14], [.58, .13]];
   const STEP = 144; // 1回に進む距離（rem）
   // 各場所で人が立つ位置（画面内の左端からの rem）：入口、01、02、03
   const SX = (w.dataset.sx || '40,61,104,84').split(',').map(Number);
   // 各事業の位置（.walk 全体の進み具合）。止まって読む区間の中ほど
-  const AT = { business: .32, consulting: .32, succession: .64, experience: .87 };
+  const AT = { business: .27, consulting: .27, succession: .52, experience: .80 };
   const LAST = SEG.length;
   const VMAX = 56;   // 通りが動く速さの上限（rem/秒）
   const TAU = .22;   // 目標に近づく速さ（秒。小さいほど速く追いつく）
@@ -57,8 +57,8 @@
     let busy = false;
     const p = prog();
     const t = target(p);
-    // 通りの終わり（03のあと）：景色がぼけて空の色に変わり、次の行政書士事務所へつながる（--q：0〜1）
-    w.style.setProperty('--q', pinned() ? clamp((p - .86) / .14).toFixed(4) : '0');
+    // 通りの終わり（03を読み終えたあと。03に着いてから約1画面分は止めて読めるようにする）：景色がぼけて空の色に変わり、次の行政書士事務所へつながる（--q：0〜1）
+    w.style.setProperty('--q', pinned() ? clamp((p - .88) / .12).toFixed(4) : '0');
     if (!pinned()) {
       w.style.removeProperty('--x'); cur.init = false;
       w.dataset.stop = String(clamp(Math.round(t.x / STEP), 0, LAST));

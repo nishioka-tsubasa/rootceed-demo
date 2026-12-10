@@ -637,7 +637,7 @@ html.js:not(.rm) .cases li:not(.is-in) .case__bd { opacity: 0; }
 .stop--end { width: 96rem; }
 
 @media (min-width: 1024px) and (max-aspect-ratio: 219/100), (min-width: 1441px) and (min-height: 660px) {
-  html.js:not(.rm) .walk { height: 600vh; }
+  html.js:not(.rm) .walk { height: 700vh; } /* 03（農業・地域活性化）を読む区間を確保するため600vhから延長 */
   html.js:not(.rm) .route__sub { padding: .1rem .8rem; border: 1px solid rgba(255, 255, 255, .45); border-radius: .4rem; font-size: 1.15rem; color: #dfe4ee; letter-spacing: .1em; }
   /* 印・道のりのリンクで移ったとき：場面を短く暗転させて切り替える */
   html.js:not(.rm) .walk__stage.is-jump .walk__track, html.js:not(.rm) .walk__stage.is-jump .walk__far, html.js:not(.rm) .walk__stage.is-jump .walker--pc { animation: c-fade .5s var(--ease); }

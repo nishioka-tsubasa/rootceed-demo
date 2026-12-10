@@ -385,3 +385,34 @@ html:not(.js) .way__steps b, .rm .way__steps b { font-size: 2.2rem; margin-top: 
   .ft__nav { grid-template-columns: 1fr 1fr; gap: 1.4rem 2.4rem; margin: 4rem 0; }
   .ft__c { font-size: 1.2rem; }
 }
+
+/* ヘッダーの子メニュー（サイトマップ 20261209 に合わせる。リンク先はまだ無し）
+   PC：親にマウスを重ねる／親にフォーカスで下に開く。SP：メニューの中で親の下に常に並べる */
+.hd__item { position: relative; display: flex; align-items: center; gap: .6rem; }
+.hd__item::after { content: ""; width: .6rem; height: .6rem; margin-top: -.3rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; opacity: .55; transition: rotate .3s, margin .3s; }
+.hd__nav .hd__sub { position: absolute; left: 50%; top: 100%; z-index: 5; display: block; min-width: 25rem; margin-top: 2.2rem; padding: 1.2rem 0; list-style: none; background: #fff; border: 1px solid var(--line); box-shadow: 0 1.2rem 3.2rem rgba(20, 30, 50, .12); white-space: nowrap; opacity: 0; visibility: hidden; translate: -50% .8rem; transition: opacity .25s, translate .25s, visibility 0s .25s; }
+.hd__nav .hd__sub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 2.4rem; }
+.hd__item:hover .hd__sub, .hd__item:focus-within .hd__sub { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .25s, translate .25s, visibility 0s; }
+.hd__item:hover::after, .hd__item:focus-within::after { rotate: 225deg; margin-top: .3rem; }
+.hd__nav .hd__sub li { display: block; }
+.hd__nav .hd__sub a { display: block; padding: .8rem 2.4rem; font-size: 1.4rem; font-weight: 500; line-height: 1.6; letter-spacing: .04em; border: 0; color: inherit; cursor: default; }
+.hd__nav .hd__sub a::after { display: none; }
+.hd__nav .hd__sub a:hover { color: var(--ac); background: #f4f5f3; }
+.hd__nav .hd__sub .l2 a { position: relative; padding-left: 4.4rem; font-size: 1.3rem; }
+.hd__nav .hd__sub .l2 a::before { content: ""; position: absolute; left: 2.6rem; top: 50%; width: .9rem; height: 1px; background: currentColor; opacity: .5; }
+@media (max-width: 1023px) {
+  .hd__item { display: block; }
+  .hd__item::after { display: none; }
+  .hd__nav .hd__sub { position: static; min-width: 0; margin: 0; padding: .4rem 0 1.2rem; border: 0; box-shadow: none; background: none; white-space: normal; opacity: 1; visibility: inherit; translate: none; transition: none; }
+  .hd__nav .hd__sub::before { display: none; }
+  .hd__nav .hd__sub a { padding: .7rem 0 .7rem 1.6rem; font-size: max(1.5rem, 15px); }
+  .hd__nav .hd__sub a:hover { background: none; }
+  .hd__nav .hd__sub .l2 a { padding-left: 3.6rem; font-size: max(1.4rem, 14px); }
+  .hd__nav .hd__sub .l2 a::before { left: 1.8rem; }
+}
+@media (max-width: 1023px) {
+  .hd { backdrop-filter: none; background: #fff; } /* backdrop-filter があるとメニュー（fixed）がヘッダーの高さに閉じ込められるため、SPでは外す */
+  .hd__nav { overflow-y: auto; }
+  .hd__item { border-bottom: 1px solid var(--line); }
+  .hd__item > a { display: block; border-bottom: 0; }
+}

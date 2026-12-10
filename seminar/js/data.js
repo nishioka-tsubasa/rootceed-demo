@@ -48,15 +48,6 @@ RS.METHODS = {
   try { localStorage.setItem('rs4-method', k); } catch {}
   RS.METHOD = k;
 })();
-/* 請求書の作り方（検討案）：?inv=create（A案：この管理画面で作成）｜csv（B案：会計ソフト用のCSVを出力し、会計ソフトで作成） */
-RS.INV_MODES = { create: ['管理画面で請求書を作成', 'A案'], csv: ['会計ソフト用のCSVで作成', 'B案'] };
-(() => {
-  let k = new URLSearchParams(location.search).get('inv');
-  try { if (!RS.INV_MODES[k]) k = localStorage.getItem('rs4-inv'); } catch {}
-  if (!RS.INV_MODES[k]) k = 'create';
-  try { localStorage.setItem('rs4-inv', k); } catch {}
-  RS.INV_MODE = k;
-})();
 // 詳細ページなどで使う、お支払い方法の短い説明
 RS.payLine = () => ({ card: 'オンライン決済（クレジットカード）', invoice: '請求書払い（銀行振込）', both: 'クレジットカード、または請求書（銀行振込）' })[RS.METHOD];
 RS.CATEGORIES = ['M&A', '事業承継', '経営改善', '手続き'];

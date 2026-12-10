@@ -74,7 +74,8 @@
     p.inAt = p.attend === 'present' ? `13:${String(30 + Math.floor(rnd() * 28)).padStart(2, '0')}` : '';
   });
   const P2 = mkPeople('shigyo-ma', 28, '2027-04-15T10:00:00+09:00', '2027-05-19T18:00:00+09:00', CO_SHIGYO);
-  const M = RS.METHOD || 'card';
+  // 管理画面は、カード決済と請求書払いの両方の申込者がいる状態で表示する（?method=card|invoice で変更できる）
+  const M = RS.METHODS[qs.get('method')] ? qs.get('method') : 'both';
   P2.forEach((p, i) => {
     p.app = i === 5 ? 'cancel' : 'ok';
     p.pay = i === 5 ? 'refunded' : [11, 21, 26].includes(i) ? 'wait' : i === 17 ? 'failed' : 'paid';
@@ -92,11 +93,7 @@
   const APP = { ok: ['受付済み', 'ok'], cancel: ['キャンセル', 'off'] };
   const PAY = { paid: ['入金済み', 'ok'], wait: ['お支払い待ち', 'wait'], failed: ['決済失敗', 'ng'], bank: ['振込待ち', 'wait'], refunded: ['返金済み', 'off'], free: ['—（無料）', 'none'], void: ['—（請求なし）', 'none'] };
   const PAY_KEYS = { card: ['paid', 'wait', 'failed', 'refunded'], invoice: ['paid', 'bank', 'refunded'], both: ['paid', 'wait', 'failed', 'bank', 'refunded'] }[M];
-  // 請求書の作り方（検討案）：create＝この管理画面で作る（A案）／csv＝会計ソフト用のCSVを出力し、会計ソフトで作る（B案）
-  const IM = M === 'card' ? 'none' : RS.INV_MODE;
-  const INV = IM === 'csv'
-    ? { none: ['CSV未出力', 'wait'], made: ['CSV出力済み（会計ソフトで作成）', 'info'], sent: ['送付済み（会計ソフトから）', 'ok'] }
-    : { none: ['未作成', 'wait'], made: ['作成済み（未送付）', 'info'], sent: ['送付済み', 'ok'] };
+  const INV = { none: ['未作成', 'wait'], made: ['作成済み（未送付）', 'info'], sent: ['送付済み', 'ok'] };
   const METHOD_L = { card: 'カード（Stripe）', invoice: '請求書（銀行振込）' };
   const billOf = (p) => (RS.billAddr ? RS.billAddr({ name: p.name, company: p.company, billsame: 'same' }) : { to: p.company || p.name, sub: p.company ? p.name : '', hon: '様', auto: true });
   const lb = ([t, c]) => `<span class="lb lb--${c}">${t}</span>`;
@@ -115,23 +112,12 @@
     ['checkin', '当日受付・集計', 'checkin.html', 'check'],
   ];
   const cur = page === 'edit' && !qs.get('id') ? 'new' : page === 'edit' ? 'events' : page === 'invoice' ? 'applicants' : page;
-  /* 申込者・決済のサブメニュー：お支払いと請求書の作り方のパターン（資料の案／検討案のA案・B案）を開く */
-  const PM = M === 'card' ? 'both' : M;
-  const firstInv = (P2.find((x) => x.method === 'invoice' && x.app === 'ok' && x.inv === 'none') || P2.find((x) => x.method === 'invoice') || P2[1]).id;
-  const SUB = [
-    ['card', 'カード決済', '資料', 'applicants.html?method=card'],
-    ['create', '請求書を作成', 'A案', `applicants.html?method=${PM}&inv=create`],
-    ['csv', '会計ソフト用CSV', 'B案', `applicants.html?method=${PM}&inv=csv`],
-    ['invpage', '請求書の作成画面', 'A案', `invoice.html?id=${M === 'card' ? 'RC-2022' : firstInv}&method=${PM}&inv=create`],
-  ];
-  const subCur = page === 'applicants' ? (M === 'card' ? 'card' : IM) : page === 'invoice' ? 'invpage' : '';
-  const subNav = () => `<ul class="side__sub" aria-label="申込者・決済のパターン">${SUB.map(([k, t, tag, h]) => `<li><a href="${h}"${k === subCur ? ' aria-current="page"' : ''}><span>${t}</span></a></li>`).join('')}</ul>`;
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="skip" href="#main">本文へ移動</a>
     <div class="ad">
       <aside class="side" id="side" aria-label="管理メニュー">
         <div class="side__logo"><b>ROOTCEED</b><span>${esc(RS.SEC)} 管理</span></div>
-        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur && !(k === 'applicants' && subCur) ? ' aria-current="page"' : ''}${k === cur ? ' class="is-open"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a>${k === 'applicants' && cur === 'applicants' ? subNav() : ''}</li>`).join('')}</ul>
+        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a></li>`).join('')}</ul>
           <p class="side__g">公開ページ</p>
           <ul><li><a href="../list.html" target="_blank" rel="noopener">${ico('ext')}<span>公開側の一覧を開く</span></a></li></ul>
         </nav>
@@ -417,9 +403,7 @@
     let ev = evById(qs.get('ev')) ? qs.get('ev') : 'shigyo-ma';
     const st = { q: '', app: 'all', pay: qs.get('pay') || (qs.get('need') ? 'need' : 'all'), method: 'all', page: 1 };
     const PER = 15;
-    main.innerHTML = `${head('申込者・決済', `${IM === 'create' ? `<button class="btn btn--pri" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成</button>` : IM === 'csv' ? `<button class="btn btn--pri" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV</button>` : ''}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
-      ${IM === 'create' ? `<div class="how"><p class="how__t">請求書の作り方（A案：この管理画面で作る）</p><ul class="how__l"><li><b>まとめて作成</b>右上の「請求書をまとめて作成」で、請求書がまだの方の分を一度に作ります。</li><li><b>1人ずつ作成</b>一覧の「請求書を作成」、または各申込者の「詳細」から、1人分の<a href="invoice.html?id=${(P2.find((x) => x.method === 'invoice' && x.app === 'ok' && x.inv === 'none') || P2.find((x) => x.method === 'invoice') || P2[1]).id}">請求書の作成画面</a>を開いて、宛名を確認してから作ります。</li></ul></div>`
-      : IM === 'csv' ? '<div class="how"><p class="how__t">請求書の作り方（B案：会計ソフトで作る）</p><ul class="how__l"><li><b>CSVを出力</b>右上の「会計ソフト用のCSV」で、宛名・金額・申込番号などを出力します。</li><li><b>会計ソフトで作成・送付</b>CSVを御社の会計ソフト・請求書サービスに取り込み、そちらで請求書を作って送ります（この管理画面では請求書を作りません）。</li></ul></div>' : ''}
+    main.innerHTML = `${head('申込者・決済', `${M === 'card' ? '' : `<button class="btn" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成</button><button class="btn" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV</button>`}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
       <section class="card">
         <div class="tools">
           <div class="tools__f" style="flex-basis:32rem"><label for="ev">開催</label><select class="inp" id="ev">${EVENTS.map((e) => `<option value="${e.id}"${e.id === ev ? ' selected' : ''}>${esc(e.title)}（${whenText(e)}）</option>`).join('')}</select></div>
@@ -433,8 +417,9 @@
           <div class="tools__f"><label for="fp">決済状況</label><select class="inp" id="fp"></select></div>
           ${M === 'both' ? '<div class="tools__f"><label for="fm">支払方法</label><select class="inp" id="fm"><option value="all">すべて</option><option value="card">カード</option><option value="invoice">請求書</option></select></div>' : ''}
         </div>
+        <div class="selbar" id="selbar" hidden><p><b id="sel-n">0</b>名を選択中</p><div class="selbar__btns">${M === 'card' ? '' : `<button class="btn btn--sm btn--pri" type="button" id="sel-inv">${ico('copy')}請求書を作成</button><button class="btn btn--sm" type="button" id="sel-csv">${ico('dl')}会計ソフト用のCSV</button>`}<button class="btn btn--sm" type="button" id="sel-clear">選択を解除</button></div></div>
         <div class="tbl-wrap"><table class="tbl tbl--cards">
-          <thead><tr><th>申込番号</th><th>氏名・会社名</th><th>メールアドレス</th><th id="th-unit">申込内容</th><th>申込状況</th><th>決済状況</th><th>申込日時</th><th class="t-r"><span class="vh">操作</span></th></tr></thead>
+          <thead><tr><th class="t-chk"><input type="checkbox" id="sel-all" aria-label="このページの申込者をすべて選択"></th><th>申込番号</th><th>氏名・会社名</th><th>メールアドレス</th><th id="th-unit">申込内容</th><th>申込状況</th><th>決済状況</th><th>申込日時</th><th class="t-r"><span class="vh">操作</span></th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
         <div class="pager"><span id="pg-t"></span><span><button class="btn btn--sm" type="button" id="prev">前へ</button> <button class="btn btn--sm" type="button" id="next">次へ</button></span></div>
@@ -468,7 +453,8 @@
       const l = list(); const max = Math.max(1, Math.ceil(l.length / PER)); st.page = Math.min(st.page, max);
       const sl = l.slice((st.page - 1) * PER, st.page * PER);
       const e = evById(ev);
-      document.getElementById('rows').innerHTML = sl.length ? sl.map((p) => `<tr data-id="${p.id}">
+      document.getElementById('rows').innerHTML = sl.length ? sl.map((p) => `<tr data-id="${p.id}"${sel.has(p.id) ? ' class="is-chk"' : ''}>
+        <td class="t-chk"><input type="checkbox" data-sel="${p.id}"${sel.has(p.id) ? ' checked' : ''} aria-label="${esc(p.name)}を選択"></td>
         <td class="num t-nw t-hide-sp">${p.id}</td>
         <td class="t-main"><b>${esc(p.name)}</b><span class="t-sub">${esc(p.company || '（会社名なし）')}</span></td>
         <td class="mask t-hide-sp" data-l="メール">${p.email}</td>
@@ -476,10 +462,35 @@
         <td data-l="申込">${lb(APP[p.app])}</td>
         <td data-l="決済">${lb(PAY[p.pay])}${paid() && M !== 'card' ? `<span class="t-sub">${p.method === 'invoice' ? `請求書：${INV[p.inv][0]}` : 'カード'}</span>` : ''}</td>
         <td class="num t-nw t-hide-sp">${fmtDT(p.at)}</td>
-        <td><div class="t-acts">${IM === 'create' && paid() && p.method === 'invoice' && p.app === 'ok' && p.inv === 'none' ? `<a class="btn btn--sm btn--pri" href="invoice.html?id=${p.id}">請求書を作成</a>` : ''}<button class="btn btn--sm" type="button" data-open="${p.id}">詳細</button></div></td></tr>`).join('') : '<tr><td colspan="8" class="empty">条件に合うお申し込みはありません</td></tr>';
+        <td><div class="t-acts"><button class="btn btn--sm" type="button" data-open="${p.id}">詳細</button></div></td></tr>`).join('') : '<tr><td colspan="9" class="empty">条件に合うお申し込みはありません</td></tr>';
       document.getElementById('pg-t').textContent = `${l.length}件中 ${l.length ? (st.page - 1) * PER + 1 : 0}〜${Math.min(st.page * PER, l.length)}件`;
       document.getElementById('prev').disabled = st.page <= 1; document.getElementById('next').disabled = st.page >= max;
+      selUI(sl);
     };
+    /* ---------- 選択した申込者の一括操作 ---------- */
+    const sel = new Set();
+    const selUI = (sl = []) => {
+      const all = document.getElementById('sel-all');
+      const onPage = sl.filter((p) => sel.has(p.id)).length;
+      all.checked = sl.length > 0 && onPage === sl.length; all.indeterminate = onPage > 0 && onPage < sl.length;
+      document.getElementById('selbar').hidden = !sel.size;
+      document.getElementById('sel-n').textContent = sel.size;
+    };
+    const curSlice = () => { const l = list(); return l.slice((st.page - 1) * PER, st.page * PER); };
+    main.addEventListener('change', (e) => {
+      const c = e.target.closest('[data-sel]');
+      if (c) { c.checked ? sel.add(c.dataset.sel) : sel.delete(c.dataset.sel); c.closest('tr').classList.toggle('is-chk', c.checked); selUI(curSlice()); return; }
+      if (e.target.id === 'sel-all') { curSlice().forEach((p) => (e.target.checked ? sel.add(p.id) : sel.delete(p.id))); draw(); }
+    });
+    // 請求書の作成画面へ（請求書払いの方だけ。カード決済の方は除く）
+    const goInvoice = (ps) => {
+      const t = ps.filter((p) => p.app === 'ok' && p.method === 'invoice');
+      if (!t.length) { toast('請求書払いの方が含まれていません'); return; }
+      location.href = `invoice.html?ids=${t.map((p) => p.id).join(',')}${t.length < ps.length ? `&skip=${ps.length - t.length}` : ''}`;
+    };
+    document.getElementById('sel-inv')?.addEventListener('click', () => goInvoice(people().filter((p) => sel.has(p.id))));
+    document.getElementById('sel-csv')?.addEventListener('click', () => openCsv(people().filter((p) => sel.has(p.id))));
+    document.getElementById('sel-clear').addEventListener('click', () => { sel.clear(); draw(); });
     const drawer = document.getElementById('drawer');
     let lastBtn = null;
     const openDetail = (id, btn) => {
@@ -508,7 +519,7 @@
             <dt>送付先</dt><dd><span class="mask">${p.email}</span><small class="t-sub">お申し込みのメールアドレス</small></dd>
             <dt>請求番号</dt><dd class="num">${p.inv === 'none' ? '（作成時に付けます）' : `${p.invNo}<small class="t-sub">形式は調整中</small>`}</dd>
             <dt>金額</dt><dd>${e.fee > 0 ? `${e.fee.toLocaleString()}円` : 'XX,XXX円（金額は調整中）'}</dd></dl>
-          ${IM === 'csv' ? '<p class="fld__help" style="margin-top:1.2rem">請求書は、会計ソフト用のCSVを取り込んだ会計ソフトで作成・送付します。</p>' : `<p style="margin-top:1.2rem"><a class="btn btn--sm${p.inv === 'none' ? ' btn--pri' : ''}" href="invoice.html?id=${p.id}">${p.inv === 'none' ? '請求書を作成する（1人分）' : '請求書を確認する'}</a></p>`}`; })() : ''}
+`; })() : ''}
           <h3 class="h3">お申し込みの内容</h3>
           <dl class="dl"><dt>開催</dt><dd>${esc(e.title)}</dd>
             ${e.kind === 'course' ? '<dt>申込内容</dt><dd>全5回まとめて</dd>' : ''}
@@ -523,6 +534,7 @@
           ${inv ? '<p class="fld__help">請求書払いの入金は、担当者が口座への入金を確認して「入金を確認した」を押すと「入金済み」になる想定です（銀行のデータと自動で照合する方法も検討できます）。</p>' : paid() ? '<p class="fld__help">決済の状態は、決済サービス（Stripe）からの通知で自動的に変わります。カード番号などの決済情報は、この画面にも保存されません。</p>' : ''}
         </div>
         <div class="drawer__ft">
+          ${inv && p.app === 'ok' ? `<a class="btn btn--pri" href="invoice.html?id=${p.id}">${ico('copy')}${p.inv === 'none' ? '請求書を作成' : '請求書を確認'}</a>` : ''}
           ${paid() && p.app === 'ok' && (p.pay === 'wait' || p.pay === 'failed') ? '<button class="btn btn--pri" type="button" data-d="repay">お支払いの案内を送る</button>' : ''}
           ${inv && p.app === 'ok' && p.pay === 'bank' && p.inv === 'sent' ? '<button class="btn btn--pri" type="button" data-d="bankpaid">入金を確認した</button><button class="btn" type="button" data-d="banknote">お振り込みのお願いを送る</button>' : ''}
           ${p.app === 'ok' ? '<button class="btn btn--danger" type="button" data-d="cancel">キャンセルにする</button>' : ''}
@@ -557,18 +569,17 @@
     document.getElementById('fa').addEventListener('change', (e) => { st.app = e.target.value; st.page = 1; draw(); });
     document.getElementById('fp').addEventListener('change', (e) => { st.pay = e.target.value; st.page = 1; draw(); });
     document.getElementById('fm')?.addEventListener('change', (e) => { st.method = e.target.value; st.page = 1; draw(); });
-    document.getElementById('inv-bulk')?.addEventListener('click', async () => {
+    // まとめて作成：請求書がまだの方（請求書払い）を、請求書の作成画面でまとめて確認・作成する
+    document.getElementById('inv-bulk')?.addEventListener('click', () => {
       const todo = people().filter((p) => p.app === 'ok' && p.method === 'invoice' && p.inv === 'none');
-      if (!todo.length) { toast('未作成の請求書はありません'); return; }
-      const ok = await confirmDlg({ title: `請求書を${todo.length}件まとめて作成しますか`, ok: '作成する',
-        body: `<p>請求書払いで、請求書がまだ作られていない <b>${todo.length}名</b> 分を作成します。宛名は、お申し込みの会社名・氏名から自動で入ります。</p><ul>${todo.map((p) => { const b = billOf(p); return `<li>${esc(b.to)}${b.sub ? `　${esc(b.sub)} 様` : ` ${b.hon}`}</li>`; }).join('')}</ul><p class="note">作成した請求書は「作成済み（未送付）」になります。送付は、内容を確認してから行います。</p>` });
-      if (ok) { todo.forEach((p) => { p.inv = 'made'; }); sum(); draw(); toast(`請求書を${todo.length}件作成しました`); }
+      if (!todo.length) { toast('請求書がまだの方はいません'); return; }
+      goInvoice(todo);
     });
     // B案：請求書は御社の会計ソフト・請求書サービスで作る。宛名・金額・申込番号などをCSVで渡す
-    document.getElementById('inv-csv')?.addEventListener('click', async () => {
+    const openCsv = async (picked) => {
       const e = evById(ev);
-      const all = people().filter((p) => p.app === 'ok' && p.method === 'invoice');
-      const todo = all.filter((p) => p.inv === 'none');
+      const all = (picked || people()).filter((p) => p.app === 'ok' && p.method === 'invoice');
+      const todo = picked ? all : all.filter((p) => p.inv === 'none');
       if (!all.length) { toast('請求書払いのお申し込みはありません'); return; }
       const fee = e.fee > 0 ? e.fee.toLocaleString() : 'XX,XXX';
       const item = `${e.title}${e.titleNote ? '（仮称）' : ''} 受講料`;
@@ -576,15 +587,16 @@
       const ok = await confirmDlg({ title: '会計ソフト用のCSVを出力しますか', ok: 'CSVを出力する',
         body: `<p class="note">B案（請求書は御社の会計ソフト・請求書サービスで作る）の検討用の画面です。</p>
           <fieldset style="border:0;padding:0;margin:1.2rem 0 0"><legend class="fld__lb">出力する範囲</legend>
-            <label class="tbd-chk" style="margin:0 0 .4rem"><input type="radio" name="csv-r" checked>請求書がまだの方（${todo.length}名）</label>
-            <label class="tbd-chk" style="margin:0"><input type="radio" name="csv-r">請求書払いの全員（${all.length}名）</label></fieldset>
+            ${picked ? `<p>選択した方のうち、請求書払いの <b>${all.length}名</b>${picked.length > all.length ? `（カード決済・キャンセルの${picked.length - all.length}名は除きます）` : ''}</p></fieldset>` : `<label class="tbd-chk" style="margin:0 0 .4rem"><input type="radio" name="csv-r" checked>請求書がまだの方（${todo.length}名）</label>
+            <label class="tbd-chk" style="margin:0"><input type="radio" name="csv-r">請求書払いの全員（${all.length}名）</label></fieldset>`}
           <p class="fld__lb" style="margin-top:1.4rem">出力する項目（先頭の${Math.min(3, (todo.length ? todo : all).length)}件）</p>
           <div class="tbl-wrap"><table class="tbl tbl--mini"><thead><tr><th>請求書の宛名</th><th>宛名2行目</th><th class="t-r">金額（税込）</th><th>申込番号</th><th>送付先メール</th><th>品目</th></tr></thead>
             <tbody>${(todo.length ? todo : all).slice(0, 3).map(row).join('')}</tbody></table></div>
           <p class="fld__help" style="margin-top:1rem">宛名は、お申し込みの会社名・氏名から自動で入ります（別の宛名を入力した方は、その宛名）。列の並び・文字コードは、お使いのソフトの取り込み形式に合わせます（ソフト名は未定です）。</p>
           <p class="note">CSVには個人情報が含まれます。出力できる担当者は権限で限定し、出力の記録を残す想定です。</p>` });
-      if (ok) { const all2 = dlg.querySelectorAll('input[name="csv-r"]')[1]?.checked; (all2 ? all : todo).forEach((p) => { if (p.inv === 'none') p.inv = 'made'; }); sum(); draw(); toast('会計ソフト用のCSVを出力しました'); }
-    });
+      if (ok) toast('会計ソフト用のCSVを出力しました');
+    };
+    document.getElementById('inv-csv')?.addEventListener('click', () => openCsv());
     document.getElementById('prev').addEventListener('click', () => { st.page--; draw(); });
     document.getElementById('next').addEventListener('click', () => { st.page++; draw(); });
     document.getElementById('csv').addEventListener('click', async () => {
@@ -761,19 +773,31 @@
      カンプ：PDFの作成・メールの送付は行わない。表示は見本
      ========================================================= */
   const invoicePage = () => {
-    const p = P2.find((x) => x.id === qs.get('id')) || P2.find((x) => x.method === 'invoice' && x.app === 'ok') || P2[1];
+    // ?id=RC-xxxx（1人分）／?ids=RC-xxxx,RC-yyyy（まとめて作成：一覧で選んだ方・請求書がまだの方）
+    const ids = (qs.get('ids') || qs.get('id') || '').split(',').filter(Boolean);
+    let T = ids.map((id) => P2.find((x) => x.id === id)).filter(Boolean);
+    if (!T.length) T = [P2.find((x) => x.method === 'invoice' && x.app === 'ok') || P2[1]];
+    const multi = T.length > 1;
+    const EDIT = {};
+    let ci = 0;
+    const render = () => {
+    const p = T[ci];
     const e = evById(p.ev);
     const fee = e.fee > 0 ? e.fee.toLocaleString() : 'XX,XXX';
     const tax = e.fee > 0 ? Math.floor(e.fee / 11).toLocaleString() : 'X,XXX';
     const b0 = billOf(p);
     const init = () => ({ to: b0.to, sub: b0.sub, hon: b0.sub ? '様' : b0.hon, mail: p.email.replace('***', 'sample') });
-    let b = init();
+    let b = EDIT[p.id] || init();
     const no = p.invNo || `INV-2027-${p.id.slice(-4)}`;
     const af = (t) => `<span class="af" data-af>${t}</span>`;
-    main.innerHTML = `${head('請求書の作成', '', `<a href="applicants.html?ev=${p.ev}&open=${p.id}">申込者・決済</a> ／ ${esc(p.name)} ／ 請求書`)}
-      ${IM === 'csv' ? '<p class="note note--warn">いまは「会計ソフト用のCSV（B案）」で表示しています。B案では請求書を会計ソフトで作るため、この画面は使いません（A案の画面です）。</p>' : ''}
-      ${M === 'card' ? '<p class="note note--warn">いまは「カード決済のみ（資料の案）」で表示しています。この画面は、請求書払い（検討案）にした場合に使います。</p>' : ''}
+    const bOf = (x) => { const d = billOf(x); const v = EDIT[x.id] || { to: d.to, sub: d.sub, hon: d.sub ? '様' : d.hon }; return `${esc(v.to)}${v.sub ? `　${esc(v.sub)} 様` : ` ${esc(v.hon)}`}`; };
+    main.innerHTML = `${head(multi ? `請求書の作成（${T.length}件）` : '請求書の作成', '', `<a href="applicants.html?ev=${p.ev}${multi ? '' : `&open=${p.id}`}">申込者・決済</a> ／ ${multi ? 'まとめて作成' : `${esc(p.name)} ／ 請求書`}`)}
       <p class="note">請求書払い（ご要望をもとにした検討案）の画面です。宛名・品目・金額は、お申し込みの内容から自動で入ります。</p>
+      ${+qs.get('skip') > 0 ? `<p class="note note--warn" style="margin-top:1rem">選択した方のうち、カード決済・キャンセルの${+qs.get('skip')}名は請求書の対象ではないため除きました。</p>` : ''}
+      ${multi ? `<section class="card inv-list" aria-labelledby="h-list">
+        <div class="card__hd"><div><h2 id="h-list">作成する請求書（${T.length}件）</h2><p>1件ずつ宛名を確認できます。確認が済んだら、下の「${T.length}件のPDFをまとめて作成」を押します</p></div></div>
+        <ol class="inv-list__l">${T.map((x, i) => `<li><button type="button" class="inv-list__b${i === ci ? ' is-on' : ''}" data-ci="${i}"${i === ci ? ' aria-current="true"' : ''}><span class="num">${i + 1}</span><b>${bOf(x)}</b><small>${x.id}・${esc(x.name)}</small>${lb(INV[x.inv || 'none'])}${EDIT[x.id] ? '<em>宛名を直しました</em>' : ''}</button></li>`).join('')}</ol>
+      </section>` : ''}
       <div class="grid inv-grid" style="margin-top:2.4rem">
         <section class="card" aria-labelledby="h-sheet">
           <div class="card__hd"><div><h2 id="h-sheet">請求書のプレビュー</h2><p>この内容でPDFを作ります</p></div>
@@ -829,28 +853,43 @@
         </div>
       </div>
       <div class="sticky-acts"><p class="sticky-acts__st" id="inv-st"></p><div class="sticky-acts__btns">
-        <a class="btn" href="applicants.html?ev=${p.ev}&open=${p.id}">申込者の詳細に戻る</a>
-        <button class="btn" type="button" id="inv-make">PDFを作成する</button>
-        <button class="btn btn--pri" type="button" id="inv-send">メールで送付する</button>
+        <a class="btn" href="applicants.html?ev=${p.ev}${multi ? '' : `&open=${p.id}`}">${multi ? '申込者・決済に戻る' : '申込者の詳細に戻る'}</a>
+        ${multi && ci < T.length - 1 ? '<button class="btn" type="button" id="inv-next">次の請求書を確認</button>' : ''}
+        <button class="btn" type="button" id="inv-make">${multi ? `${T.length}件のPDFをまとめて作成` : 'PDFを作成する'}</button>
+        <button class="btn btn--pri" type="button" id="inv-send">${multi ? `${T.length}件をまとめて送付` : 'メールで送付する'}</button>
       </div></div>`;
     const $ = (id) => document.getElementById(id);
     const drawTo = () => {
       const edited = b.to !== b0.to || b.sub !== b0.sub;
       $('sh-to').innerHTML = `<p class="sheet__to1">${af(esc(b.to) || '（宛名なし）')}${b.sub ? '' : ` <small>${esc(b.hon)}</small>`}</p>${b.sub ? `<p class="sheet__to2">${af(esc(b.sub))} <small>様</small></p>` : ''}<p class="sheet__to3">送付先：${af(esc(b.mail))}</p>`;
       $('b-st').textContent = edited ? '申込内容から直しています' : '申込内容のとおりです（自動入力）';
-      $('inv-st').textContent = `請求書の状態：${INV[p.inv || 'none'][0]}`;
+      $('inv-st').textContent = multi ? `${ci + 1}件目／${T.length}件　請求書の状態：${INV[p.inv || 'none'][0]}` : `請求書の状態：${INV[p.inv || 'none'][0]}`;
     };
     const fillForm = () => { $('b-to').value = b.to; $('b-sub').value = b.sub; $('b-hon').value = b.hon; $('b-mail').value = b.mail; };
-    ['b-to', 'b-sub', 'b-hon', 'b-mail'].forEach((id) => $(id).addEventListener('input', () => { b = { to: $('b-to').value.trim(), sub: $('b-sub').value.trim(), hon: $('b-hon').value, mail: $('b-mail').value.trim() }; drawTo(); }));
-    $('b-reset').addEventListener('click', () => { b = init(); fillForm(); drawTo(); toast('申込内容の宛名に戻しました'); });
+    ['b-to', 'b-sub', 'b-hon', 'b-mail'].forEach((id) => $(id).addEventListener('input', () => { b = { to: $('b-to').value.trim(), sub: $('b-sub').value.trim(), hon: $('b-hon').value, mail: $('b-mail').value.trim() }; EDIT[p.id] = b; drawTo(); }));
+    $('b-reset').addEventListener('click', () => { b = init(); delete EDIT[p.id]; fillForm(); drawTo(); toast('申込内容の宛名に戻しました'); });
+    main.querySelectorAll('[data-ci]').forEach((x) => x.addEventListener('click', () => { ci = +x.dataset.ci; render(); }));
+    $('inv-next')?.addEventListener('click', () => { ci++; render(); document.getElementById('h-list')?.scrollIntoView({ block: 'start' }); });
     $('af-on').addEventListener('change', (ev2) => $('sheet').classList.toggle('is-af', ev2.target.checked));
     $('inv-make').addEventListener('click', async () => {
+      if (multi) {
+        if (await confirmDlg({ title: `請求書のPDFを${T.length}件作成しますか`, ok: `${T.length}件を作成する`, body: `<p>次の宛名で、請求書のPDFを作成します。</p><ul>${T.map((x) => `<li>${bOf(x)}</li>`).join('')}</ul><p class="note">作成した請求書は「作成済み（未送付）」になります。送付は「まとめて送付」で行います。</p>` })) { T.forEach((x) => { if (x.inv === 'none') x.inv = 'made'; }); render(); toast(`請求書を${T.length}件作成しました`); }
+        return;
+      }
       if (await confirmDlg({ title: '請求書のPDFを作成しますか', ok: '作成する', body: `<p>宛名「${esc(b.to)}${b.sub ? `　${esc(b.sub)} 様` : ` ${esc(b.hon)}`}」で、請求書 ${no} を作成します。</p>` })) { if (p.inv === 'none') p.inv = 'made'; drawTo(); toast('請求書を作成しました'); }
     });
     $('inv-send').addEventListener('click', async () => {
+      if (multi) {
+        if (await confirmDlg({ title: `請求書を${T.length}件メールで送付しますか`, ok: `${T.length}件を送付する`, body: `<p>それぞれの送付先メールアドレスに、請求書（PDF）を送ります。</p><ul>${T.map((x) => `<li>${bOf(x)}</li>`).join('')}</ul><p class="note">送付後、請求書の状態が「送付済み」になります。</p>` })) { T.forEach((x) => { x.inv = 'sent'; }); render(); toast(`請求書を${T.length}件送付しました`); }
+        return;
+      }
       if (await confirmDlg({ title: '請求書をメールで送付しますか', ok: '送付する', body: `<p><b>${esc(b.mail)}</b> に、請求書 ${no}（PDF）を送ります。</p><ul><li>件名：【ROOTCEED】ご請求書の送付（${esc(e.title)}）</li><li>送付後、請求書の状態が「送付済み」になります</li></ul>` })) { p.inv = 'sent'; drawTo(); toast('請求書を送付しました'); }
     });
     fillForm(); drawTo();
+    if (render.n++) bindMenu(); // 描き直したときは、メニューのボタンをつなぎ直す
+    };
+    render.n = 0;
+    render();
   };
 
   ({ dash, events, edit, applicants, mail, checkin, invoice: invoicePage })[page]?.();

@@ -360,17 +360,28 @@ dialog::backdrop { background: rgba(20, 28, 24, .45); }
   .tbl--mini td::before { content: attr(data-l); flex: 0 0 7.5em; color: var(--sub); font-weight: 400; }
 }
 
-/* ---------- 申込者・決済のサブメニュー（お支払い・請求書の作り方のパターン） ---------- */
-.side__sub { margin: .2rem 0 .6rem 2.4rem; padding: 0 0 0 1.2rem; border-left: 1px solid rgba(255, 255, 255, .16); list-style: none; }
-.side__sub a { min-height: 3.6rem; gap: .8rem; padding: 0 1rem; font-size: 1.3rem; color: #c9d3cd; }
-.side__sub a[aria-current="page"] { color: #fff; }
-.side__tag { margin-left: auto; padding: 0 .6rem; border: 1px solid rgba(255, 255, 255, .3); border-radius: 3px; font-size: 1rem; font-weight: 500; line-height: 1.7; color: #c9d3cd; }
-.side a.is-open:not([aria-current]) { color: #fff; font-weight: 700; }
+/* ---------- 申込者・決済：選択した申込者の一括操作 ---------- */
+.t-chk { width: 4.4rem; text-align: center; }
+.t-chk input { width: 1.8rem; height: 1.8rem; accent-color: var(--key); cursor: pointer; }
+.tbl tr.is-chk td { background: color-mix(in srgb, var(--key-soft) 55%, #fff); }
+.selbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1rem 1.6rem; background: var(--ink); color: #fff; font-size: 1.4rem; }
+.selbar b { font-size: 1.8rem; margin-right: .2rem; }
+.selbar__btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+.selbar .btn:not(.btn--pri) { background: #fff; color: var(--ink); }
+.selbar .btn--pri { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+@media (max-width: 767px) {
+  .tbl--cards .t-chk { position: absolute; right: 1.6rem; top: 1.4rem; width: auto; }
+  .tbl--cards tr { position: relative; }
+}
 
-/* 請求書の作り方の案内（申込者・決済） */
-.how { margin-bottom: 2.4rem; padding: 1.4rem 1.8rem; border-radius: 8px; background: var(--info-soft); color: #1e3b69; font-size: 1.3rem; line-height: 1.8; }
-.how__t { font-weight: 700; }
-.how__l { display: grid; gap: .4rem; margin: .6rem 0 0; padding: 0; list-style: none; }
-.how__l b { display: inline-block; min-width: 9em; margin-right: 1rem; }
-.how__l a { text-decoration: underline; text-underline-offset: .25em; }
-@media (max-width: 599px) { .how__l b { display: block; } }
+/* ---------- 請求書の作成：まとめて作成するときの一覧 ---------- */
+.inv-list { margin-top: 2.4rem; }
+.inv-list__l { display: grid; gap: .6rem; margin: 0; padding: 1.2rem 2rem 2rem; list-style: none; }
+.inv-list__b { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .2rem 1.2rem; width: 100%; padding: 1rem 1.4rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.inv-list__b:hover { border-color: var(--ink); }
+.inv-list__b.is-on { border-color: var(--key); box-shadow: inset 0 0 0 1px var(--key); background: color-mix(in srgb, var(--key-soft) 40%, #fff); }
+.inv-list__b .num { grid-row: 1 / span 2; font-size: 1.4rem; color: var(--mute); }
+.inv-list__b b { font-size: 1.4rem; }
+.inv-list__b small { grid-column: 2; font-size: 1.2rem; color: var(--sub); }
+.inv-list__b .lb { grid-column: 3; grid-row: 1 / span 2; }
+.inv-list__b em { grid-column: 2; font-style: normal; font-size: 1.15rem; color: #8a5a0c; }

@@ -7,7 +7,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>ROOTCEED様 打ち合わせ進行メモ</title>
 <style>
-:root{--ink:#1f2328;--sub:#59636e;--line:#d8dee4;--gold:#7d6a2b;--logo:#6b4c9a;--sem:#0b5cad;--etc:#3d4650;--must:#b42318;--must-bg:#fdf1f0;--ok:#1a7f37;--q:#0b5cad;--q-bg:#eef4fb;--say:#f3f4f6}
+:root{--ink:#1f2328;--sub:#59636e;--line:#d8dee4;--gold:#7d6a2b;--logo:#6b4c9a;--sem:#0b5cad;--adm:#2f6f4e;--etc:#3d4650;--must:#b42318;--must-bg:#fdf1f0;--ok:#1a7f37;--q:#0b5cad;--q-bg:#eef4fb;--say:#f3f4f6}
 *{box-sizing:border-box}
 html{scroll-padding-top:104px}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","BIZ UDPGothic","Yu Gothic",sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
@@ -43,12 +43,9 @@ h2 .min{margin-left:auto;font-size:12px;font-weight:400;color:var(--sub)}
 .lbl{display:inline-block;font-size:12px;font-weight:700;margin:10px 0 2px;color:var(--sub)}
 .lbl.must{color:var(--must)}
 .lbl.q{color:var(--q)}
-.show{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.demo{font-size:13px;background:var(--gold);color:#fff;border-radius:4px;padding:4px 10px;text-decoration:none;font-weight:700}
-.demo.s{background:var(--sem)}
 ul{margin:0;padding-left:1.2em}
-li{margin:3px 0}
-li .s,.s{color:var(--sub);font-size:14px}
+li{margin:4px 0}
+.s{color:var(--sub);font-size:14px}
 .say{background:var(--say);border-radius:6px;padding:10px 12px;margin:8px 0;font-size:15px}
 .say::before{content:"言い方の例";display:block;font-size:11px;color:var(--sub);font-weight:700;margin-bottom:2px}
 .musts{list-style:none;padding:0;margin:0}
@@ -65,6 +62,7 @@ th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 th{font-size:12px;color:var(--sub);font-weight:700}
 td.n{text-align:right;white-space:nowrap}
 .fee th{text-align:right}
+.nw{white-space:nowrap}
 .prep{background:#f6f8fa;border-radius:8px;padding:12px 14px;margin:10px 0}
 .prep h3{font-size:15px;margin:0 0 6px}
 .warn{color:var(--must);font-weight:700}
@@ -75,6 +73,34 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 .small{font-size:13px;color:var(--sub)}
 .tt td:last-child,.tt th:last-child{text-align:right;white-space:nowrap}
 .reset{font-size:12px;color:var(--sub);background:none;border:1px solid var(--line);border-radius:4px;padding:4px 8px;margin-top:16px}
+/* デモ番号・操作の手順 */
+.pc{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#fff;border-radius:14px;padding:1px 10px 1px 4px;white-space:nowrap;vertical-align:1px}
+.pc i{font-style:normal;background:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.pc.d{background:var(--gold)}.pc.d i{color:var(--gold)}
+.pc.s{background:var(--sem)}.pc.s i{color:var(--sem)}
+.pc.a{background:var(--adm)}.pc.a i{color:var(--adm)}
+.map{list-style:none;padding:0;margin:8px 0;font-size:14px}
+.map li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);margin:0}
+.map li a{text-decoration:none;color:var(--ink)}
+.map .k{flex:none;font-weight:700;color:var(--sem);width:3.2em}
+.scene{border:2px solid var(--sem);border-radius:10px;padding:10px 12px;margin:16px 0}
+.scene.doc{border-color:var(--line)}
+.sch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.sch .k{font-size:12px;font-weight:700;color:#fff;background:var(--sem);border-radius:4px;padding:0 6px}
+.scene.doc .sch .k{background:var(--etc)}
+.sch b{font-size:16px}
+.sch .m{margin-left:auto;font-size:12px;color:var(--sub)}
+.op{list-style:none;padding:0;margin:0;counter-reset:op}
+.op>li{counter-increment:op;position:relative;padding:8px 0 8px 30px;border-top:1px solid var(--line);margin:0}
+.op>li:first-child{border-top:0}
+.op>li::before{content:counter(op);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;text-align:center;line-height:22px;font-weight:700}
+.do{font-size:15px;font-weight:700}
+.do .v{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--ink);border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:2px}
+.do .v.doc{border-color:var(--etc);color:var(--etc)}
+.talk{margin:4px 0 0;font-size:15px;background:var(--say);border-radius:6px;padding:6px 10px}
+.talk::before{content:"話す ";font-size:11px;font-weight:700;color:var(--sub)}
+.op .musts,.op .qs{margin-top:4px}
+.tip{font-size:13px;color:var(--sub);margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -88,14 +114,22 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 
 <section id="prep" data-at="0">
   <h1>打ち合わせの進め方</h1>
-  <p class="lead">資料のページ順に上から並べています。枠1つが資料の1ページ（または続きの数ページ）です。赤い項目は必ず伝えること。伝えたら押すと緑になります。</p>
+  <p class="lead">資料のページ順に、上から読めばそのまま進む並びにしています。灰色の吹き出しは「そのまま話せる言葉」、赤い項目は必ず伝えることです。伝えたら押すと緑になります。</p>
+  <div class="prep">
+    <h3>PCで開いておくもの</h3>
+    <ul class="small">
+      <li><b>デモを開くページ</b>：<a href="demo.html" target="_blank" rel="noopener">デモを開く（PC用）</a>。このメモの <span class="pc s"><i>4</i>勉強会の申込</span> のような番号は、このページのボタンの番号です</li>
+      <li>提案書（18ページ）、ロゴ別紙（16ページ）、セミナー別紙（18ページ）</li>
+      <li>サイトマップ、お見積書（構築）、サイト保守御見積、保守体制図</li>
+    </ul>
+  </div>
   <div class="prep">
     <h3>見方</h3>
     <ul class="small">
-      <li>ページの色分け：<span class="bd w">提案書</span> <span class="bd l">ロゴ別紙</span> <span class="bd s">セミナー別紙</span> <span class="bd e">その他</span></li>
+      <li>資料の色分け：<span class="bd w">提案書</span> <span class="bd l">ロゴ別紙</span> <span class="bd s">セミナー別紙</span> <span class="bd e">その他</span></li>
       <li>「指す場所」＝画面のどこを指して話すか</li>
       <li>「急ぐとき」＝時間が足りないときは、この一言だけで次へ</li>
-      <li>上の「開始を押す」を押すと経過時間が出ます。各項目の「開始◯分」と比べて、5分以上遅れると赤くなります</li>
+      <li>上の「開始を押す」で経過時間が出ます。目安より5分以上遅れると赤くなります</li>
     </ul>
   </div>
   <div class="prep">
@@ -104,25 +138,17 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
       <tr><th>項目</th><th>資料</th><th>分</th></tr>
       <tr><td>お詫び・本日の流れ</td><td>―</td><td>2</td></tr>
       <tr><td>目的・方針・コンセプト</td><td>提案書 p.1〜6</td><td>10</td></tr>
-      <tr><td>ロゴ</td><td>提案書 p.7・8、ロゴ別紙 p.1〜16</td><td>10</td></tr>
+      <tr><td>ロゴ</td><td>提案書 p.7・8、ロゴ別紙</td><td>10</td></tr>
       <tr><td>デザイン3案</td><td>提案書 p.9〜12＋デモ</td><td>13</td></tr>
       <tr><td>サイト構成</td><td>提案書 p.13〜15、サイトマップ</td><td>7</td></tr>
-      <tr><td>セミナー</td><td>提案書 p.16、セミナー別紙 p.1〜18＋デモ</td><td>27</td></tr>
+      <tr><td>セミナー</td><td>提案書 p.16、セミナー別紙＋デモ</td><td>27</td></tr>
       <tr><td>日程</td><td>提案書 p.17</td><td>3</td></tr>
       <tr><td>保守範囲</td><td>提案書 p.18、保守御見積</td><td>4</td></tr>
       <tr><td>保守体制</td><td>保守体制図</td><td>2</td></tr>
       <tr><td>費用</td><td>お見積書</td><td>4</td></tr>
       <tr><td>まとめ</td><td>―</td><td>3</td></tr>
     </table>
-    <p class="small"><b>1時間しかないとき</b>（約25分短くする）：ロゴ別紙 p.3〜8 は飛ばして p.9 の比較だけ（−6分）／デモは各案3分（−3分）／サイトマップは見せるだけ（−2分）／セミナー別紙は「急ぐとき」の一言で進める（−10分）／p.4〜6 は表の見出しだけ（−4分）。</p>
-  </div>
-  <div class="prep">
-    <h3>開いておくもの</h3>
-    <ul class="small">
-      <li>提案書（18ページ）、ロゴ別紙（16ページ）、セミナー別紙（18ページ）</li>
-      <li>サイトマップ、お見積書（構築）、サイト保守御見積、保守体制図</li>
-      <li>デモは各ページのボタンから開けます</li>
-    </ul>
+    <p class="small"><b>1時間しかないとき</b>（約25分短く）：ロゴ別紙 p.3〜8 は飛ばして p.9 だけ（−6分）／デザインのデモは各3分（−3分）／サイトマップは見せるだけ（−2分）／セミナーは場面1・4・8を「急ぐとき」の一言にし、デモの <span class="pc a"><i>8</i></span> <span class="pc a"><i>9</i></span> <span class="pc a"><i>11</i></span> を飛ばす（−10分）／p.4〜6 は表の見出しだけ（−4分）</p>
   </div>
   <div class="prep">
     <h3 class="warn">事前に社内で答えを決めておくこと</h3>
@@ -136,17 +162,17 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 
 <section id="s0" data-at="0">
   <h2><span class="no">00</span>はじめに・お詫び<span class="min">2分｜開始0分</span></h2>
-  <p class="small">資料はまだ開かない</p>
+  <p class="small">資料はまだ開かない。まず笑顔でごあいさつ</p>
   <span class="lbl must">必ず伝える</span>
   <ul class="musts">
     <li data-k="apology">本題の前に、社名を誤った資料を送ったことをお詫びする</li>
-    <li data-k="time">終わりの時間を確認する</li>
+    <li data-k="time">「本日は何時ごろまでお時間よろしいでしょうか？」と終わりの時間を確認する</li>
   </ul>
-  <div class="say">本題に入る前に、お詫びがございます。以前お送りした資料で、御社の社名を「ROOTSEED」と誤って記載しておりました。大変失礼いたしました。現在の資料はすべて「ROOTCEED」に直しております。今後は、社名などの確認を徹底いたします。</div>
+  <div class="say">本日はお時間をいただき、ありがとうございます。本題の前に、ひとつお詫びさせてください。以前お送りした資料で、御社の社名を「ROOTSEED」と誤って記載しておりました。大変失礼いたしました。今の資料はすべて「ROOTCEED」に直しております。今後は社名の確認を徹底いたします。</div>
   <ul>
-    <li>言い訳はしない。<b>短く、訂正済み・今後の確認まで</b>言い切る</li>
+    <li>言い訳はしない。<b>短く、心を込めて</b>。直したことと、今後気をつけることまで言えばOK</li>
   </ul>
-  <div class="say">本日は、前回伺った内容をもとにしたご提案を、資料の順にご説明いたします。ロゴ、サイトのデザイン、セミナーの申込の仕組みは、実際に動く画面もご覧いただきます。最後に費用と、4月14日のセミナーに間に合わせる進め方をご相談させてください。</div>
+  <div class="say">本日は、前回伺ったお話をもとに作ったご提案を、資料の順にご説明します。ロゴやサイトのデザイン、セミナーのお申し込みの仕組みは、実際に動く画面もご覧いただけます。最後に、4月14日のセミナーに間に合わせる進め方と費用をご相談させてください。</div>
   <p class="next">提案書の表紙を開く</p>
 </section>
 
@@ -155,19 +181,13 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.1</span><b>表紙</b><span class="m">0.5分</span></div>
-    <ul>
-      <li>本日の資料は<b>提案書</b>のほか、<b>ロゴ別紙・セミナー別紙・サイトマップ</b>、お見積書2通、保守体制図</li>
-      <li>別紙は、該当する話のところで開く</li>
-    </ul>
+    <div class="say">お手元の資料は、この提案書のほかに、ロゴとセミナーの仕組みの別紙、サイトマップ、お見積書です。別紙は話の途中で開きますね。</div>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.2</span><b>目次</b><span class="m">1分</span></div>
-    <p class="where">目次の8行 → 下の「別紙」2行</p>
-    <ul>
-      <li>この8項目の順に進める</li>
-      <li>ロゴは7・8ページの後にロゴ別紙、セミナーは16ページの後にセミナー別紙を開く</li>
-    </ul>
+    <p class="where">目次の8行 → 下の「別紙」</p>
+    <div class="say">今日はこの8つの順番でお話しします。ロゴのところでロゴの別紙を、セミナーのところでセミナーの別紙を開きます。</div>
     <p class="fast">見せるだけで次へ</p>
   </div>
 
@@ -175,32 +195,30 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd w">提案書 p.3</span><b>リニューアルの目的</b><span class="m">3分</span></div>
     <p class="where">左「これまで」→ 右「これから」→ 下の表「リニューアルで目指すこと」</p>
     <ul>
-      <li>これまで：株式会社禾の人として<b>農業・地域活性化・行政向けの支援</b></li>
-      <li>社名が変わったが、<b>農業支援の会社という印象</b>が残っている</li>
-      <li>これから：<b>経営コンサルティングが軸</b>、その中で<b>事業承継・M&amp;A支援に力を入れる</b></li>
-      <li><b>農業支援・地域活性化も続けている</b>ことも伝える</li>
+      <li>「まず、前回伺ったお話を、こんなふうに整理してみました」</li>
+      <li>「これまでは、禾の人として<b>農業・地域活性化・行政向けの支援</b>をされてきました」</li>
+      <li>「社名が変わった今も、<b>農業支援の会社という印象</b>が残っているのでは、と感じています」</li>
+      <li>「これからは<b>経営コンサルティングが軸</b>で、特に<b>事業承継・M&amp;A支援に力を入れていく</b>。そこをしっかり伝わるようにします」</li>
+      <li>「もちろん、<b>農業・地域活性化の支援を続けている</b>ことも、きちんと載せます」</li>
     </ul>
     <span class="lbl">下の表（目指すこと）</span>
     <ul>
-      <li>事業の全体を知ってもらう</li>
-      <li>安心して相談できる会社だと伝える（代表の経験・実績・対応できる業務）</li>
-      <li>問い合わせ・セミナー申込をサイトで受け付ける</li>
+      <li>「サイトでやりたいことは3つです。事業の全体を知っていただくこと、安心して相談できる会社だと感じていただくこと、そして<b>お問い合わせやセミナーのお申し込みにつなげる</b>ことです」</li>
     </ul>
     <span class="lbl must">必ず伝える</span>
     <ul class="musts"><li data-k="reflect">前回のお話をもとに整理したこと</li></ul>
     <span class="lbl q">聞くこと</span>
-    <ul class="qs"><li>「この整理で、ずれはございませんか？」</li></ul>
+    <ul class="qs"><li>「この整理で、ずれているところはございませんか？」</li></ul>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.4</span><b>Webサイト制作の基本方針</b><span class="m">2分</span></div>
     <p class="where">上の一文 → 表の01〜03 → 右の列「主に関わるページ」</p>
     <ul>
-      <li>上の一文：初めて来た経営者が、<b>事業の内容と相談の窓口をすぐ見つけられる</b>ことを優先</li>
-      <li>01 事業内容の整理：事業ごとに「<b>誰の、どんな相談に対応しているか</b>」が分かる</li>
-      <li>02 経験・実績の紹介：相談の前に「<b>どんな人が対応してくれるか</b>」が分かる</li>
-      <li>03 探しやすさ：<b>スマートフォンでも</b>事業・セミナー・問い合わせにすぐ届く。メニューとボタンの位置をそろえる</li>
-      <li>右の列：それぞれの方針を、どのページで形にするか</li>
+      <li>「いちばん大事にしたのは、初めて来られた経営者の方が、<b>事業の内容と相談の窓口をすぐ見つけられる</b>ことです」</li>
+      <li>01「事業ごとに、<b>誰の、どんな相談に乗れるのか</b>がひと目で分かるようにします」</li>
+      <li>02「代表の経歴や実績を載せて、相談の前に<b>どんな人が対応してくれるのか</b>が分かるようにします」</li>
+      <li>03「<b>スマートフォンでも</b>、セミナーやお問い合わせにすぐたどり着けるよう、ボタンの位置をそろえます」</li>
     </ul>
     <p class="fast">01〜03の見出しだけ読む</p>
   </div>
@@ -209,12 +227,12 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd w">提案書 p.5</span><b>ブランドコンセプト</b><span class="m">2分</span></div>
     <p class="where">左の表3行 → 右の囲み</p>
     <ul>
-      <li>ROOTCEED ＝ <b>root</b>（根・本質）＋ <b>proceed</b>（前進）＋ <b>succeed</b>（成功・継承）</li>
-      <li>右の囲み：事業の本質を追求し、お客さまとともに前進し、ビジネスの成功と継承を目指す</li>
-      <li>この3つの言葉を、<b>ロゴとサイトのもと</b>にした → ロゴは「どの言葉から作ったか」を添えて説明する</li>
+      <li>「ROOTCEEDという社名、<b>root・proceed・succeed</b>の組み合わせなんですよね。とても素敵な名前だと思います」</li>
+      <li>「root は根っこ・本質、proceed は前へ進む、succeed は成功と、次の世代へ引き継ぐ、という意味です」</li>
+      <li>「この3つの言葉を、<b>ロゴとサイトを考えるときのもと</b>にしました。このあとのロゴも、どの言葉から作ったかをあわせてご説明します」</li>
     </ul>
     <span class="lbl q">聞くこと</span>
-    <ul class="qs"><li>「社名に込めた意味の捉え方で、違うところはございませんか？」</li></ul>
+    <ul class="qs"><li>「社名に込めた思いの受け取り方で、違うところはございませんか？」</li></ul>
     <p class="fast">言葉と意味だけ読む</p>
   </div>
 
@@ -222,10 +240,10 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd w">提案書 p.6</span><b>サイトコンセプト</b><span class="m">2分</span></div>
     <p class="where">上の見出し「ルートシードの事業と特長が伝わるサイト」→ 下の表3行</p>
     <ul>
-      <li>経営コンサルティングを軸に、M&amp;A支援と、続けている農業・地域活性化を紹介</li>
-      <li><b>ルートシード行政書士事務所</b>も、別の事業としてあわせて載せる</li>
-      <li>表：事業の内容／これまでの経験・実績（自治体から受託した<b>農業経営塾の企画・運営</b>など）／代表の考え方</li>
-      <li>コンサルティングは「<b>誰が対応するか</b>」で選ばれる → 代表の経歴と考え方を載せる</li>
+      <li>「サイト全体では、<b>ルートシードさんの事業と強み</b>がまっすぐ伝わることを目指します」</li>
+      <li>「<b>行政書士事務所</b>も、別の事業として一緒に載せます」</li>
+      <li>「実績には、自治体から受けられた<b>農業経営塾の企画・運営</b>のような、これまでのお仕事を載せたいです」</li>
+      <li>「コンサルティングって、<b>誰が対応してくれるか</b>で選ばれることが多いので、代表の経歴や考え方もしっかりご紹介します」</li>
     </ul>
     <p class="fast">表の3行だけ</p>
   </div>
@@ -238,10 +256,7 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.7</span><b>ロゴデザイン案（説明付き6案）</b><span class="m">1分</span></div>
     <p class="where">上の一文 → 6案を左上から順に</p>
-    <ul>
-      <li>社名の「根・本質」「前進」「成功・継承」をもとに作った6案</li>
-      <li>1案ずつの説明と、白黒・濃い背景・名刺の大きさでの見え方は<b>ロゴ別紙</b>で → 別紙を開く</li>
-    </ul>
+    <div class="say">お待たせしました、ロゴです！社名の「根っこ」「前へ進む」「引き継ぐ」から、6つの案を作りました。1案ずつ、別紙で大きくお見せしますね。</div>
     <p class="fast">ここで6案を1案ひと言ずつ説明し、ロゴ別紙は p.9 だけ開く</p>
   </div>
 
@@ -249,8 +264,8 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd l">ロゴ別紙 p.1〜2</span><b>表紙・説明付き6案 一覧</b><span class="m">1分</span></div>
     <p class="where">p.2 の6案 → 右上の印「追加案」「形を改良」</p>
     <ul>
-      <li>05は今回の<b>追加案</b>、06は<b>形を改良</b>した案</li>
-      <li>次のページから1案ずつ。各ページの下の段は<b>白黒1色・濃い色の背景・小さく使った場合</b>（3〜8ページとも同じ並び）</li>
+      <li>「05は今回<b>新しく追加した案</b>、06は<b>形をさらに良くした案</b>です」</li>
+      <li>「次のページから1案ずつです。下の段に、白黒・濃い色の背景・名刺くらいの大きさで使ったときの見え方も載せています」</li>
     </ul>
   </div>
 
@@ -258,13 +273,13 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd l">ロゴ別紙 p.3〜8</span><b>1案ずつ</b><span class="m">各1分・計6分</span></div>
     <p class="where">上の説明文 → 下の段（白黒・濃い背景・小さく）</p>
     <table>
-      <tr><th style="white-space:nowrap">頁</th><th style="white-space:nowrap">案</th><th>形と、伝える良さ</th></tr>
-      <tr><td style="white-space:nowrap">p.3</td><td>01 扉<br><span class="s">前進</span></td><td>少し開いた扉を2つの面で。明るい扉板＝向こうに新しい可能性。<b>直線だけ</b>なので小さくても崩れにくい</td></tr>
-      <tr><td style="white-space:nowrap">p.4</td><td>02 橋<br><span class="s">継承</span></td><td>大きさの違う2つのアーチ＝築いた世代から次の世代へ。<b>横長</b>なのでサイトのヘッダー向き</td></tr>
-      <tr><td style="white-space:nowrap">p.5</td><td>03 柱<br><span class="s">根</span></td><td>Rの縦線を柱頭と台座のある柱に＝経営を下から支える。<b>頭文字R</b>なので社名と結びつきやすい</td></tr>
-      <tr><td style="white-space:nowrap">p.6</td><td>04 R・道・人<br><span class="s">前進</span></td><td>Rの右下の脚を寄り添うもう1人に、足元に前へ延びる道＝支え合って同じ方向へ進む</td></tr>
-      <tr><td style="white-space:nowrap">p.7</td><td>05 文字<br><span class="s">ROOTのO</span></td><td>2つのOを輪にして、上下で前後が入れ替わる重ね方＝しっかり結ばれた関係。<b>シンボルなし</b>なので名刺・書類で社名がそのまま伝わる</td></tr>
-      <tr><td style="white-space:nowrap">p.8</td><td>06 2つの面<br><span class="s">継承</span></td><td>同じ形の2面を1本の曲線で組んだ正方形＝渡す側と受け継ぐ側が<b>対等</b>に組む。<b>事業承継・M&amp;Aに力を入れる今の御社</b>に合う。正方形なので小さくても崩れにくい</td></tr>
+      <tr><th class="nw">頁</th><th class="nw">案</th><th>話すこと</th></tr>
+      <tr><td class="nw">p.3</td><td>01 扉<br><span class="s">前進</span></td><td>「少し開いた扉です。扉の向こうに新しい可能性がひらけていく様子を表しました。<b>直線だけ</b>なので、小さく使っても形がくずれにくいんです」</td></tr>
+      <tr><td class="nw">p.4</td><td>02 橋<br><span class="s">継承</span></td><td>「大きさの違う2つのアーチで、築いてきた世代から次の世代へ<b>つないでいく</b>橋を表しています。<b>横長</b>なので、サイトの上の部分にもきれいに収まります」</td></tr>
+      <tr><td class="nw">p.5</td><td>03 柱<br><span class="s">根</span></td><td>「頭文字のRの縦線を柱の形にして、経営を<b>下から支える</b>役割を表しました。<b>社名の頭文字</b>なので、社名と結びつきやすい案です」</td></tr>
+      <tr><td class="nw">p.6</td><td>04 R・道・人<br><span class="s">前進</span></td><td>「Rの脚の部分が、寄り添うもう1人の人になっています。足元には前へ延びる道。<b>お客さまと一緒に進む</b>姿です」</td></tr>
+      <tr><td class="nw">p.7</td><td>05 文字<br><span class="s">ROOTのO</span></td><td>「ROOTCEEDの2つのOを、輪のように<b>しっかり結んだ</b>文字のロゴです。マークがない分、<b>名刺や書類で社名がそのまま伝わります</b>」</td></tr>
+      <tr><td class="nw">p.8</td><td>06 2つの面<br><span class="s">継承</span></td><td>「同じ形の2つの面を組み合わせて、1つの正方形にしています。渡す側と受け継ぐ側が<b>対等に組み合う</b>形で、<b>事業承継・M&amp;Aに力を入れる今の御社</b>にぴったりだと思っています」</td></tr>
     </table>
     <p class="fast">飛ばして p.9 へ</p>
   </div>
@@ -272,17 +287,14 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
   <div class="pg">
     <div class="pgh"><span class="bd l">ロゴ別紙 p.9</span><b>説明付き6案 比較</b><span class="m">1分</span></div>
     <p class="where">上からカラー → 白黒1色 → 濃い色の背景 → 小さく使った場合</p>
-    <ul>
-      <li>6案を同じ大きさ・同じ背景で並べたもの</li>
-      <li>白黒・濃い背景・名刺の大きさでも確認済み → <b>実際に使える形</b>になっている</li>
-    </ul>
+    <div class="say">6案を同じ大きさで並べてみました。白黒でも、濃い色の上でも、名刺くらい小さくしても、ちゃんと使える形になっています。</div>
     <span class="lbl must">必ず伝える</span>
     <ul class="musts">
-      <li data-k="logo-color">色は仮のもの</li>
-      <li data-k="logo-adjust">確定ではない。ご意見に合わせて調整・作り直しできる</li>
+      <li data-k="logo-color">「色はまだ仮のものです」</li>
+      <li data-k="logo-adjust">「どれも確定ではないので、ご意見に合わせて調整も作り直しもできます」</li>
     </ul>
     <span class="lbl q">聞くこと</span>
-    <ul class="qs"><li>「6案の中で、直感で気になるものはございますか？」</li></ul>
+    <ul class="qs"><li>「直感で、気になる案はありましたか？」</li></ul>
   </div>
 
   <div class="pg">
@@ -292,7 +304,7 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <ul class="musts">
       <li data-k="logo-20">その他の20案は後でご覧いただき、気になる番号を教えてもらう</li>
     </ul>
-    <div class="say">ほかにも20案ございます。別紙の10〜16ページに、案ごとの考え方とあわせてまとめておりますので、お手すきの際にご覧いただき、気になる案があれば番号でお知らせください。</div>
+    <div class="say">実は、ほかにも20案あるんです。別紙の10〜16ページに、それぞれの考え方と一緒にまとめています。お時間のあるときにご覧いただいて、気になる案があれば番号で教えてください。</div>
   </div>
   <p class="next">提案書 p.9（デザイン）</p>
 </section>
@@ -303,65 +315,56 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.9</span><b>Webサイトデザインの3案</b><span class="m">1分</span></div>
     <p class="where">3つの画面を左から → 下の注記</p>
-    <ul>
-      <li>ブランドの考え方は共通で、<b>見せ方の違う3案</b></li>
-      <li>A 文字と図形／B 写真が主役／C 町の通りを進む</li>
-      <li>実際に動くデモがある → 1案ずつ「資料のページ → デモ」の順で見せる</li>
-    </ul>
-    <div class="say">考え方は共通にして、見せ方の違う3案をご用意しました。実際に動くページがありますので、画面でご覧ください。</div>
+    <div class="say">ここからはサイトのデザインです。考え方は同じで、見せ方がまったく違う3案をご用意しました。実際に動くページがあるので、ぜひ画面で触ってみてください！</div>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.10</span><b>A案 文字と図形で見せるページ</b><span class="m">4分</span></div>
-    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ デモ</p>
-    <div class="show"><a class="demo" href="../top/a/a.html" target="_blank" rel="noopener">A案を開く</a></div>
+    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ PCで <span class="pc d"><i>A</i>A案</span></p>
     <ul>
-      <li>デモ：最初の画面から<b>スクロール</b> → Root・Proceed・Succeed が大きく出る</li>
-      <li>デモ：事業の<b>丸の図</b>、セミナー・イベント欄</li>
-      <li>良さ：<b>写真がいらない</b>＝撮影・写真選びの手間と費用がかからない</li>
-      <li>良さ：新しい社名の由来と考え方を最初に伝えられる</li>
-      <li>良さ：丸の図で、コンサルから行政書士事務所まで<b>事業の全体をひと目で</b></li>
+      <li>デモ：最初の画面からゆっくり<b>スクロール</b>。「Root・Proceed・Succeed の文字が大きく出てきます」</li>
+      <li>デモ：事業の<b>丸の図</b>。「コンサルから行政書士事務所まで、事業の全体がひと目で分かります」</li>
+      <li>「<b>写真がなくても作れる</b>ので、撮影の手間も費用もかかりません」</li>
+      <li>「新しい社名の意味を、最初にしっかり印象づけられます」</li>
     </ul>
-    <p class="small">選ぶ目安：新しい社名を印象づけたい／写真の準備が難しい</p>
-    <p class="fast">デモの最初の画面と丸の図だけ</p>
+    <p class="small">こんなときにおすすめ：新しい社名を印象づけたい／写真の準備が難しい</p>
+    <p class="fast">最初の画面と丸の図だけ</p>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.11</span><b>B案 写真が主役のページ</b><span class="m">4分</span></div>
-    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ デモ</p>
-    <div class="show"><a class="demo" href="../top/b/b.html" target="_blank" rel="noopener">B案を開く</a></div>
+    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ PCで <span class="pc d"><i>B</i>B案</span></p>
     <ul>
-      <li>デモ：最初の画面（打ち合わせの写真と縦書きの見出し）</li>
-      <li>デモ：事業紹介（<b>左の目次</b>で今どの事業か分かる）、仕事の進め方</li>
-      <li>良さ：現場の写真で<b>相談する場面を思い浮かべやすい</b></li>
-      <li>良さ：白・縦書き・明朝体で<b>落ち着いた信頼感</b>。M&amp;Aのような大事な相談を任せる会社に見える</li>
+      <li>デモ：最初の画面。「打ち合わせの写真と、縦書きの見出しです」</li>
+      <li>デモ：事業紹介までスクロール。「<b>左の目次</b>で、今どの事業を見ているかが分かります」</li>
+      <li>「実際の写真があると、<b>相談している場面が目に浮かびます</b>」</li>
+      <li>「白と縦書きで、<b>落ち着いた、信頼できる</b>印象に。M&amp;Aのような大事なご相談にも合います」</li>
     </ul>
-    <p class="small">選ぶ目安：写真を用意できる／信頼感を一番に伝えたい</p>
-    <p class="fast">デモの最初の画面と事業紹介だけ</p>
+    <p class="small">こんなときにおすすめ：写真を用意できる／信頼感をいちばんに伝えたい</p>
+    <p class="fast">最初の画面と事業紹介だけ</p>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.12</span><b>C案 通りを進みながら事業を知るページ</b><span class="m">4分</span></div>
-    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ デモ</p>
-    <div class="show"><a class="demo" href="../top/c/c.html" target="_blank" rel="noopener">C案を開く</a></div>
+    <p class="where">左の「ポイント」→ 下の「選ぶ目安」→ PCで <span class="pc d"><i>C</i>C案</span></p>
     <ul>
-      <li>デモ：町の全景 → <b>建物を押す</b>とその事業へ移動</li>
-      <li>デモ：通りを横に進む（01 経営コンサルティング）、実績・事例</li>
-      <li>良さ：<b>他社と違って印象に残る</b>。地域の事業者に寄り添う会社に見える</li>
-      <li>良さ：堅く感じられがちなM&amp;Aも<b>身近な相談</b>に感じてもらえる</li>
+      <li>デモ：町の全景で<b>建物を1つ押す</b>。「押した建物の事業へ、すっと移動します」</li>
+      <li>デモ：通りを横に進む → 実績・事例。「町を歩いている感覚で、事業を順番に見られます」</li>
+      <li>「ほかの会社にはない見た目なので、<b>印象に残りやすい</b>です」</li>
+      <li>「イラストなので、堅く感じがちなM&amp;Aも<b>気軽に相談しやすく</b>見えます」</li>
     </ul>
-    <p class="small">選ぶ目安：地域に根ざした会社らしさ・相談しやすさを伝えたい</p>
-    <p class="fast">町の全景で建物を1つ押すだけ</p>
+    <p class="small">こんなときにおすすめ：地域に根ざした会社らしさや、相談しやすさを伝えたい</p>
+    <p class="fast">建物を1つ押すだけ</p>
   </div>
 
   <span class="lbl must">必ず伝える</span>
   <ul class="musts">
-    <li data-k="d-sample">写真・イラストの多くは見本の画像（実在の人物・現場ではない）。実績・事例の写真は今のサイトのもの</li>
-    <li data-k="d-one">3案から1案を選んで仕上げる（お見積もりの前提）</li>
-    <li data-k="d-text">文章・写真は構築のときに改めて一緒に検討する</li>
+    <li data-k="d-sample">「写真やイラストの多くは見本で、実在の人や現場ではありません」（実績・事例の写真は今のサイトのもの）</li>
+    <li data-k="d-one">「この3案から1案を選んでいただき、仕上げていく形です」</li>
+    <li data-k="d-text">「文章や写真は、作るときにあらためて一緒に考えさせてください」</li>
   </ul>
   <span class="lbl q">聞くこと</span>
-  <ul class="qs"><li>「どの案がイメージに近いでしょうか？組み合わせや調整のご希望もお聞かせください」</li></ul>
+  <ul class="qs"><li>「どの案がイメージに近かったですか？『ここはA案のこの感じがいい』のような組み合わせのご希望も大歓迎です」</li></ul>
   <p class="next">提案書 p.13（構成）</p>
 </section>
 
@@ -370,13 +373,11 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.13</span><b>サイト構成案</b><span class="m">2分</span></div>
-    <p class="where">図の上の段（トップの下に並ぶページ）→ 下の段（下層ページ）→ 下の注記</p>
+    <p class="where">図の上の段 → 下の段 → 下の注記</p>
     <ul>
-      <li>経営コンサルティングの下に<b>事業承継・M&amp;A支援</b>と<b>農業支援・地域活性化</b></li>
-      <li>ルートシード行政書士事務所は<b>別の区分</b></li>
-      <li>「その他の支援（今後整理）」：ほかの分野を載せるときのための枠を1つ用意</li>
-      <li>私たちについて → 代表者紹介／実績 → 事例の詳細／セミナー → 開催の詳細 → 申込</li>
-      <li>プライバシーポリシーはフッターから</li>
+      <li>「経営コンサルティングの中に、<b>事業承継・M&amp;A支援</b>と<b>農業支援・地域活性化</b>を入れています」</li>
+      <li>「行政書士事務所は、<b>別の事業</b>としてわけて載せます」</li>
+      <li>「『その他の支援』は、これから載せたい分野が出てきたとき用の枠です。何を載せるかは、あらためて伺わせてください」</li>
     </ul>
   </div>
 
@@ -384,261 +385,221 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd e">サイトマップ</span><b>ページの階層と想定URL</b><span class="m">2分</span></div>
     <p class="where">左の階層 → 「位置づけ」の列 → 「掲載内容の概要」の列</p>
     <ul>
-      <li>p.13 の図を表にしたもの。<b>ページごとに載せる内容</b>と、URLの案（仮）</li>
-      <li>位置づけ：M&amp;A支援は「<b>重点事業</b>」、農業支援・地域活性化は「<b>継続中の事業</b>」</li>
-      <li>「その他の支援」は仮置き。載せる分野はヒアリングのうえで整理</li>
-      <li>セミナーの申込：入力 → 確認 → お支払い（有料のみ）→ 完了</li>
+      <li>「さっきの図を表にしたものです。<b>ページごとに何を載せるか</b>と、URLの案（仮）をまとめています」</li>
+      <li>「M&amp;A支援は<b>重点事業</b>、農業支援・地域活性化は<b>続けている事業</b>という位置づけです」</li>
+      <li>「セミナーのお申し込みは、入力 → 確認 → お支払い（有料のときだけ）→ 完了、の流れです」</li>
     </ul>
-    <p class="fast">「ページごとの内容とURLの案はこちらにまとめています」と見せるだけ</p>
+    <p class="fast">「ページごとの内容は、こちらにまとめています」と見せるだけ</p>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.14</span><b>トップページの構成案</b><span class="m">1.5分</span></div>
-    <p class="where">表の01〜08 → 右の縦の図（並び順）</p>
+    <p class="where">表の01〜08 → 右の縦の図</p>
     <ul>
-      <li>トップを上から見たときの8つのまとまり</li>
-      <li>02 <b>セミナーの告知は、開催予定があるときだけ表示</b></li>
-      <li>03 事業紹介：コンサル（M&amp;A、農業・地域）と、別枠の行政書士事務所</li>
-      <li>05 実績・事例：掲載の許可をいただいた事例だけ</li>
+      <li>「トップページを上から見ていくと、この8つの順番です」</li>
+      <li>02「セミナーの告知は、<b>開催の予定があるときだけ</b>出すようにします」</li>
+      <li>05「実績・事例は、載せてよいと<b>ご了承いただいたものだけ</b>を載せます」</li>
     </ul>
-    <p class="fast">右の図を指して「上からこの順です」だけ</p>
+    <p class="fast">右の図を指して「上からこの順番です」だけ</p>
   </div>
 
   <div class="pg">
     <div class="pgh"><span class="bd w">提案書 p.15</span><b>トップページをこの順番にした理由</b><span class="m">1.5分</span></div>
     <p class="where">上の文 → 表の01・02・04・07・08</p>
     <ul>
-      <li>経営者が「<b>何の会社か → 自分の相談に合うか → 任せて大丈夫か</b>」の順に確かめられる並び</li>
-      <li>01：社名が変わり農業の印象が残るので、<b>最初にコンサル・M&amp;Aを伝える</b></li>
-      <li>02：<b>当面は4/14の集客がいちばん大事</b>なので告知は上。予定がないときは出さないので空き枠が残らない</li>
-      <li>04：コンサルは「誰が対応するか」で選ばれるので、事業の次に考え方</li>
-      <li>07：お知らせは判断の決め手ではないので下</li>
-      <li>08：お問い合わせボタンは<b>各ページの上に常に表示</b></li>
+      <li>「初めて来た経営者の方が、<b>何の会社かな → 自分の相談に合うかな → 任せて大丈夫かな</b>、と順番に確かめられる並びにしました」</li>
+      <li>02「今は<b>4月14日のセミナーの集客がいちばん大事</b>なので、告知は上のほうに置いています。予定がないときは出さないので、空っぽの枠が残ることもありません」</li>
+      <li>04「コンサルは『誰が対応するか』で選ばれるので、事業のすぐ後に考え方をご紹介します」</li>
+      <li>08「お問い合わせのボタンは、<b>どのページでも上にずっと出ています</b>」</li>
     </ul>
-    <span class="lbl">あわせて伝える良さ</span>
-    <ul><li>実績・事例、お知らせ・コラムは<b>管理画面から御社で追加・更新できる</b></li></ul>
-    <p class="fast">上の文（確かめる順）だけ</p>
+    <span class="lbl">あわせて伝えたいこと</span>
+    <ul><li>「実績やお知らせは、<b>管理画面から御社で追加・更新できます</b>。わざわざ私たちに頼まなくても大丈夫です」</li></ul>
+    <p class="fast">上の文（確かめる順番）だけ</p>
   </div>
   <p class="next">提案書 p.16（セミナー）</p>
 </section>
 
 <section id="s5" data-at="42">
-  <h2><span class="no">05</span>セミナー・イベントの申込（資料＋デモ）<span class="min">27分｜開始42分</span></h2>
-  <p class="small">セミナー別紙の画面のページは、資料を10秒見せてからデモで動かす。同じことを2回説明しない。</p>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd w">提案書 p.16</span><b>セミナー・イベントの申込受付</b><span class="m">1.5分</span></div>
-    <p class="where">上の表2行 → 下の「お支払い方法について」</p>
-    <ul>
-      <li>4/14の<b>無料セミナー</b>：告知・申込フォーム・受付完了メール・申込者の管理 → <b>2月中旬に受付開始</b></li>
-      <li>6月頃からの<b>有料の勉強会（全5回）</b>：上に加えて受講料のお支払いと入金の管理 → 勉強会の開始までに追加</li>
-      <li>お支払い：カード決済（Stripe）と請求書払い。カードのみ・請求書のみ・両方から選ぶ、から選んでいただく</li>
-      <li>申込フォームの会社名・氏名から<b>請求書の宛名を自動で作る</b></li>
-    </ul>
-    <div class="say">4月14日のセミナーと、6月頃からの勉強会のお申し込みを、御社のサイトで受け付けて管理する仕組みです。詳しくは別紙でご説明し、動く画面もご覧いただきます。</div>
-    <p class="fast">表の2行だけ読んで別紙へ</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.1〜2</span><b>この資料について</b><span class="m">2分</span></div>
-    <p class="where">p.2 上の表「対象の開催」→ 下の「お決めいただきたいこと」</p>
-    <ul>
-      <li>勉強会の受講料は未定。申込は<b>全5回まとめて</b>が基本案</li>
-      <li>お決めいただきたいこと：①お支払い方法 ②請求書を作る場所 ③受講料と申込の単位 ④ページ・メニューの名前</li>
-    </ul>
-    <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="s-later">この4つは今日決めなくてよい。構築のときにご相談</li></ul>
-    <p class="fast">「決めていただくことは4つですが、今日でなくて大丈夫です」</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.3</span><b>申込から開催までの流れ</b><span class="m">2分</span></div>
-    <p class="where">上の段（参加される方）を左から → 下の段（運営ご担当者）を左から</p>
-    <ul>
-      <li>参加者：チラシのQR → 申込を入力 → （有料のみ）お支払い → メール → 当日参加</li>
-      <li>無料は入力・確認で<b>受付完了</b></li>
-      <li>運営：開催を登録して公開 → <b>受付状況・残席は自動で表示</b> → カードの入金は自動で記録 → 案内メールは管理画面から → 回ごとに出欠</li>
-    </ul>
-    <p class="fast">下の段だけ「運営の方の作業はこの流れです」</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.4</span><b>参加される方の申込の流れ</b><span class="m">2分</span></div>
-    <p class="where">上の流れ（無料・カード・請求書）→ 下の表 → 一番下の一文</p>
-    <ul>
-      <li>無料・有料とも<b>同じ申込画面</b></li>
-      <li>状態を「申込」「お支払い」「請求書」に分けて管理</li>
-      <li>受講確定＝申込が「受付済み」かつお支払いが「入金済み」</li>
-      <li>良さ：<b>申し込んだけれど、まだ払っていない方</b>がすぐ分かる</li>
-    </ul>
-    <p class="fast">一番下の一文だけ</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.5</span><b>画面案① 開催の詳細・申込の入力</b><span class="m">2分</span></div>
-    <p class="where">左の画面 → 右の画面 → 下の入力項目</p>
-    <div class="show"><a class="demo s" href="../seminar/list.html" target="_blank" rel="noopener">一覧</a><a class="demo s" href="../seminar/detail.html?id=ma-open" target="_blank" rel="noopener">詳細（4/14）</a><a class="demo s" href="../seminar/apply.html?id=ma-open&amp;demo=fill" target="_blank" rel="noopener">申込の入力</a></div>
-    <ul>
-      <li>チラシのQRから詳細を見て、<b>そのまま申し込める</b></li>
-      <li>必須は氏名・メール・同意だけ。会社名・電話は任意 → <b>入力の手間が少ない</b></li>
-      <li>入力 → 確認 → 完了。<b>受付完了メールは自動</b>で届く</li>
+  <h2><span class="no">05</span>セミナーの申込（資料とデモを行き来）<span class="min">27分｜開始42分</span></h2>
+  <div class="prep">
+    <h3>進め方</h3>
+    <ul class="small">
+      <li>青い枠＝<b>デモを操作する場面</b>、灰色の枠＝<b>資料だけで話す場面</b></li>
+      <li>デモの場面は「資料を10秒見せる → PCで番号のボタンを押す → 番号順に操作しながら話す」</li>
+      <li>押すボタンの名前は「　」に書いています。画面に出ている文字と同じです</li>
+      <li>見せ終わったデモのタブは閉じて、資料に戻る</li>
     </ul>
   </div>
+  <span class="lbl">場面の流れ（押すと飛びます）</span>
+  <ol class="map">
+    <li><a href="#sc1"><span class="k">場面1</span>資料で全体の流れ <span class="s">提案書 p.16、別紙 p.2〜4</span></a></li>
+    <li><a href="#sc2"><span class="k">場面2</span>無料セミナーに申し込んでみる <span class="s">別紙 p.5／<span class="pc s"><i>1</i></span> <span class="pc s"><i>3</i></span></span></a></li>
+    <li><a href="#sc3"><span class="k">場面3</span>勉強会をカードで払ってみる <span class="s">別紙 p.6／<span class="pc s"><i>4</i></span></span></a></li>
+    <li><a href="#sc4"><span class="k">場面4</span>資料でお支払いの3案 <span class="s">別紙 p.7</span></a></li>
+    <li><a href="#sc5"><span class="k">場面5</span>請求書の宛名が自動で入る <span class="s">別紙 p.8／<span class="pc s"><i>5</i></span></span></a></li>
+    <li><a href="#sc6"><span class="k">場面6</span>請求書を作る <span class="s">別紙 p.9／<span class="pc a"><i>6</i></span></span></a></li>
+    <li><a href="#sc7"><span class="k">場面7</span>管理画面をひと回り <span class="s">別紙 p.10〜13／<span class="pc a"><i>7</i></span>〜<span class="pc a"><i>12</i></span></span></a></li>
+    <li><a href="#sc8"><span class="k">場面8</span>資料で締めくくり <span class="s">別紙 p.14〜18</span></a></li>
+  </ol>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.6</span><b>画面案② カード決済の場合</b><span class="m">2分</span></div>
-    <p class="where">上の一文 → 画面1〜3 → 下の箇条書き</p>
-    <div class="show"><a class="demo s" href="../seminar/apply.html?id=shigyo-ma&amp;state=open&amp;method=card&amp;pay=stripe" target="_blank" rel="noopener">カード決済の画面</a></div>
-    <ul>
-      <li>お支払いは<b>Stripeの画面</b>で行うので、<b>カード番号は御社のサイトで扱わない</b></li>
-      <li>払い終わった時点で受講確定、<b>入金は管理画面に自動で記録</b></li>
-      <li>払い終わらなかった方は「お支払い待ち」で残り、もう一度ご案内できる</li>
-      <li>画面2は見本。金額は未定なので「XX,XXX円」</li>
-    </ul>
-    <span class="lbl q">聞くこと（構築のときでよい）</span>
-    <ul class="qs"><li>お支払い待ちのまま何時間たったら取り消すか／お支払いの間に席を何分押さえるか</li></ul>
+  <div class="scene doc" id="sc1">
+    <div class="sch"><span class="k">場面1</span><b>資料で全体の流れ</b><span class="m">5分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>提案書 p.16 を見せる</div>
+        <p class="talk">ここからは、4月14日のセミナーと、6月からの勉強会のお申し込みの仕組みです。今日いちばんお見せしたかったところなので、実際の画面もたっぷりご覧ください！</p>
+        <ul class="s"><li>無料セミナーは<b>2月中旬に受付開始</b>／有料の勉強会はお支払いの仕組みも付ける</li><li>お支払いはカードと請求書。申込フォームから<b>請求書の宛名を自動で作る</b></li></ul>
+      </li>
+      <li><div class="do"><span class="v doc">資料</span>セミナー別紙 p.2「お決めいただきたいこと」を指す</div>
+        <p class="talk">決めていただきたいことが4つありますが、今日でなくて大丈夫です。作りながら一緒に決めていきましょう。</p>
+        <ul class="musts"><li data-k="s-later">この4つは今日決めなくてよい。構築のときにご相談</li></ul>
+      </li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.3 の流れ図：上の段 → 下の段</div>
+        <p class="talk">上が参加される方、下が御社のご担当者の流れです。残りの席の表示やカードの入金の記録は<b>自動</b>なので、ご担当者の手間がぐっと減ります。</p>
+      </li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.4 の一番下の一文</div>
+        <p class="talk">お申し込みとお支払いを分けて管理しているので、<b>申し込んだけれど、まだお支払いがない方</b>がすぐ分かります。</p>
+      </li>
+    </ol>
+    <p class="fast">p.16 の表2行と「決めることは今日でなくて大丈夫です」だけ</p>
   </div>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.7</span><b>お支払い方法（カード・請求書）</b><span class="m">2分</span></div>
-    <p class="where">表のA・B・C → 表の下の一文</p>
-    <ul>
-      <li>A カードのみ：その場で確定、<b>入金は自動</b>。手数料3.6%</li>
-      <li>B 請求書のみ：手数料なし。請求書の作成・送付と<b>入金の確認は手作業</b>。振込手数料の負担を決める必要あり</li>
-      <li>C 両方から選ぶ：カードで払われた分だけ3.6%</li>
-      <li>士業の方は<b>事務所の経費で請求書を希望</b>しそう → 傾向を伺って決める（決めるのは先方）</li>
-    </ul>
+  <div class="scene" id="sc2">
+    <div class="sch"><span class="k">場面2</span><b>無料セミナーに申し込んでみる</b><span class="bd s">別紙 p.5</span><span class="m">3分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.5 を10秒見せる</div>
+        <p class="talk">では実際に、4月14日のセミナーに申し込んでみますね。</p></li>
+      <li><div class="do">PCで <span class="pc s"><i>1</i>セミナー一覧</span> を押す</div>
+        <p class="talk">こちらがセミナーの一覧です。「受付中」かどうかや日付が、ひと目で分かります。</p></li>
+      <li><div class="do">4/14のカードの「詳細・お申し込み」を押す</div>
+        <p class="talk">チラシのQRコードからは、このページに直接来ていただく形です。内容を見て、そのまま申し込めます。</p>
+        <p class="tip">右側の「このセミナーに申し込む」を指すだけ（押さない）</p></li>
+      <li><div class="do">タブを閉じて、PCで <span class="pc s"><i>3</i>無料セミナーの申込</span> を押す</div>
+        <p class="talk">今日は見本の内容を入れてあります。必須は、お名前とメールアドレスくらいなので、<b>3分ほどで終わります</b>。</p></li>
+      <li><div class="do">「入力内容を確認する」を押す</div>
+        <p class="talk">確認の画面で見直してから確定します。</p></li>
+      <li><div class="do">「この内容で申し込む」を押す</div>
+        <p class="talk">はい、これで受付完了です！<b>受付完了のメールも自動で届きます</b>。</p></li>
+    </ol>
+  </div>
+
+  <div class="scene" id="sc3">
+    <div class="sch"><span class="k">場面3</span><b>勉強会をカードで払ってみる</b><span class="bd s">別紙 p.6</span><span class="m">3分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.6 を10秒見せる</div>
+        <p class="talk">次は有料の勉強会です。カードで払う流れをお見せします。</p></li>
+      <li><div class="do">PCで <span class="pc s"><i>4</i>勉強会の申込・カード払い</span> を押す</div>
+        <p class="talk">さっきと同じ画面に、<b>お支払い方法を選ぶ欄</b>が加わります。今は「クレジットカード」を選んでいます。</p></li>
+      <li><div class="do">「入力内容を確認する」を押す → 「お支払いに進む」を押す</div>
+        <p class="talk">ここで、Stripeという決済サービスの画面に移ります。</p>
+        <p class="tip">数秒で切り替わります。切り替わらなければ「決済サービスの画面へ進む」を押す</p></li>
+      <li><div class="do">Stripeの画面を指す</div>
+        <p class="talk">カード番号はこちらの画面で入れていただくので、<b>御社のサイトではカード番号を扱いません</b>。安心してお使いいただけます。</p></li>
+      <li><div class="do">「お支払いが完了した場合」を押す（見本用のボタン）</div>
+        <p class="talk">お支払いが終わると…はい、「受講が確定しました」と出ました。<b>入金も管理画面に自動で記録</b>されます。</p>
+        <p class="tip">数秒「確認中」が出てから切り替わります</p></li>
+    </ol>
+    <span class="lbl q">聞くこと（作るときでよい）</span>
+    <ul class="qs"><li>「お支払いが終わらないまま何時間たったら取り消すか、お支払いの間に席を何分押さえておくか、また相談させてください」</li></ul>
+  </div>
+
+  <div class="scene doc" id="sc4">
+    <div class="sch"><span class="k">場面4</span><b>資料でお支払いの3案</b><span class="bd s">別紙 p.7</span><span class="m">2分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>表のA・B・Cを上から</div>
+        <ul class="s">
+          <li>A カードだけ：「その場で確定して、入金も自動です。手数料が3.6%かかります」</li>
+          <li>B 請求書だけ：「手数料はかかりませんが、請求書を送ったり入金を確かめたりは手作業です」</li>
+          <li>C 両方から選ぶ：「カードで払われた分だけ3.6%です」</li>
+        </ul></li>
+      <li><div class="do"><span class="v doc">資料</span>表の下の一文</div>
+        <p class="talk">士業の先生方だと、事務所の経費として<b>請求書がほしい</b>という方もいらっしゃると思うんです。どんな方が多そうか伺って、一緒に決められればと思います。</p></li>
+    </ol>
     <span class="lbl q">聞くこと</span>
-    <ul class="qs"><li>勉強会の申込は、個人と事務所のどちらが多そうでしょうか？</li></ul>
+    <ul class="qs"><li>「勉強会には、個人の方と事務所の方、どちらが多そうでしょうか？」</li></ul>
+    <p class="fast">「カード、請求書、両方の3つから選べます。今日決めなくて大丈夫です」</p>
   </div>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.8</span><b>請求書払い① 宛名の自動入力</b><span class="m">2分</span></div>
-    <p class="where">上の一文 → 表「宛名を作るルール」→ 下の2行</p>
-    <div class="show"><a class="demo s" href="../seminar/apply.html?id=shigyo-ma&amp;state=open&amp;method=both&amp;paymethod=invoice" target="_blank" rel="noopener">入力（請求書払い）</a><a class="demo s" href="../seminar/apply.html?id=shigyo-ma&amp;state=open&amp;method=both&amp;paymethod=invoice&amp;step=confirm" target="_blank" rel="noopener">確認画面</a></div>
-    <ul>
-      <li>会社名・氏名から宛名を自動で作る → <b>書き写しの手間と書き間違いがなくなる</b></li>
-      <li>会社名あり：1行目に会社名、2行目に氏名＋様／個人：氏名＋様</li>
-      <li>「様」「御中」が二重にならないようにする</li>
-      <li><b>経理のご担当者あて</b>に送れるよう、送付先メールも入力できる</li>
-      <li>確認画面と管理画面で確認でき、必要なときだけ直せる</li>
-    </ul>
+  <div class="scene" id="sc5">
+    <div class="sch"><span class="k">場面5</span><b>請求書の宛名が自動で入る</b><span class="bd s">別紙 p.8</span><span class="m">2分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.8 を10秒見せる</div>
+        <p class="talk">請求書払いを選んだときの画面です。ここ、ちょっと便利なんです。</p></li>
+      <li><div class="do">PCで <span class="pc s"><i>5</i>勉強会の申込・請求書払い</span> を押す → 「請求書に入る宛名」までスクロール</div>
+        <p class="talk">会社名とお名前から、<b>請求書の宛名が自動で入ります</b>。手で書き写す手間も、書き間違いもなくなります。</p></li>
+      <li><div class="do">上の「会社名・団体名」の欄を少し書き換えてみる</div>
+        <p class="talk">こうして書き換えると…宛名もその場で変わります。</p></li>
+      <li><div class="do">「別の宛名にする」を押す</div>
+        <p class="talk">経理のご担当者あてに送りたい方は、宛名や<b>送り先のメールアドレスを別に</b>入れられます。</p>
+        <p class="tip">見せたら「上で入力した会社名・氏名を宛名にする」に戻す</p></li>
+      <li><div class="do">「入力内容を確認する」を押す</div>
+        <p class="talk">確認画面でも宛名を確かめられます。管理画面からも、必要なときだけ直せます。</p></li>
+    </ol>
   </div>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.9</span><b>請求書払い② 請求書の作成と入金の確認</b><span class="m">1.5分</span></div>
-    <p class="where">左の画面（A案）→ 右の画面（B案）→ 下の注記</p>
-    <div class="show"><a class="demo s" href="../seminar/admin/invoice.html" target="_blank" rel="noopener">A案 請求書の作成</a><a class="demo s" href="../seminar/admin/applicants.html?method=both" target="_blank" rel="noopener">B案 会計ソフト用のCSV</a></div>
-    <ul>
-      <li>A案：管理画面で請求書（PDF）を作ってメールで送る。適格請求書の項目・請求番号・保存の方法を決める必要あり</li>
-      <li>B案：申込の内容をCSVで出して、<b>今お使いの会計ソフト</b>に取り込んで作る</li>
-      <li>どちらも宛名・金額・申込番号は<b>自動で入る</b></li>
-      <li>入金は、ご担当者が口座を見て「入金を確認した」を押す</li>
-    </ul>
+  <div class="scene" id="sc6">
+    <div class="sch"><span class="k">場面6</span><b>請求書を作る</b><span class="bd s">別紙 p.9</span><span class="m">1.5分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.9：左（A案）→ 右（B案）</div>
+        <p class="talk">請求書を作る場所は2通りあります。この管理画面で作るか（A案）、今お使いの会計ソフトで作るか（B案）です。</p></li>
+      <li><div class="do">PCで <span class="pc a"><i>6</i>請求書の作成（A案）</span> を押す</div>
+        <p class="talk">A案だと、こんなふうに請求書ができあがります。宛名も金額も、お申し込みの内容から入ります。</p></li>
+      <li><div class="do">資料の右（B案）を指す</div>
+        <p class="talk">B案は、申し込みの内容を会計ソフトに取り込む形です。そのボタンは、このあと申込者の画面でお見せしますね。</p></li>
+    </ol>
     <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="s-inv">お見積もりはB案（会計ソフトで作る）の想定。A案をご希望なら内容と費用をご相談</li></ul>
+    <ul class="musts"><li data-k="s-inv">「お見積もりはB案（会計ソフトで作る）で出しています。A案がよければ、内容と費用をご相談させてください」</li></ul>
     <span class="lbl q">聞くこと</span>
-    <ul class="qs"><li>今お使いの会計ソフト・請求書サービス</li><li>登録番号・振込先・お支払い期限・振込手数料の負担（後日でよい）</li></ul>
+    <ul class="qs"><li>「今お使いの会計ソフトや請求書のサービスはありますか？」</li><li>登録番号・振込先・お支払い期限・振込手数料の負担（後日でよい）</li></ul>
   </div>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.10</span><b>管理画面① 概要・開催一覧</b><span class="m">1.5分</span></div>
-    <p class="where">左の画面（概要）→ 右の画面（開催一覧）</p>
-    <div class="show"><a class="demo s" href="../seminar/admin/index.html?method=both" target="_blank" rel="noopener">概要</a><a class="demo s" href="../seminar/admin/events.html" target="_blank" rel="noopener">開催一覧</a></div>
-    <ul>
-      <li>セミナーと勉強会を<b>同じ一覧</b>で管理</li>
-      <li>最初の画面で、開催予定・入金済み・<b>対応が必要な申込</b>が分かる</li>
-      <li>開催一覧から編集・複製・公開停止</li>
-    </ul>
+  <div class="scene" id="sc7">
+    <div class="sch"><span class="k">場面7</span><b>管理画面をひと回り</b><span class="bd s">別紙 p.10〜13</span><span class="m">5分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.10 → PCで <span class="pc a"><i>7</i>管理画面の概要</span></div>
+        <p class="talk">ご担当者が最初に見る画面です。申し込みの数、入金の数、それから<b>対応が必要なお申し込み</b>がここに出るので、見落としがありません。</p>
+        <p class="tip">指す：「受付中の申込」「入金済み」「対応が必要」の3つの数字</p></li>
+      <li><div class="do">PCで <span class="pc a"><i>8</i>開催一覧</span> → 「複製」を押す</div>
+        <p class="talk">前回の開催を「複製」すれば、日付を変えるだけで次の回が作れます。毎回ゼロから作らなくていいんです。</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.11 → PCで <span class="pc a"><i>9</i>勉強会の登録・編集</span> → 「日程」までスクロール</div>
+        <p class="talk">全5回の勉強会も、この1画面で登録できます。まだ決まっていないところは「<b>調整中</b>」と出せるので、全部決まる前から告知を始められます。</p>
+        <p class="tip">指す：第1回〜第5回の欄と「調整中と表示」のチェック</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.12 → PCで <span class="pc a"><i>10</i>申込者・決済</span></div>
+        <p class="talk">申し込んだ方の一覧です。お申し込みの状態と、お支払いの状態を<b>分けて</b>表示しています。</p>
+        <p class="tip">指す：上の集計（申込状況・決済状況・請求書）</p></li>
+      <li><div class="do">一覧の「詳細」を1つ押す → 「閉じる」</div>
+        <p class="talk">メールアドレスや電話番号は、一覧では一部を隠しています。のぞき見されても安心です。</p></li>
+      <li><div class="do">上の「会計ソフト用のCSV」ボタンを指す</div>
+        <p class="talk">さっきの<b>B案</b>は、このボタンです。CSVを出せるのは、権限のある方だけにできます。</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.13 → PCで <span class="pc a"><i>11</i>メール配信</span> → ひな形の「開催のご案内」を押す</div>
+        <p class="talk">開催前のご案内は、ひな形を選んで、送る相手を選ぶだけです。文面も自動で入ります。</p></li>
+      <li><div class="do">PCで <span class="pc a"><i>12</i>当日受付</span> → 「受付する」を1つ押す</div>
+        <p class="talk">当日は、お名前で探してボタンひとつで受付です。全5回の勉強会は、<b>回ごとに出席</b>を記録できます。</p>
+        <p class="tip">指す：下の「回ごとの出席」</p></li>
+    </ol>
+    <p class="fast"><span class="pc a"><i>7</i></span> <span class="pc a"><i>10</i></span> <span class="pc a"><i>12</i></span> だけ見せる</p>
   </div>
 
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.11</span><b>管理画面② 開催情報の登録・編集</b><span class="m">1分</span></div>
-    <p class="where">左の画面 → 右の「登録する内容」</p>
-    <div class="show"><a class="demo s" href="../seminar/admin/edit.html?id=shigyo-ma" target="_blank" rel="noopener">勉強会の編集</a></div>
-    <ul>
-      <li>1回のセミナーも全5回の勉強会も<b>同じ画面</b>で登録。各回の日時・会場も個別に</li>
-      <li>未定の項目は「<b>調整中</b>」と表示できる → 決まる前でも告知を始められる</li>
-      <li><b>過去の開催を複製</b>できる → 毎回ゼロから作らなくてよい</li>
-    </ul>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.12</span><b>管理画面③ 申込者・お支払いの管理</b><span class="m">1.5分</span></div>
-    <p class="where">画面の一覧の列 → 右の「この画面でできること」→ 下の一文</p>
-    <div class="show"><a class="demo s" href="../seminar/admin/applicants.html?method=both" target="_blank" rel="noopener">申込者・決済</a></div>
-    <ul>
-      <li>申込の状態とお支払いの状態を<b>別の列</b>で表示</li>
-      <li>検索・絞り込み、キャンセル・返金の記録、請求書のまとめて作成、選んだ方へのメール</li>
-      <li>CSV出力は<b>権限のある担当者だけ</b></li>
-      <li>メール・電話は一覧では一部を伏せて表示 → 画面をのぞかれても安心</li>
-    </ul>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.13</span><b>管理画面④ メール配信・当日受付</b><span class="m">1分</span></div>
-    <p class="where">左の画面（メール）→ 右の画面（当日受付）</p>
-    <div class="show"><a class="demo s" href="../seminar/admin/mail.html" target="_blank" rel="noopener">メール配信</a><a class="demo s" href="../seminar/admin/checkin.html?ev=shigyo-ma" target="_blank" rel="noopener">当日受付</a></div>
-    <ul>
-      <li>開催前のご案内は、<b>ひな形</b>を選んで送る相手を選ぶだけ</li>
-      <li>当日は名簿で受付。全5回は<b>回ごとに出欠</b>を記録</li>
-    </ul>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.14</span><b>機能一覧と導入の区分</b><span class="m">1.5分</span></div>
-    <p class="where">右の列「導入の区分」を上から</p>
-    <ul>
-      <li>告知・申込・メール・申込者の管理は<b>最初に用意</b></li>
-      <li>お支払い（カード・請求書）は<b>勉強会の開始まで</b></li>
-      <li>自動リマインド・QR受付・アンケートは<b>必要になったら追加できる候補</b>（今回の範囲外）</li>
-      <li>キャンセル・返金の条件はご相談。領収書は、カードはStripeのメール、請求書払いは発行方法を検討</li>
-    </ul>
-    <p class="fast">「右の列が、いつ用意するかです」だけ</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.15</span><b>個人情報の取り扱い</b><span class="m">1分</span></div>
-    <p class="where">表の左の列 → 下の注記</p>
-    <ul>
-      <li>入力項目は開催に必要なものだけ。<b>同意のない方には次回のご案内を送らない</b></li>
-      <li>担当者ごとにアカウント、閲覧・編集・CSV出力の権限を分ける</li>
-      <li>通信は暗号化、<b>カード番号は御社のサイトで扱わない</b></li>
-      <li>今のプライバシーポリシーを拝見し、修正案をお出しする</li>
-    </ul>
-    <p class="fast">下の注記（暗号化・カード番号は扱わない）だけ</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.16</span><b>お支払い方法ごとの手数料と手間</b><span class="m">1分</span></div>
-    <p class="where">上の一文 → 表の「1件ごとの手数料」「返金した場合」の行 → 下の注記</p>
-    <ul>
-      <li>カードは手数料がかかるが入金の確認は自動。請求書は手数料なしだが確認は手作業</li>
-      <li>カード：初期・月額なし、<b>決済金額の3.6%</b>（30,000円なら1,080円）。返金しても手数料は戻らない</li>
-      <li>料金は12/4に確認したもの。<b>契約前にあらためて確認</b>する</li>
-      <li>有料の勉強会のため「<b>特定商取引法に基づく表記</b>」のページも作る</li>
-    </ul>
-    <p class="fast">上の一文だけ</p>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.17</span><b>導入範囲と進め方（案）</b><span class="m">1分</span></div>
-    <p class="where">左から「2月中旬まで」→「4月14日まで」→「6月頃まで」→「将来の追加候補」→ 下の3行</p>
-    <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="s-stage">2月中旬に申込ページを先に公開し、お支払いの機能は勉強会の開始までに追加。サイト全体が間に合わなくても申込ページだけ先に出せる</li></ul>
-    <span class="lbl q">聞くこと（後日でよい）</span>
-    <ul class="qs"><li>開催日の年と日程（2027年4月14日・6月頃）、会場・登壇者・定員・参加費</li></ul>
-  </div>
-
-  <div class="pg">
-    <div class="pgh"><span class="bd s">セミナー別紙 p.18</span><b>デモページ</b><span class="m">0.5分</span></div>
-    <p class="where">2つのURL → 下の注記</p>
-    <ul><li>今ご覧いただいた画面は、このURLからいつでも見られる</li></ul>
-    <span class="lbl must">必ず伝える</span>
-    <ul class="musts">
-      <li data-k="s-demo">デモなので、実際の申込・登録・CSV出力はできない</li>
-      <li data-k="s-design">公開ページの見た目は、選んだサイトのデザインに合わせて作る</li>
-    </ul>
+  <div class="scene doc" id="sc8">
+    <div class="sch"><span class="k">場面8</span><b>資料で締めくくり</b><span class="m">4分</span></div>
+    <ol class="op">
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.14：右の列「導入の区分」</div>
+        <p class="talk">右の列が、いつ用意するかです。申し込みの受付は最初に、お支払いは勉強会の始まりまでに用意します。自動のリマインドやQRコードでの受付は、必要になったら追加できます。</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.15：下の注記</div>
+        <p class="talk">個人情報は、通信を暗号化して、担当者ごとに見られる範囲を分けます。今のプライバシーポリシーも拝見して、直す案をお出しします。</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.16：上の一文と「1件ごとの手数料」</div>
+        <p class="talk">カードは手数料3.6%かかる代わりに、入金の確認が自動です。請求書は手数料なしで、確認は手作業です。Stripeの料金は、ご契約の前にもう一度確認します。</p>
+        <p class="tip">ついでに：有料の勉強会なので「特定商取引法に基づく表記」のページも作る</p></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.17：左から右へ</div>
+        <ul class="musts"><li data-k="s-stage">「2月中旬に申込ページを先に公開して、お支払いは勉強会の開始までに追加します。サイト全体が間に合わなくても、申込ページだけ先に出せます」</li></ul>
+        <ul class="qs"><li>開催日の年と日程（2027年4月14日・6月頃）、会場・登壇者・定員・参加費（後日でよい）</li></ul></li>
+      <li><div class="do"><span class="v doc">資料</span>別紙 p.18：2つのURL</div>
+        <p class="talk">今ご覧いただいた画面は、このURLからいつでも触っていただけます。</p>
+        <ul class="musts">
+          <li data-k="s-demo">「デモなので、本当に申し込んだり、登録したりはされません」</li>
+          <li data-k="s-design">「見た目は、選んでいただいたサイトのデザインに合わせて作ります」</li>
+        </ul></li>
+    </ol>
+    <p class="fast">p.17 の必ず伝えることと、p.18 の2つだけ</p>
   </div>
   <p class="next">提案書 p.17（日程）</p>
 </section>
@@ -649,14 +610,13 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd w">提案書 p.17</span><b>ご発注から公開までの制作スケジュール</b><span class="m">3分</span></div>
     <p class="where">工程の列を上から → 「御社にお願いすること」の列 → ▲の印 → 下の文</p>
     <ul>
-      <li>発注から約3か月：要件の確定 → デザイン・原稿 → 構築 → 確認 → 公開</li>
-      <li>御社にお願いすること：掲載内容の確認、<b>原稿・写真の用意</b>、デザインの確認、公開の承認</li>
-      <li>▲：<b>12月中旬に発注 → 2月中旬に申込ページを先に公開</b> → 4/14まで約2か月の集客期間</li>
-      <li>勉強会のお支払いは本番公開の後に追加し、6月頃に間に合わせる</li>
+      <li>「ご発注から公開まで、だいたい3か月です」</li>
+      <li>「御社には、<b>原稿や写真のご用意</b>と、デザインの確認をお願いします。一緒に進めていきましょう」</li>
+      <li>▲を指して「<b>12月中旬にご発注いただければ、2月中旬に申込ページを先に公開</b>できます。4月14日まで、2か月ほど集客の期間がとれます」</li>
+      <li>「勉強会のお支払いの機能は、公開のあとに足して、6月に間に合わせます」</li>
     </ul>
     <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="sch">4/14に間に合わせるには年内の発注が目安。発注が遅れると受付開始も後ろにずれる</li></ul>
-    <div class="say">12月中旬にご発注いただければ、2月中旬にお申し込みの受付を始められる見込みです。4月14日まで2か月ほど集客の期間がとれます。</div>
+    <ul class="musts"><li data-k="sch">「4月14日に間に合わせるには、年内のご発注が目安です。遅くなると、受付の開始も後ろにずれてしまいます」</li></ul>
   </div>
   <p class="next">提案書 p.18</p>
 </section>
@@ -667,10 +627,10 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd w">提案書 p.18</span><b>制作範囲と公開後のサポート</b><span class="m">2分</span></div>
     <p class="where">表の上半分「初期制作」→ 下半分「月額保守・運用支援」→ 下の注記</p>
     <ul>
-      <li>初期制作：サイト制作・CMS（A・B・Cから1案）、ロゴの仕上げとデータ一式、セミナー機能、公開・初期設定</li>
-      <li>月額保守：システム更新・セキュリティ対策、バックアップ・障害対応、更新代行・運用のご相談、アクセス解析・改善のご提案</li>
-      <li>サーバー・ドメインは<b>今のご契約をそのまま使う</b>。弊社は管理権限をお預かりする</li>
-      <li>資料の案の著作権は、ご契約まで弊社にある（一番下の注記。軽く触れる）</li>
+      <li>「最初に作るものは、サイトと更新の仕組み、ロゴの仕上げ、セミナーの仕組み、公開の準備です」</li>
+      <li>「公開したあとも、システムの更新や、困ったときの対応、更新のお手伝いまで<b>ずっとサポートします</b>」</li>
+      <li>「サーバーとドメインは<b>今のご契約をそのまま使います</b>。私たちは管理の権限だけお預かりします」</li>
+      <li>「一番下に小さく書いていますが、資料の案の著作権は、ご契約まで弊社にあります」（軽く）</li>
     </ul>
     <div class="note">ロゴ制作の費用はお見積書に入っていません。バックアップ・アクセス解析が月2時間に入るかもあわせて、事前に決めた答えで話す。</div>
   </div>
@@ -678,13 +638,13 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd e">サイト保守御見積</span><b>Webサイト運用支援（月2時間）</b><span class="m">2分</span></div>
     <p class="where">品名の2行 → 下の「対象範囲」「想定工数」</p>
     <ul>
-      <li>システム維持（月6,000円）：<b>緊急時を含むお問い合わせ対応</b>、WordPressなどの更新時の不具合確認</li>
-      <li>サイト運用（月9,000円）：電話・メールのサポート、<b>軽微な更新・修正の代行</b></li>
-      <li><b>セミナー申込システムのメンテナンスも含む</b></li>
+      <li>「中身は2つです。システムを守る部分（月6,000円）と、更新のお手伝い（月9,000円）です」</li>
+      <li>「<b>緊急のときのお問い合わせ</b>にも対応しますし、ちょっとした文章や写真の差し替えもお任せください」</li>
+      <li>「<b>セミナーの仕組みのメンテナンスも含んでいます</b>」</li>
     </ul>
     <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="m-2h">作業は月2時間の想定。大きく超えそうなときは、事前に計画書でご相談してから（勝手に請求しない）</li></ul>
-    <p class="small">聞かれたら：書面のお申し出がない限り翌月以降も自動で更新。支払いは月末締め翌月末。</p>
+    <ul class="musts"><li data-k="m-2h">「作業は月2時間を想定しています。大きく超えそうなときは、先に計画をお見せしてご相談します。勝手にご請求することはありません」</li></ul>
+    <p class="small">聞かれたら：書面でのお申し出がない限り、翌月以降も自動で更新。支払いは月末締め翌月末。</p>
   </div>
   <p class="next">保守体制図</p>
 </section>
@@ -695,13 +655,12 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
     <div class="pgh"><span class="bd e">保守体制図</span><b>WEBサイト保守体制</b><span class="m">2分</span></div>
     <p class="where">上の段 → 下の段 → 一番下の一文</p>
     <ul>
-      <li><b>5名体制</b>：管理 西岡／責任 河嶋</li>
-      <li>システム開発・改修 三野／コンテンツ管理 根本／保守 小野</li>
-      <li>窓口は<b>Webサポート共通メールアドレス1つ</b></li>
+      <li>「公開後は、この<b>5人のチーム</b>で担当します」</li>
+      <li>「管理は西岡、責任者は河嶋。システムは三野、内容の管理は根本、保守は小野です」</li>
+      <li>「ご連絡の窓口は、<b>共通のメールアドレス1つ</b>だけです」</li>
     </ul>
     <span class="lbl must">必ず伝える</span>
-    <ul class="musts"><li data-k="team">共通アドレスに送れば全員で共有して対応する。担当者が不在でも止まらない</li></ul>
-    <div class="say">ご連絡は共通のアドレスに送っていただければ、全員で共有して対応いたします。担当者が不在のときでも、対応が止まることはございません。</div>
+    <ul class="musts"><li data-k="team">「共通のアドレスに送っていただければ、全員で共有して対応します。担当がお休みの日でも止まりません」</li></ul>
   </div>
   <p class="next">お見積書</p>
 </section>
@@ -719,37 +678,32 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
       <tr><td>税込</td><td class="n">16,500円</td><td class="n">11,000円</td></tr>
     </table>
     <ul>
-      <li>①デザイン 60,000円（A・B・Cから1案を仕上げる）</li>
-      <li>②制作：WordPress導入 10,000円／共通部品 40,000円／各ページ 130,000円／会社概要・プライバシーポリシー 20,000円／お問い合わせ 20,000円</li>
-      <li>③セミナー：申込ページ 60,000円／管理画面 60,000円／お支払い 30,000円（合計150,000円）</li>
-      <li>④動作テストは上記に含む／⑤公開 20,000円</li>
-    </ul>
-    <span class="lbl">良さの伝え方</span>
-    <ul>
-      <li>申込から入金・出欠まで<b>御社のサイトの中で管理</b>できる</li>
-      <li>宛名の書き写しや、入金の照らし合わせの手間が減る</li>
+      <li>「最後に費用です。サイトが300,000円、セミナーの仕組みが150,000円で、合わせて450,000円です」</li>
+      <li class="s">①デザイン 60,000円／②WordPress導入 10,000円・共通部品 40,000円・各ページ 130,000円・会社概要など 20,000円・お問い合わせ 20,000円／③申込ページ 60,000円・管理画面 60,000円・お支払い 30,000円／④テストは込み／⑤公開 20,000円</li>
+      <li>「申し込みから入金、出席まで<b>御社のサイトの中でまとめて管理</b>できるので、宛名の書き写しや入金の照らし合わせの手間がぐっと減ります」</li>
     </ul>
     <span class="lbl must">必ず伝える</span>
     <ul class="musts">
-      <li data-k="c-tax">金額は税別</li>
-      <li data-k="c-maint">セミナー機能を入れない場合は、保守が月10,000円になる</li>
-      <li data-k="c-server">ドメイン・サーバー・SSLの費用は含まない（今のご契約を使う）</li>
-      <li data-k="c-stripe">カード決済の手数料（Stripe 3.6%）は御社のご負担</li>
-      <li data-k="c-genko">原稿・写真はご提供いただく前提</li>
-      <li data-k="c-other">「その他の支援」のページは、事業が決まった時点で別途お見積もり</li>
-      <li data-k="c-limit">お見積もりの有効期限は令和9年1月31日</li>
+      <li data-k="c-tax">「金額は税別です」</li>
+      <li data-k="c-maint">「セミナーの仕組みを入れない場合は、保守は月10,000円になります」</li>
+      <li data-k="c-server">「ドメイン・サーバー・SSLの費用は入っていません（今のご契約を使います）」</li>
+      <li data-k="c-stripe">「カード決済の手数料（Stripe 3.6%）は御社のご負担になります」</li>
+      <li data-k="c-genko">「原稿と写真は、ご用意いただく前提です」</li>
+      <li data-k="c-other">「『その他の支援』のページは、載せる事業が決まったときに別にお見積もりします」</li>
+      <li data-k="c-limit">「お見積もりの有効期限は令和9年1月31日です」</li>
     </ul>
-    <p class="small">特記事項で聞かれたら：納品物を弊社の実績として公表する場合がある（ご希望でなければ相談）。対応ブラウザはご発注時の最新版。</p>
+    <p class="small">特記事項で聞かれたら：納品物を弊社の実績として紹介させていただく場合がある（ご希望でなければご相談）。対応ブラウザはご発注時の最新版。</p>
   </div>
   <p class="next">まとめ</p>
 </section>
 
 <section id="s10" data-at="82">
   <h2><span class="no">10</span>まとめ・次の一歩<span class="min">3分｜開始82分</span></h2>
-  <span class="lbl">今日決めていただきたいこと（持ち帰りでも可）</span>
+  <div class="say">長い時間、ありがとうございました！ロゴもサイトもセミナーの仕組みも、御社と一緒に作り上げていけたらうれしいです。</div>
+  <span class="lbl">今日決めていただけるとうれしいこと（持ち帰りでもOK）</span>
   <ul>
     <li>デザインの方向（A・B・C）</li>
-    <li>セミナー機能を入れるか</li>
+    <li>セミナーの仕組みを入れるか</li>
     <li><b>ご発注の時期</b></li>
   </ul>
   <span class="lbl">後日でよいこと</span>
@@ -759,7 +713,7 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
   </ul>
   <span class="lbl must">必ず伝える</span>
   <ul class="musts"><li data-k="next">ご返事の期日を決める（4/14から逆算して）</li></ul>
-  <div class="say">2月中旬に受付を始めるため、◯日までにご返事をいただけますと助かります。ご依頼いただけましたら、最初の打ち合わせで、掲載する内容を詳しく伺います。</div>
+  <div class="say">2月中旬に受付を始めたいので、◯日ごろまでにお返事をいただけると助かります。ご依頼いただけましたら、最初の打ち合わせで、載せる内容をじっくり伺わせてください。</div>
   <span class="lbl q">ご依頼後の最初の打ち合わせで伺うこと（時間があれば今日でも）</span>
   <ul class="qs">
     <li>M&amp;Aの対応範囲（仲介をするか、どこまで対応するか、対象のお客さま、載せられる実績）</li>
@@ -771,15 +725,16 @@ summary{font-weight:700;font-size:15px;cursor:pointer}
 
 <section id="faq" data-at="85">
   <h2>聞かれたときの答え</h2>
-  <details><summary>写真はどうすればいい？</summary><ul><li>ご提供いただく前提</li><li>A案なら写真がなくても公開できる</li><li>B案は写真が必要</li></ul></details>
-  <details><summary>自分たちで更新できる？</summary><ul><li>実績・事例、お知らせ・コラムは管理画面から追加・更新できる</li><li>軽微な更新は保守の中で代行もできる</li></ul></details>
-  <details><summary>サーバーやドメインは？</summary><ul><li>今のご契約をそのまま使う</li><li>弊社は管理権限をお預かりする形（提案書 p.18 の注記）</li><li>費用はお見積もりに含まない</li></ul></details>
-  <details><summary>カード決済の手数料はいくら？</summary><ul><li>決済金額の3.6%（例：30,000円なら1,080円）</li><li>初期費用・月額費用はなし</li><li>返金しても手数料は戻らない（セミナー別紙 p.16）</li></ul></details>
-  <details><summary>申込ページだけ先に使える？</summary><ul><li>使える。サイト全体が間に合わなくても、申込ページだけ先に公開する（セミナー別紙 p.17）</li></ul></details>
-  <details><summary>リマインドの自動送信やQR受付は？</summary><ul><li>今回は含まない。必要になったら追加できる候補（セミナー別紙 p.14・p.17）</li></ul></details>
-  <details><summary>個人情報は大丈夫？</summary><ul><li>通信は暗号化</li><li>担当者ごとに権限を分ける</li><li>CSV出力は限られた方だけ（セミナー別紙 p.15）</li></ul></details>
-  <details><summary>セミナーなしの保守の見積書は？</summary><ul><li>月10,000円（税込11,000円）。見積書は後日お送りする</li></ul></details>
+  <details><summary>写真はどうすればいい？</summary><ul><li>「ご用意いただく前提です。A案なら写真がなくても作れます。B案は写真が主役なので、ご用意が必要です」</li></ul></details>
+  <details><summary>自分たちで更新できる？</summary><ul><li>「実績やお知らせは、管理画面から御社で追加・更新できます。ちょっとした更新は、保守の中で私たちが代わりにやることもできます」</li></ul></details>
+  <details><summary>サーバーやドメインは？</summary><ul><li>「今のご契約をそのまま使います。私たちは管理の権限をお預かりするだけで、費用はお見積もりに入っていません」</li></ul></details>
+  <details><summary>カード決済の手数料はいくら？</summary><ul><li>「決済金額の3.6%です。30,000円なら1,080円です。初期費用や月額はかかりません。返金しても手数料は戻らない点だけご注意ください」（セミナー別紙 p.16）</li></ul></details>
+  <details><summary>申込ページだけ先に使える？</summary><ul><li>「はい、大丈夫です。サイト全体が間に合わなくても、申込ページだけ先に公開します」（セミナー別紙 p.17）</li></ul></details>
+  <details><summary>リマインドの自動送信やQR受付は？</summary><ul><li>「今回は入っていませんが、必要になったら追加できます」（セミナー別紙 p.14・p.17）</li></ul></details>
+  <details><summary>個人情報は大丈夫？</summary><ul><li>「通信は暗号化し、担当者ごとに見られる範囲を分けます。CSVを出せるのも限られた方だけにできます」（セミナー別紙 p.15）</li></ul></details>
+  <details><summary>セミナーなしの保守の見積書は？</summary><ul><li>「月10,000円（税込11,000円）です。見積書は後日お送りします」</li></ul></details>
   <details><summary>ロゴの費用は？</summary><ul><li>社内で事前に決めた答えで話す（お見積書には入っていない）</li></ul></details>
+  <details><summary>カードで払えなかったら？</summary><ul><li>「『お支払い待ち』のまま残るので、もう一度お支払いのご案内を送れます」（デモの Stripe 画面で「お支払いに失敗した場合」を押すと見せられる）</li></ul></details>
   <button class="reset" id="reset" type="button">チェックと開始時刻をすべて消す</button>
 </section>
 

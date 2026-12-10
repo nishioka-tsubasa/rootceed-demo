@@ -108,8 +108,9 @@
   // 連続講座：申込方法・お支払い
   const howto = () => sec('apply', 'お申し込みとお支払い', `
             <div class="unit">
-              <div class="unit__o${unit === 'bundle' ? ' is-on' : ''}"><p class="unit__lb">基本の候補${unit === 'bundle' ? '<span class="unit__now">このページの表示</span>' : ''}</p><p class="unit__t">全${s.series.length}回まとめてのお申し込み</p><p class="unit__d">1回のお申し込みで、全${s.series.length}回の受講を申し込みます。受講料も全${s.series.length}回分をまとめてお支払いいただきます。</p></div>
-              <div class="unit__o${unit === 'each' ? ' is-on' : ''}"><p class="unit__lb">対応するか調整中${unit === 'each' ? '<span class="unit__now">このページの表示</span>' : ''}</p><p class="unit__t">回ごとのお申し込み</p><p class="unit__d">受講したい回を選んで申し込みます。受講料は回ごとにお支払いいただきます。</p></div>
+              ${unit === 'each'
+                ? `<div class="unit__o is-on"><p class="unit__t">回ごとのお申し込み</p><p class="unit__d">受講したい回を選んで申し込みます。受講料は回ごとにお支払いいただきます。</p></div>`
+                : `<div class="unit__o is-on"><p class="unit__t">全${s.series.length}回まとめてのお申し込み</p><p class="unit__d">1回のお申し込みで、全${s.series.length}回の受講を申し込みます。受講料も全${s.series.length}回分をまとめてお支払いいただきます。</p></div>`}
             </div>
             <ol class="pflow${RS.METHOD === 'both' ? ' pflow--4' : ''}">
               <li><b>申込内容の入力・確認</b><span>お名前・連絡先を入力し、内容を確認します。</span></li>
@@ -143,7 +144,7 @@
               <div><dt>対象</dt><dd>${esc(s.target)}</dd></div>
               <div><dt>${course ? '受講料' : '参加費'}</dt><dd>${RS.fmtFee(s)}${paid ? `<small>${RS.payLine()}でのお支払いを予定しています。</small>` : ''}</dd></div>
               <div><dt>定員</dt><dd>${s.capacity ? `${s.capacity}${u}（先着順）` : '未定'}${T('capacity')}</dd></div>
-              ${course ? `<div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごとのお申し込み' : `全${s.series.length}回まとめてのお申し込み（基本の候補）`}${T('unit')}</dd></div>` : ''}
+              ${course ? `<div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごとのお申し込み' : `全${s.series.length}回まとめてのお申し込み`}${T('unit')}</dd></div>` : ''}
               <div><dt>受付期間</dt><dd>${RS.fmtDeadline(s.opensAt).replace(/（.）.*/, '')}〜${RS.fmtDeadline(s.deadline).replace(/（.）.*/, '')}（予定）${T('deadline')}<small>定員に達した場合は、期限の前に受付を終了します。</small></dd></div>
               <div><dt>主催</dt><dd>${esc(s.organizer)}</dd></div>
             </dl>`);
@@ -195,7 +196,7 @@
             <dl class="ap__rows">
               ${course
                 ? `<div><dt>日程</dt><dd><span class="big num">${p.m}月</span>頃 開始<small>全${s.series.length}回・各回の日程は調整中</small></dd></div>
-                   <div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごと' : `全${s.series.length}回まとめて`}<small>${unit === 'each' ? '回ごとの申込に対応するかは調整中' : '基本の候補（回ごとの申込は調整中）'}</small></dd></div>`
+                   <div><dt>申込方法</dt><dd>${unit === 'each' ? '回ごと' : `全${s.series.length}回まとめて`}</dd></div>`
                 : `<div><dt>日時</dt><dd><span class="big num">${p.m}.${p.d}</span>（${p.dow}）<small>${p.y}年　${RS.fmtTime(s)}</small></dd></div>`}
               <div><dt>形式</dt><dd>${RS.formatText(s)}</dd></div>
               <div><dt>${course ? '受講料' : '参加費'}</dt><dd><b>${RS.fmtFee(s)}</b>${paid ? `<small>${RS.payLine()}</small>` : ''}</dd></div>

@@ -285,3 +285,6 @@
 /* 完了・お支払いの各画面：「本番での表示イメージ」の点線枠は使わない */
 .frame, .frame.pmv { margin-top: 3.2rem; padding: 0; border: 0; border-radius: 0; }
 @media (max-width: 767px) { .frame, .frame.pmv { margin-top: 2.4rem; padding: 0; margin-inline: 0; } }
+/* 申込方法の枠：見出しの札を外したため、1つだけ表示する */
+.unit { grid-template-columns: minmax(0, 1fr); }
+.unit__o > .unit__t:first-child { margin-top: 0; }

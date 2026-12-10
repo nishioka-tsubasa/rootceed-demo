@@ -104,7 +104,7 @@ RS.SEMINARS = [
       'ほかの士業の方と、案件の進め方について情報交換をしたい方',
     ],
     fee: null, capacity: null, booked: 28,
-    opensAt: '2027-04-15T10:00:00+09:00', deadline: '2027-05-31T17:00:00+09:00',
+    opensAt: '2027-02-15T10:00:00+09:00', deadline: '2027-05-31T17:00:00+09:00',
     tbd: { time: true, format: true, venue: true, capacity: true, speakers: true, fee: true, deadline: true, opensAt: true, dates: true, themes: true, unit: true },
     applyUnit: 'bundle',
     term: '第1期', termNote: '年2〜3回の開催を構想しています（回数・時期は調整中）',

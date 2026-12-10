@@ -97,22 +97,6 @@
   const INV = IM === 'csv'
     ? { none: ['CSV未出力', 'wait'], made: ['CSV出力済み（会計ソフトで作成）', 'info'], sent: ['送付済み（会計ソフトから）', 'ok'] }
     : { none: ['未作成', 'wait'], made: ['作成済み（未送付）', 'info'], sent: ['送付済み', 'ok'] };
-  /* デモの切り替え（確認用。実際の管理画面には表示しない）
-     カード決済／管理画面で請求書を作成（A案）／会計ソフト用のCSV（B案） */
-  const demoSwitch = (base) => {
-    const keep = (q) => { const u = new URLSearchParams(location.search); Object.entries(q).forEach(([k, v]) => u.set(k, v)); return `${base}?${u}`; };
-    const pm = M === 'card' ? 'both' : M;
-    const items = [
-      ['card', 'カード決済', '資料の案', keep({ method: 'card' })],
-      ['create', '請求書を作成', 'A案・管理画面で作る', keep({ method: pm, inv: 'create' })],
-      ['csv', '会計ソフト用のCSV', 'B案・会計ソフトで作る', keep({ method: pm, inv: 'csv' })],
-    ];
-    const cur = M === 'card' ? 'card' : IM;
-    return `<nav class="demo-sw" aria-label="デモの切り替え"><p class="demo-sw__k"><b>デモ</b>表示の切り替え<small>確認用の欄です。実際の管理画面には表示しません。</small></p>
-      <div class="demo-sw__row"><span class="demo-sw__lb">パターン</span>${items.map(([k, t, d, h]) => `<a class="demo-sw__b${cur === k ? ' is-on' : ''}" href="${h}"${cur === k ? ' aria-current="true"' : ''}><b>${t}</b><small>${d}</small></a>`).join('')}</div>
-      ${M === 'card' ? '' : `<div class="demo-sw__row"><span class="demo-sw__lb">申込フォーム</span>${[['invoice', '請求書払いだけ'], ['both', 'カードと請求書から選ぶ']].map(([k, t]) => `<a class="demo-sw__b demo-sw__b--s${M === k ? ' is-on' : ''}" href="${keep({ method: k })}"${M === k ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</div>`}
-    </nav>`;
-  };
   const METHOD_L = { card: 'カード（Stripe）', invoice: '請求書（銀行振込）' };
   const billOf = (p) => (RS.billAddr ? RS.billAddr({ name: p.name, company: p.company, billsame: 'same' }) : { to: p.company || p.name, sub: p.company ? p.name : '', hon: '様', auto: true });
   const lb = ([t, c]) => `<span class="lb lb--${c}">${t}</span>`;
@@ -131,12 +115,23 @@
     ['checkin', '当日受付・集計', 'checkin.html', 'check'],
   ];
   const cur = page === 'edit' && !qs.get('id') ? 'new' : page === 'edit' ? 'events' : page === 'invoice' ? 'applicants' : page;
+  /* 申込者・決済のサブメニュー：お支払いと請求書の作り方のパターン（資料の案／検討案のA案・B案）を開く */
+  const PM = M === 'card' ? 'both' : M;
+  const firstInv = (P2.find((x) => x.method === 'invoice' && x.app === 'ok' && x.inv === 'none') || P2.find((x) => x.method === 'invoice') || P2[1]).id;
+  const SUB = [
+    ['card', 'カード決済', '資料', 'applicants.html?method=card'],
+    ['create', '請求書を作成', 'A案', `applicants.html?method=${PM}&inv=create`],
+    ['csv', '会計ソフト用CSV', 'B案', `applicants.html?method=${PM}&inv=csv`],
+    ['invpage', '請求書の作成画面', 'A案', `invoice.html?id=${M === 'card' ? 'RC-2022' : firstInv}&method=${PM}&inv=create`],
+  ];
+  const subCur = page === 'applicants' ? (M === 'card' ? 'card' : IM) : page === 'invoice' ? 'invpage' : '';
+  const subNav = () => `<ul class="side__sub" aria-label="申込者・決済のパターン">${SUB.map(([k, t, tag, h]) => `<li><a href="${h}"${k === subCur ? ' aria-current="page"' : ''}><span>${t}</span><small class="side__tag">${tag}</small></a></li>`).join('')}</ul>`;
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="skip" href="#main">本文へ移動</a>
     <div class="ad">
       <aside class="side" id="side" aria-label="管理メニュー">
         <div class="side__logo"><b>ROOTCEED</b><span>${esc(RS.SEC)} 管理</span></div>
-        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur ? ' aria-current="page"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a></li>`).join('')}</ul>
+        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur && !(k === 'applicants' && subCur) ? ' aria-current="page"' : ''}${k === cur ? ' class="is-open"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a>${k === 'applicants' ? subNav() : ''}</li>`).join('')}</ul>
           <p class="side__g">公開ページ</p>
           <ul><li><a href="../list.html" target="_blank" rel="noopener">${ico('ext')}<span>公開側の一覧を開く</span></a></li></ul>
         </nav>
@@ -422,7 +417,7 @@
     let ev = evById(qs.get('ev')) ? qs.get('ev') : 'shigyo-ma';
     const st = { q: '', app: 'all', pay: qs.get('pay') || (qs.get('need') ? 'need' : 'all'), method: 'all', page: 1 };
     const PER = 15;
-    main.innerHTML = `${demoSwitch('applicants.html')}${head('申込者・決済', `${IM === 'create' ? `<button class="btn btn--pri" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成</button>` : IM === 'csv' ? `<button class="btn btn--pri" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV</button>` : ''}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
+    main.innerHTML = `${head('申込者・決済', `${IM === 'create' ? `<button class="btn btn--pri" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成</button>` : IM === 'csv' ? `<button class="btn btn--pri" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV</button>` : ''}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
       ${IM === 'create' ? `<div class="how"><p class="how__t">請求書の作り方（A案：この管理画面で作る）</p><ul class="how__l"><li><b>まとめて作成</b>右上の「請求書をまとめて作成」で、請求書がまだの方の分を一度に作ります。</li><li><b>1人ずつ作成</b>一覧の「請求書を作成」、または各申込者の「詳細」から、1人分の<a href="invoice.html?id=${(P2.find((x) => x.method === 'invoice' && x.app === 'ok' && x.inv === 'none') || P2.find((x) => x.method === 'invoice') || P2[1]).id}">請求書の作成画面</a>を開いて、宛名を確認してから作ります。</li></ul></div>`
       : IM === 'csv' ? '<div class="how"><p class="how__t">請求書の作り方（B案：会計ソフトで作る）</p><ul class="how__l"><li><b>CSVを出力</b>右上の「会計ソフト用のCSV」で、宛名・金額・申込番号などを出力します。</li><li><b>会計ソフトで作成・送付</b>CSVを御社の会計ソフト・請求書サービスに取り込み、そちらで請求書を作って送ります（この管理画面では請求書を作りません）。</li></ul></div>' : ''}
       <section class="card">
@@ -775,7 +770,7 @@
     let b = init();
     const no = p.invNo || `INV-2027-${p.id.slice(-4)}`;
     const af = (t) => `<span class="af" data-af>${t}</span>`;
-    main.innerHTML = `${demoSwitch('invoice.html')}${head('請求書の作成', '', `<a href="applicants.html?ev=${p.ev}&open=${p.id}">申込者・決済</a> ／ ${esc(p.name)} ／ 請求書`)}
+    main.innerHTML = `${head('請求書の作成', '', `<a href="applicants.html?ev=${p.ev}&open=${p.id}">申込者・決済</a> ／ ${esc(p.name)} ／ 請求書`)}
       ${IM === 'csv' ? '<p class="note note--warn">いまは「会計ソフト用のCSV（B案）」で表示しています。B案では請求書を会計ソフトで作るため、この画面は使いません（A案の画面です）。</p>' : ''}
       ${M === 'card' ? '<p class="note note--warn">いまは「カード決済のみ（資料の案）」で表示しています。この画面は、請求書払い（検討案）にした場合に使います。</p>' : ''}
       <p class="note">請求書払い（ご要望をもとにした検討案）の画面です。宛名・品目・金額は、お申し込みの内容から自動で入ります。</p>

@@ -469,17 +469,29 @@ RS.COMMON_NOTES = [
   '講座の内容は一般的な情報の提供を目的としたもので、個別の案件への助言ではありません。',
 ];
 
-/* 受付状況の全パターン（デモ用）。一覧で ?states を付けると、実際の2件に加えて並べる。
-   受付状況は status で固定しているため、日付に関係なくその状態で表示される */
-RS.STATE_SAMPLES = (() => {
+/* お支払い方法・受付状況のパターンを、それぞれ1つの開催として一覧に並べる（内容は仮）
+   - payMethod：その開催のお支払い方法（card＝カードのみ・資料の案／invoice＝請求書払いだけ・検討案／both＝カードと請求書から選ぶ・検討案）
+   - status：受付状況を日付に関係なく固定する（受付開始前・満席・受付終了・中止・開催終了の見本）
+   管理画面（RS.SEMINARS を使う）には出さない */
+RS.PATTERNS = (() => {
   const src = (id) => RS.SAMPLES.find((x) => x.id === id) || RS.SAMPLES[0];
-  const mk = (from, o) => Object.assign({}, src(from), { sample: true, stateDemo: true, opensAt: null, tbd: {} }, o);
+  const mk = (from, o) => { const b = { ...src(from) }; delete b.sample; delete b.dummy; return Object.assign(b, { pattern: true, titleNote: '仮', opensAt: null, tbd: {} }, o); };
   return [
+    mk('x03', { id: 'p-invoice', payMethod: 'invoice', date: '2027-04-22', deadline: '2027-04-19T17:00:00+09:00', booked: 8, fee: 3000 }),
+    mk('x01', { id: 'p-both', payMethod: 'both', date: '2027-05-12', deadline: '2027-05-10T17:00:00+09:00', booked: 12, fee: 5000, feeNote: '税込' }),
     mk('x05', { id: 's-few', status: 'few', date: '2027-04-21', deadline: '2027-04-19T17:00:00+09:00', capacity: 40, booked: 37 }),
-    mk('x03', { id: 's-soon', status: 'soon', date: '2027-05-13', opensAt: '2027-03-15T10:00:00+09:00', deadline: '2027-05-10T17:00:00+09:00', booked: 0 }),
+    mk('x10', { id: 's-soon', status: 'soon', date: '2027-05-26', opensAt: '2027-03-15T10:00:00+09:00', deadline: '2027-05-24T17:00:00+09:00', booked: 0 }),
     mk('x04', { id: 's-full', status: 'full', date: '2027-03-25', deadline: '2027-03-22T17:00:00+09:00', capacity: 6, booked: 6 }),
     mk('x02', { id: 's-closed', status: 'closed', date: '2027-03-04', deadline: '2027-02-26T17:00:00+09:00' }),
     mk('x11', { id: 's-cancelled', status: 'cancelled', date: '2027-03-26', deadline: '2027-03-23T17:00:00+09:00' }),
-    mk('x01', { id: 's-ended', status: 'ended', date: '2027-01-21', deadline: '2027-01-18T17:00:00+09:00' }),
+    mk('x07', { id: 's-ended', status: 'ended' }),
   ];
+})();
+RS.PAY_SHORT = { card: 'カード決済', invoice: '請求書払い（銀行振込）', both: 'カード・請求書から選べます' };
+RS.payOf = (s) => s.payMethod || 'card';
+/* 詳細・申込のページでは、開いている開催のお支払い方法で表示する（?method= を付けた場合はそちらを優先） */
+(() => {
+  const q = new URLSearchParams(location.search);
+  const s = [...RS.SEMINARS, ...RS.PATTERNS].find((x) => x.id === q.get('id'));
+  if (s && !RS.METHODS[q.get('method')]) RS.METHOD = RS.payOf(s);
 })();

@@ -61,11 +61,9 @@
   RS.now = () => new Date(RS.DEMO_TODAY || Date.now());
   // 掲載件数が増えたときの表示確認用に、?many で仮のサンプル（表示確認用）を足す
   RS.MANY = qs.has('many');
-  // ?states で、受付状況の全パターン（受付前・満席・受付終了・中止など）を並べる
-  RS.STATES = qs.has('states');
-  RS.all = () => (RS.MANY ? [...RS.SEMINARS, ...(RS.SAMPLES || [])] : RS.STATES ? [...RS.SEMINARS, ...(RS.STATE_SAMPLES || [])] : RS.SEMINARS.slice());
-  RS.byId = (id) => [...RS.SEMINARS, ...(RS.STATE_SAMPLES || []), ...(RS.SAMPLES || [])].find((s) => s.id === id);
-  RS.sampleQs = (s) => (s.stateDemo ? '&states' : s.sample ? '&many' : '');
+  RS.all = () => (RS.MANY ? [...RS.SEMINARS, ...(RS.SAMPLES || [])] : [...RS.SEMINARS, ...(RS.PATTERNS || [])]);
+  RS.byId = (id) => [...RS.SEMINARS, ...(RS.PATTERNS || []), ...(RS.SAMPLES || [])].find((s) => s.id === id);
+  RS.sampleQs = (s) => (s.sample ? '&many' : '');
   // 詳細・申込で、?state=open|few|soon|full|closed|ended を付けると、そのページの開催の受付状況を切り替えて確認できる
   RS.focusId = qs.get('id');
   RS.forceState = qs.get('state');

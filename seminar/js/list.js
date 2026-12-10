@@ -9,7 +9,9 @@
   const params = new URLSearchParams(location.search);
   const all = RS.all();
   const byDate = (a, b) => (a.date + (a.start || '')).localeCompare(b.date + (b.start || ''));
-  const upcoming = all.filter(RS.isUpcoming).sort(byDate);
+  // 申し込める開催（受付中・残りわずか）を先に、日付の近い順に並べる
+  const canNow = (s) => RS.canApply(RS.status(s));
+  const upcoming = all.filter(RS.isUpcoming).sort((a, b) => (canNow(b) - canNow(a)) || byDate(a, b));
   const past = all.filter((s) => !RS.isUpcoming(s)).sort((a, b) => byDate(b, a));
   if (params.has('empty')) upcoming.length = 0;
   const LARGE = upcoming.length <= 3;
@@ -55,8 +57,8 @@
   })[st] || '';
   const dayHtml = (s) => {
     const p = RS.dateParts(s);
-    if (s.dateApprox === 'month') return `<p class="ev__day is-approx"><span class="d" aria-hidden="true">${p.m}<small>月</small></span><span class="dow" aria-hidden="true">頃 開始</span><span class="time">日程は調整中</span><span class="vh">${p.y}年${p.m}月頃 開始予定</span></p>`;
-    return `<p class="ev__day"><span class="d" aria-hidden="true">${p.d}</span><span class="dow" aria-hidden="true">${p.dow}曜日</span><span class="time">${RS.fmtTime(s)}</span><span class="vh">${RS.fmtDate(s)}</span></p>`;
+    if (s.dateApprox === 'month') return `<p class="ev__day is-approx"><span class="mo" aria-hidden="true">${p.y}年</span><span class="d" aria-hidden="true">${p.m}<small>月</small></span><span class="dow" aria-hidden="true">頃 開始</span><span class="time">日程は調整中</span><span class="vh">${p.y}年${p.m}月頃 開始予定</span></p>`;
+    return `<p class="ev__day"><span class="mo" aria-hidden="true">${p.y}年 ${p.m}月</span><span class="d" aria-hidden="true">${p.d}</span><span class="dow" aria-hidden="true">${p.dow}曜日</span><span class="time">${RS.fmtTime(s)}</span><span class="vh">${RS.fmtDate(s)}</span></p>`;
   };
   const seriesStrip = (s) => (s.series ? `
         <div class="ev__series" aria-label="全${s.series.length}回の日程">
@@ -68,12 +70,12 @@
     const muted = st === 'full' || st === 'closed' || st === 'cancelled';
     const big = LARGE && !muted;
     const notice = noticeOf(s, st);
-    const fee = RS.isPaid(s) ? (s.fee > 0 ? `<b>${RS.fmtFee(s)}</b>（税込）` : '有料<small>金額は調整中</small>') : '無料';
+    const fee = RS.isPaid(s) ? `${s.fee > 0 ? `<b>${RS.fmtFee(s)}</b>（税込）` : '有料<small>金額は調整中</small>'}<small class="pay-m">${RS.PAY_SHORT[RS.payOf(s)]}</small>` : '無料';
     return `
     <article class="ev${muted ? ' is-muted' : ''}${big ? ' ev--lg' : ''} ev--${s.kind || 'seminar'}" id="ev-${s.id}" data-id="${s.id}" data-st="${st}" data-reveal>
       ${dayHtml(s)}
       <div class="ev__body">
-        <p class="ev__kind">${RS.kindTag(s)}${RS.feeTag(s)}${s.stateDemo ? '<span class="tag-sample">状態の見本</span>' : s.sample ? '<span class="tag-sample">表示確認用</span>' : ''}</p>
+        <p class="ev__kind">${RS.kindTag(s)}${RS.feeTag(s)}${s.sample ? '<span class="tag-sample">表示確認用</span>' : ''}</p>
         <p class="ev__status">${RS.statusTag(st)}${seatText(s, st)}<span class="cat">${esc(s.category)}</span></p>
         <h3 class="ev__title"><a href="detail.html?id=${s.id}${RS.sampleQs(s)}">${esc(s.title)}</a>${s.titleNote ? `<small class="ev__tn">（${esc(s.titleNote)}）</small>` : ''}</h3>
         ${s.sub && !muted ? `<p class="ev__sub">${esc(s.sub)}</p>` : ''}
@@ -90,14 +92,11 @@
     </article>`;
   };
 
-  /* ---------- 開催予定（月ごと） ---------- */
-  const groups = [];
-  upcoming.forEach((s) => {
-    const p = RS.dateParts(s); const key = `${p.y}-${p.m}`;
-    let g = groups.find((x) => x.key === key);
-    if (!g) groups.push((g = { key, y: p.y, m: p.m, items: [] }));
-    g.items.push(s);
-  });
+  /* ---------- 開催予定（申し込める開催／それ以外） ---------- */
+  const groups = [
+    { key: 'open', label: '受付中', sub: 'お申し込みいただけます', items: upcoming.filter(canNow) },
+    { key: 'other', label: '受付開始前・受付を終えた開催', sub: '受付開始前・満席・受付終了・中止', items: upcoming.filter((s) => !canNow(s)) },
+  ].filter((g) => g.items.length);
   const upList = document.getElementById('up-list');
   const flt = document.querySelector('.flt');
   if (!upcoming.length) {
@@ -105,7 +104,7 @@
   } else {
     upList.innerHTML = groups.map((g) => `
       <section class="mg" aria-labelledby="mg-${g.key}">
-        <h3 class="mg__hd" id="mg-${g.key}"><span class="m">${g.m}月</span><span class="y">${g.y}年</span><span class="n" data-n></span></h3>
+        <h3 class="mg__hd" id="mg-${g.key}"><span class="m">${g.label}</span><span class="y">${g.sub}</span><span class="n" data-n></span></h3>
         <div class="mg__list">${g.items.map(row).join('')}</div>
       </section>`).join('');
   }
@@ -178,7 +177,7 @@
     return `<li data-reveal>
       <figure class="pl__img pic" style="--pos:${pic.pos}"><img src="${pic.src}" alt="" width="${pic.w}" height="${pic.h}" loading="lazy"></figure>
       <p class="pl__date"><span class="num">${p.y}.${String(p.m).padStart(2, '0')}.${String(p.d).padStart(2, '0')}</span>${p.dow}曜日</p>
-      <h3 class="pl__title"><a href="detail.html?id=${s.id}${RS.sampleQs(s)}">${esc(s.title)}</a><span class="pl__cat">${RS.KIND_LABEL[s.kind || 'seminar']}・${esc(s.category)}${s.stateDemo ? '・状態の見本' : s.sample ? '・表示確認用' : ''}</span></h3>
+      <h3 class="pl__title"><a href="detail.html?id=${s.id}${RS.sampleQs(s)}">${esc(s.title)}</a><span class="pl__cat">${RS.KIND_LABEL[s.kind || 'seminar']}・${esc(s.category)}${s.sample ? '・表示確認用' : ''}</span></h3>
       <p class="pl__fmt fmt">${RS.formatLabel(s)}</p>
       <p class="pl__end">${RS.statusTag('ended')}${icon.arrow}</p>
     </li>`;

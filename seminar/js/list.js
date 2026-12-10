@@ -50,6 +50,7 @@
   const noticeOf = (s, st) => ({
     full: '定員に達したため、受付を終了しました。',
     closed: '申込期限を過ぎたため、受付を終了しました。',
+    cancelled: 'この回は中止になりました。お申し込みの方には、メールでご連絡しています。',
     soon: s.tbd?.opensAt ? `受付開始は${RS.fmtDeadline(s.opensAt).replace(/（.）.*/, '')}頃を予定しています（調整中）。` : `${RS.fmtDeadline(s.opensAt)}から受付を開始します。`,
   })[st] || '';
   const dayHtml = (s) => {
@@ -64,7 +65,7 @@
         </div>` : '');
   const row = (s) => {
     const st = RS.status(s), pic = RS.pic(s);
-    const muted = st === 'full' || st === 'closed';
+    const muted = st === 'full' || st === 'closed' || st === 'cancelled';
     const big = LARGE && !muted;
     const notice = noticeOf(s, st);
     const fee = RS.isPaid(s) ? (s.fee > 0 ? `<b>${RS.fmtFee(s)}</b>（税込）` : '有料<small>金額は調整中</small>') : '無料';
@@ -72,9 +73,9 @@
     <article class="ev${muted ? ' is-muted' : ''}${big ? ' ev--lg' : ''} ev--${s.kind || 'seminar'}" id="ev-${s.id}" data-id="${s.id}" data-st="${st}" data-reveal>
       ${dayHtml(s)}
       <div class="ev__body">
-        <p class="ev__kind">${RS.kindTag(s)}${RS.feeTag(s)}${s.sample ? '<span class="tag-sample">表示確認用</span>' : ''}</p>
+        <p class="ev__kind">${RS.kindTag(s)}${RS.feeTag(s)}${s.stateDemo ? '<span class="tag-sample">状態の見本</span>' : s.sample ? '<span class="tag-sample">表示確認用</span>' : ''}</p>
         <p class="ev__status">${RS.statusTag(st)}${seatText(s, st)}<span class="cat">${esc(s.category)}</span></p>
-        <h3 class="ev__title"><a href="detail.html?id=${s.id}${s.sample ? '&many' : ''}">${esc(s.title)}</a>${s.titleNote ? `<small class="ev__tn">（${esc(s.titleNote)}）</small>` : ''}</h3>
+        <h3 class="ev__title"><a href="detail.html?id=${s.id}${RS.sampleQs(s)}">${esc(s.title)}</a>${s.titleNote ? `<small class="ev__tn">（${esc(s.titleNote)}）</small>` : ''}</h3>
         ${s.sub && !muted ? `<p class="ev__sub">${esc(s.sub)}</p>` : ''}
         ${big ? seriesStrip(s) : ''}
         <dl class="facts">
@@ -177,7 +178,7 @@
     return `<li data-reveal>
       <figure class="pl__img pic" style="--pos:${pic.pos}"><img src="${pic.src}" alt="" width="${pic.w}" height="${pic.h}" loading="lazy"></figure>
       <p class="pl__date"><span class="num">${p.y}.${String(p.m).padStart(2, '0')}.${String(p.d).padStart(2, '0')}</span>${p.dow}曜日</p>
-      <h3 class="pl__title"><a href="detail.html?id=${s.id}${s.sample ? '&many' : ''}">${esc(s.title)}</a><span class="pl__cat">${RS.KIND_LABEL[s.kind || 'seminar']}・${esc(s.category)}${s.sample ? '・表示確認用' : ''}</span></h3>
+      <h3 class="pl__title"><a href="detail.html?id=${s.id}${RS.sampleQs(s)}">${esc(s.title)}</a><span class="pl__cat">${RS.KIND_LABEL[s.kind || 'seminar']}・${esc(s.category)}${s.stateDemo ? '・状態の見本' : s.sample ? '・表示確認用' : ''}</span></h3>
       <p class="pl__fmt fmt">${RS.formatLabel(s)}</p>
       <p class="pl__end">${RS.statusTag('ended')}${icon.arrow}</p>
     </li>`;

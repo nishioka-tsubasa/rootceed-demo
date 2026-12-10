@@ -621,7 +621,7 @@
   };
 
   /* ---------- 画面の切り替え ---------- */
-  const keepQs = () => ['many', 'state', 'unit'].map((k) => (qs.has(k) ? `&${k}${qs.get(k) ? `=${qs.get(k)}` : ''}` : '')).join('');
+  const keepQs = () => ['many', 'states', 'state', 'unit'].map((k) => (qs.has(k) ? `&${k}${qs.get(k) ? `=${qs.get(k)}` : ''}` : '')).join('');
   let completed = false;
   let curPay = null;
   const TITLES = { input: '入力', confirm: '入力内容の確認', pay: 'お支払い', done: 'お申し込み完了' };

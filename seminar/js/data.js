@@ -48,6 +48,15 @@ RS.METHODS = {
   try { localStorage.setItem('rs4-method', k); } catch {}
   RS.METHOD = k;
 })();
+/* 請求書の作り方（検討案）：?inv=create（A案：この管理画面で作成）｜csv（B案：会計ソフト用のCSVを出力し、会計ソフトで作成） */
+RS.INV_MODES = { create: ['管理画面で請求書を作成', 'A案'], csv: ['会計ソフト用のCSVで作成', 'B案'] };
+(() => {
+  let k = new URLSearchParams(location.search).get('inv');
+  try { if (!RS.INV_MODES[k]) k = localStorage.getItem('rs4-inv'); } catch {}
+  if (!RS.INV_MODES[k]) k = 'create';
+  try { localStorage.setItem('rs4-inv', k); } catch {}
+  RS.INV_MODE = k;
+})();
 // 詳細ページなどで使う、お支払い方法の短い説明
 RS.payLine = () => ({ card: 'オンライン決済（クレジットカード）', invoice: '請求書払い（銀行振込）', both: 'クレジットカード、または請求書（銀行振込）' })[RS.METHOD];
 RS.CATEGORIES = ['M&A', '事業承継', '経営改善', '手続き'];
@@ -459,3 +468,18 @@ RS.COMMON_NOTES = [
   '天候や講師の都合により、開催を中止・延期する場合があります。その際はメールでご連絡します。',
   '講座の内容は一般的な情報の提供を目的としたもので、個別の案件への助言ではありません。',
 ];
+
+/* 受付状況の全パターン（デモ用）。一覧で ?states を付けると、実際の2件に加えて並べる。
+   受付状況は status で固定しているため、日付に関係なくその状態で表示される */
+RS.STATE_SAMPLES = (() => {
+  const src = (id) => RS.SAMPLES.find((x) => x.id === id) || RS.SAMPLES[0];
+  const mk = (from, o) => Object.assign({}, src(from), { sample: true, stateDemo: true, opensAt: null, tbd: {} }, o);
+  return [
+    mk('x05', { id: 's-few', status: 'few', date: '2027-04-21', deadline: '2027-04-19T17:00:00+09:00', capacity: 40, booked: 37 }),
+    mk('x03', { id: 's-soon', status: 'soon', date: '2027-05-13', opensAt: '2027-03-15T10:00:00+09:00', deadline: '2027-05-10T17:00:00+09:00', booked: 0 }),
+    mk('x04', { id: 's-full', status: 'full', date: '2027-03-25', deadline: '2027-03-22T17:00:00+09:00', capacity: 6, booked: 6 }),
+    mk('x02', { id: 's-closed', status: 'closed', date: '2027-03-04', deadline: '2027-02-26T17:00:00+09:00' }),
+    mk('x11', { id: 's-cancelled', status: 'cancelled', date: '2027-03-26', deadline: '2027-03-23T17:00:00+09:00' }),
+    mk('x01', { id: 's-ended', status: 'ended', date: '2027-01-21', deadline: '2027-01-18T17:00:00+09:00' }),
+  ];
+})();

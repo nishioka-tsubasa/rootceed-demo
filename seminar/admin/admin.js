@@ -92,7 +92,27 @@
   const APP = { ok: ['受付済み', 'ok'], cancel: ['キャンセル', 'off'] };
   const PAY = { paid: ['入金済み', 'ok'], wait: ['お支払い待ち', 'wait'], failed: ['決済失敗', 'ng'], bank: ['振込待ち', 'wait'], refunded: ['返金済み', 'off'], free: ['—（無料）', 'none'], void: ['—（請求なし）', 'none'] };
   const PAY_KEYS = { card: ['paid', 'wait', 'failed', 'refunded'], invoice: ['paid', 'bank', 'refunded'], both: ['paid', 'wait', 'failed', 'bank', 'refunded'] }[M];
-  const INV = { none: ['未作成', 'wait'], made: ['作成済み（未送付）', 'info'], sent: ['送付済み', 'ok'] };
+  // 請求書の作り方（検討案）：create＝この管理画面で作る（A案）／csv＝会計ソフト用のCSVを出力し、会計ソフトで作る（B案）
+  const IM = M === 'card' ? 'none' : RS.INV_MODE;
+  const INV = IM === 'csv'
+    ? { none: ['CSV未出力', 'wait'], made: ['CSV出力済み（会計ソフトで作成）', 'info'], sent: ['送付済み（会計ソフトから）', 'ok'] }
+    : { none: ['未作成', 'wait'], made: ['作成済み（未送付）', 'info'], sent: ['送付済み', 'ok'] };
+  /* デモの切り替え（確認用。実際の管理画面には表示しない）
+     カード決済／管理画面で請求書を作成（A案）／会計ソフト用のCSV（B案） */
+  const demoSwitch = (base) => {
+    const keep = (q) => { const u = new URLSearchParams(location.search); Object.entries(q).forEach(([k, v]) => u.set(k, v)); return `${base}?${u}`; };
+    const pm = M === 'card' ? 'both' : M;
+    const items = [
+      ['card', 'カード決済', '資料の案', keep({ method: 'card' })],
+      ['create', '請求書を作成', 'A案・管理画面で作る', keep({ method: pm, inv: 'create' })],
+      ['csv', '会計ソフト用のCSV', 'B案・会計ソフトで作る', keep({ method: pm, inv: 'csv' })],
+    ];
+    const cur = M === 'card' ? 'card' : IM;
+    return `<nav class="demo-sw" aria-label="デモの切り替え"><p class="demo-sw__k"><b>デモ</b>表示の切り替え<small>確認用の欄です。実際の管理画面には表示しません。</small></p>
+      <div class="demo-sw__row"><span class="demo-sw__lb">パターン</span>${items.map(([k, t, d, h]) => `<a class="demo-sw__b${cur === k ? ' is-on' : ''}" href="${h}"${cur === k ? ' aria-current="true"' : ''}><b>${t}</b><small>${d}</small></a>`).join('')}</div>
+      ${M === 'card' ? '' : `<div class="demo-sw__row"><span class="demo-sw__lb">申込フォーム</span>${[['invoice', '請求書払いだけ'], ['both', 'カードと請求書から選ぶ']].map(([k, t]) => `<a class="demo-sw__b demo-sw__b--s${M === k ? ' is-on' : ''}" href="${keep({ method: k })}"${M === k ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</div>`}
+    </nav>`;
+  };
   const METHOD_L = { card: 'カード（Stripe）', invoice: '請求書（銀行振込）' };
   const billOf = (p) => (RS.billAddr ? RS.billAddr({ name: p.name, company: p.company, billsame: 'same' }) : { to: p.company || p.name, sub: p.company ? p.name : '', hon: '様', auto: true });
   const lb = ([t, c]) => `<span class="lb lb--${c}">${t}</span>`;
@@ -402,7 +422,9 @@
     let ev = evById(qs.get('ev')) ? qs.get('ev') : 'shigyo-ma';
     const st = { q: '', app: 'all', pay: qs.get('pay') || (qs.get('need') ? 'need' : 'all'), method: 'all', page: 1 };
     const PER = 15;
-    main.innerHTML = `${head('申込者・決済', `${M === 'card' ? '' : `<button class="btn" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成<small class="btn__tag">A案</small></button><button class="btn" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV<small class="btn__tag">B案</small></button>`}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
+    main.innerHTML = `${demoSwitch('applicants.html')}${head('申込者・決済', `${IM === 'create' ? `<button class="btn btn--pri" type="button" id="inv-bulk">${ico('copy')}請求書をまとめて作成</button>` : IM === 'csv' ? `<button class="btn btn--pri" type="button" id="inv-csv">${ico('dl')}会計ソフト用のCSV</button>` : ''}<button class="btn" type="button" id="csv">${ico('dl')}CSV出力</button><a class="btn" href="mail.html">${ico('mail')}メールを送る</a>`)}
+      ${IM === 'create' ? `<div class="how"><p class="how__t">請求書の作り方（A案：この管理画面で作る）</p><ul class="how__l"><li><b>まとめて作成</b>右上の「請求書をまとめて作成」で、請求書がまだの方の分を一度に作ります。</li><li><b>1人ずつ作成</b>一覧の「請求書を作成」、または各申込者の「詳細」から、1人分の<a href="invoice.html?id=${(P2.find((x) => x.method === 'invoice' && x.app === 'ok' && x.inv === 'none') || P2.find((x) => x.method === 'invoice') || P2[1]).id}">請求書の作成画面</a>を開いて、宛名を確認してから作ります。</li></ul></div>`
+      : IM === 'csv' ? '<div class="how"><p class="how__t">請求書の作り方（B案：会計ソフトで作る）</p><ul class="how__l"><li><b>CSVを出力</b>右上の「会計ソフト用のCSV」で、宛名・金額・申込番号などを出力します。</li><li><b>会計ソフトで作成・送付</b>CSVを御社の会計ソフト・請求書サービスに取り込み、そちらで請求書を作って送ります（この管理画面では請求書を作りません）。</li></ul></div>' : ''}
       <section class="card">
         <div class="tools">
           <div class="tools__f" style="flex-basis:32rem"><label for="ev">開催</label><select class="inp" id="ev">${EVENTS.map((e) => `<option value="${e.id}"${e.id === ev ? ' selected' : ''}>${esc(e.title)}（${whenText(e)}）</option>`).join('')}</select></div>
@@ -459,7 +481,7 @@
         <td data-l="申込">${lb(APP[p.app])}</td>
         <td data-l="決済">${lb(PAY[p.pay])}${paid() && M !== 'card' ? `<span class="t-sub">${p.method === 'invoice' ? `請求書：${INV[p.inv][0]}` : 'カード'}</span>` : ''}</td>
         <td class="num t-nw t-hide-sp">${fmtDT(p.at)}</td>
-        <td><div class="t-acts"><button class="btn btn--sm" type="button" data-open="${p.id}">詳細</button></div></td></tr>`).join('') : '<tr><td colspan="8" class="empty">条件に合うお申し込みはありません</td></tr>';
+        <td><div class="t-acts">${IM === 'create' && paid() && p.method === 'invoice' && p.app === 'ok' && p.inv === 'none' ? `<a class="btn btn--sm btn--pri" href="invoice.html?id=${p.id}">請求書を作成</a>` : ''}<button class="btn btn--sm" type="button" data-open="${p.id}">詳細</button></div></td></tr>`).join('') : '<tr><td colspan="8" class="empty">条件に合うお申し込みはありません</td></tr>';
       document.getElementById('pg-t').textContent = `${l.length}件中 ${l.length ? (st.page - 1) * PER + 1 : 0}〜${Math.min(st.page * PER, l.length)}件`;
       document.getElementById('prev').disabled = st.page <= 1; document.getElementById('next').disabled = st.page >= max;
     };
@@ -491,7 +513,7 @@
             <dt>送付先</dt><dd><span class="mask">${p.email}</span><small class="t-sub">お申し込みのメールアドレス</small></dd>
             <dt>請求番号</dt><dd class="num">${p.inv === 'none' ? '（作成時に付けます）' : `${p.invNo}<small class="t-sub">形式は調整中</small>`}</dd>
             <dt>金額</dt><dd>${e.fee > 0 ? `${e.fee.toLocaleString()}円` : 'XX,XXX円（金額は調整中）'}</dd></dl>
-          <p style="margin-top:1.2rem"><a class="btn btn--sm${p.inv === 'none' ? ' btn--pri' : ''}" href="invoice.html?id=${p.id}">${p.inv === 'none' ? '請求書を作成する' : '請求書を確認する'}</a></p>`; })() : ''}
+          ${IM === 'csv' ? '<p class="fld__help" style="margin-top:1.2rem">請求書は、会計ソフト用のCSVを取り込んだ会計ソフトで作成・送付します。</p>' : `<p style="margin-top:1.2rem"><a class="btn btn--sm${p.inv === 'none' ? ' btn--pri' : ''}" href="invoice.html?id=${p.id}">${p.inv === 'none' ? '請求書を作成する（1人分）' : '請求書を確認する'}</a></p>`}`; })() : ''}
           <h3 class="h3">お申し込みの内容</h3>
           <dl class="dl"><dt>開催</dt><dd>${esc(e.title)}</dd>
             ${e.kind === 'course' ? '<dt>申込内容</dt><dd>全5回まとめて</dd>' : ''}
@@ -566,7 +588,7 @@
             <tbody>${(todo.length ? todo : all).slice(0, 3).map(row).join('')}</tbody></table></div>
           <p class="fld__help" style="margin-top:1rem">宛名は、お申し込みの会社名・氏名から自動で入ります（別の宛名を入力した方は、その宛名）。列の並び・文字コードは、お使いのソフトの取り込み形式に合わせます（ソフト名は未定です）。</p>
           <p class="note">CSVには個人情報が含まれます。出力できる担当者は権限で限定し、出力の記録を残す想定です。</p>` });
-      if (ok) toast('会計ソフト用のCSVを出力しました');
+      if (ok) { const all2 = dlg.querySelectorAll('input[name="csv-r"]')[1]?.checked; (all2 ? all : todo).forEach((p) => { if (p.inv === 'none') p.inv = 'made'; }); sum(); draw(); toast('会計ソフト用のCSVを出力しました'); }
     });
     document.getElementById('prev').addEventListener('click', () => { st.page--; draw(); });
     document.getElementById('next').addEventListener('click', () => { st.page++; draw(); });
@@ -753,7 +775,8 @@
     let b = init();
     const no = p.invNo || `INV-2027-${p.id.slice(-4)}`;
     const af = (t) => `<span class="af" data-af>${t}</span>`;
-    main.innerHTML = `${head('請求書の作成', '', `<a href="applicants.html?ev=${p.ev}&open=${p.id}">申込者・決済</a> ／ ${esc(p.name)} ／ 請求書`)}
+    main.innerHTML = `${demoSwitch('invoice.html')}${head('請求書の作成', '', `<a href="applicants.html?ev=${p.ev}&open=${p.id}">申込者・決済</a> ／ ${esc(p.name)} ／ 請求書`)}
+      ${IM === 'csv' ? '<p class="note note--warn">いまは「会計ソフト用のCSV（B案）」で表示しています。B案では請求書を会計ソフトで作るため、この画面は使いません（A案の画面です）。</p>' : ''}
       ${M === 'card' ? '<p class="note note--warn">いまは「カード決済のみ（資料の案）」で表示しています。この画面は、請求書払い（検討案）にした場合に使います。</p>' : ''}
       <p class="note">請求書払い（ご要望をもとにした検討案）の画面です。宛名・品目・金額は、お申し込みの内容から自動で入ります。</p>
       <div class="grid inv-grid" style="margin-top:2.4rem">

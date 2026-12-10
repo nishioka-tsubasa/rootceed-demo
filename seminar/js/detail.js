@@ -23,7 +23,7 @@
   const rem = RS.remaining(s);
   const pic = RS.pic(s);
   const paid = RS.isPaid(s);
-  const keep = (qs.has('many') ? '&many' : '') + (qs.get('state') ? `&state=${qs.get('state')}` : '') + (qs.get('unit') ? `&unit=${qs.get('unit')}` : '');
+  const keep = (qs.has('many') ? '&many' : '') + (qs.has('states') ? '&states' : '') + (qs.get('state') ? `&state=${qs.get('state')}` : '') + (qs.get('unit') ? `&unit=${qs.get('unit')}` : '');
   const applyHref = `apply.html?id=${s.id}${keep}`;
   const T = (k) => (RS.isTbd(s, k) ? RS.TBD : '');
   const kindWord = RS.kindWord(s);
@@ -233,7 +233,7 @@
           <figure class="rc__img pic" style="--pos:${rpic.pos}"><img src="${rpic.src}" alt="" width="${rpic.w}" height="${rpic.h}" loading="lazy"></figure>
           <div>
             <p class="rc__meta"><span class="num">${r.dateApprox ? `${rp.m}月` : `${rp.m}.${rp.d}`}</span><span>${r.dateApprox ? '頃 開始' : `${rp.dow}曜日`}</span>${RS.statusTag(rs)}</p>
-            <h3 class="rc__t"><a href="detail.html?id=${r.id}${r.sample ? '&many' : ''}">${esc(r.title)}</a></h3>
+            <h3 class="rc__t"><a href="detail.html?id=${r.id}${RS.sampleQs(r)}">${esc(r.title)}</a></h3>
             <p class="cat">${RS.kindLabel(r)}・${RS.isPaid(r) ? '有料' : '無料'}</p>
             <p aria-hidden="true"><span class="more"><span>詳細を見る</span>${icon.arrow}</span></p>
           </div>

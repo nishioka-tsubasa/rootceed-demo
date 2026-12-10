@@ -359,3 +359,26 @@ dialog::backdrop { background: rgba(20, 28, 24, .45); }
   .tbl--mini td, .tbl--mini td.t-r { display: flex; justify-content: flex-start; gap: 1rem; padding: .2rem 0; border: 0; white-space: normal; text-align: left; }
   .tbl--mini td::before { content: attr(data-l); flex: 0 0 7.5em; color: var(--sub); font-weight: 400; }
 }
+
+/* ---------- デモの切り替え（確認用。実際の管理画面には表示しない） ---------- */
+.demo-sw { display: grid; gap: 1rem; margin-top: 2.4rem; padding: 1.4rem 1.8rem; border: 1px dashed #9aa1ad; border-radius: 8px; background: #eef0f3; }
+.demo-sw__k { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-size: 1.4rem; font-weight: 700; }
+.demo-sw__k b { padding: .1rem .8rem; border-radius: 3px; background: #1f2430; color: #fff; font-size: 1.2rem; }
+.demo-sw__k small { font-size: 1.2rem; font-weight: 500; color: #4b5260; }
+.demo-sw__row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .8rem; }
+.demo-sw__lb { align-self: center; min-width: 8rem; font-size: 1.2rem; font-weight: 700; color: #4b5260; }
+.demo-sw__b { display: grid; gap: .1rem; min-width: 16rem; padding: .8rem 1.4rem; border: 1px solid #c3c9d2; border-radius: 6px; background: #fff; color: #1f2430; text-decoration: none; font-size: 1.4rem; line-height: 1.5; }
+.demo-sw__b small { font-size: 1.1rem; color: #4b5260; }
+.demo-sw__b:hover { border-color: #1f2430; }
+.demo-sw__b.is-on { border-color: #1f2430; background: #1f2430; color: #fff; }
+.demo-sw__b.is-on small { color: #d5d9df; }
+.demo-sw__b--s { min-width: 0; align-content: center; font-size: 1.3rem; }
+@media (max-width: 599px) { .demo-sw__b { flex: 1 1 100%; } .demo-sw__lb { min-width: 0; flex-basis: 100%; } }
+
+/* 請求書の作り方の案内（申込者・決済） */
+.how { margin-bottom: 2.4rem; padding: 1.4rem 1.8rem; border-radius: 8px; background: var(--info-soft); color: #1e3b69; font-size: 1.3rem; line-height: 1.8; }
+.how__t { font-weight: 700; }
+.how__l { display: grid; gap: .4rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.how__l b { display: inline-block; min-width: 9em; margin-right: 1rem; }
+.how__l a { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 599px) { .how__l b { display: block; } }

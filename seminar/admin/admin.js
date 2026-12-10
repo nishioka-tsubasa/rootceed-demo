@@ -125,13 +125,13 @@
     ['invpage', '請求書の作成画面', 'A案', `invoice.html?id=${M === 'card' ? 'RC-2022' : firstInv}&method=${PM}&inv=create`],
   ];
   const subCur = page === 'applicants' ? (M === 'card' ? 'card' : IM) : page === 'invoice' ? 'invpage' : '';
-  const subNav = () => `<ul class="side__sub" aria-label="申込者・決済のパターン">${SUB.map(([k, t, tag, h]) => `<li><a href="${h}"${k === subCur ? ' aria-current="page"' : ''}><span>${t}</span><small class="side__tag">${tag}</small></a></li>`).join('')}</ul>`;
+  const subNav = () => `<ul class="side__sub" aria-label="申込者・決済のパターン">${SUB.map(([k, t, tag, h]) => `<li><a href="${h}"${k === subCur ? ' aria-current="page"' : ''}><span>${t}</span></a></li>`).join('')}</ul>`;
   document.body.insertAdjacentHTML('afterbegin', `
     <a class="skip" href="#main">本文へ移動</a>
     <div class="ad">
       <aside class="side" id="side" aria-label="管理メニュー">
         <div class="side__logo"><b>ROOTCEED</b><span>${esc(RS.SEC)} 管理</span></div>
-        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur && !(k === 'applicants' && subCur) ? ' aria-current="page"' : ''}${k === cur ? ' class="is-open"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a>${k === 'applicants' ? subNav() : ''}</li>`).join('')}</ul>
+        <nav><ul>${NAV.map(([k, t, h, ic, n]) => `<li><a href="${h}"${k === cur && !(k === 'applicants' && subCur) ? ' aria-current="page"' : ''}${k === cur ? ' class="is-open"' : ''}>${ico(ic)}<span>${esc(t)}</span>${n ? `<span class="cnt" aria-label="対応が必要なお申し込み${n}件">${n}</span>` : ''}</a>${k === 'applicants' && cur === 'applicants' ? subNav() : ''}</li>`).join('')}</ul>
           <p class="side__g">公開ページ</p>
           <ul><li><a href="../list.html" target="_blank" rel="noopener">${ico('ext')}<span>公開側の一覧を開く</span></a></li></ul>
         </nav>

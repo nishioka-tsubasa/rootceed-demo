@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ルートシード株式会社｜経営コンサルティング・事業承継・M&amp;A支援</title>
+<link rel="icon" href="data:,">
+<script>
+(function(){var d=document.documentElement,q=location.search;d.classList.add('js');
+['nonotice','notel','after'].forEach(function(k){if(new RegExp('[?&]'+k+'\\b').test(q))d.classList.add(k)});
+var rm=/[?&]rm\b/.test(q)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm){d.classList.add('rm');return}
+var seen=false;try{seen=sessionStorage.getItem('rc-seen')==='1';sessionStorage.setItem('rc-seen','1')}catch(e){}
+if(/[?&]intro\b/.test(q))seen=false;
+d.classList.add(seen?'ready':'intro');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Murecho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="c.css?v=54">
+</head>
+<body>
+
+<!-- 撮影予定の写真枠に入れる、構図の線画 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="g-dialogue" viewBox="0 0 200 150">
+      <circle cx="64" cy="46" r="17"/><path d="M30 122c0-34 12-52 34-52s34 18 34 52"/>
+      <circle cx="146" cy="56" r="21"/><path d="M106 150c0-42 14-64 40-64s40 22 40 64"/>
+      <path d="M14 122h92"/><path d="M52 112h30l4 10H48z"/>
+    </symbol>
+    <!-- 最初の画面の大きい円：撮影後の構図（左奥に代表者、右手前に相談者、手前に机） -->
+    <symbol id="g-portrait" viewBox="0 0 200 150">
+      <circle cx="100" cy="48" r="26"/><path d="M48 150c0-46 18-70 52-70s52 24 52 70"/>
+    </symbol>
+    <symbol id="g-desk" viewBox="0 0 200 150">
+      <circle cx="62" cy="44" r="17"/><path d="M28 118c0-32 12-50 34-50s34 18 34 50"/>
+      <path d="M92 118l8-30h38l8 30z"/><path d="M14 118h136"/>
+      <circle cx="160" cy="70" r="20"/><path d="M122 150c0-36 14-56 38-56s38 20 38 56"/>
+    </symbol>
+    <symbol id="g-hands" viewBox="0 0 200 150">
+      <path d="M62 60l82 8-8 74-82-8z"/><path d="M76 82l48 5M74 96l48 5M72 110l30 3"/>
+      <path d="M0 34l52 26c8 4 14 10 20 18M0 62l40 20"/>
+      <path d="M200 30l-44 30c-6 4-8 10-8 16M200 60l-34 24"/><path d="M150 72l-12 26"/>
+    </symbol>
+    <symbol id="g-docs" viewBox="0 0 200 150">
+      <circle cx="92" cy="40" r="19"/><path d="M52 112c0-34 14-52 40-52s40 18 40 52"/>
+      <path d="M14 112h172"/><path d="M70 122h62v12H70zM76 134h50"/>
+      <path d="M152 150c0-26 10-42 30-44"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hd">
+  <a class="logo" href="#top" aria-label="ROOTCEED ルートシード株式会社">
+    <span class="logo__en" aria-hidden="true">ROOTCEED</span>
+    <span class="logo__jp">ルートシード株式会社</span>
+  </a>
+  <nav class="hd__nav" id="nav" aria-label="メインメニュー">
+    <ul>
+      <li><a href="#service">事業紹介</a></li>
+      <li><a href="#about">私たちについて</a></li>
+      <li><a href="#office">行政書士事務所</a></li>
+      <li><a href="#works">実績・事例</a></li>
+      <li><a href="#seminar">セミナー・勉強会</a></li>
+      <li><a href="#news">お知らせ・コラム</a></li>
+    </ul>
+    <a class="btn btn--ink hd__cta" href="#contact"><span>経営のご相談</span><i class="btn__o"></i></a>
+  </nav>
+  <a class="hd__ask" href="#contact">ご相談</a>
+  <button class="hd__menu" type="button" aria-controls="nav" aria-expanded="false"><span class="hd__menu-t">メニュー</span><i></i></button>
+</header>
+
+<main id="top">
+
+  <section class="fv">
+    <div class="fv__txt">
+      <h1 class="fv__h"><span class="ln"><span>経営を支え、</span></span><span class="ln"><span>事業を次の世代へ。</span></span></h1>
+      <p class="fv__lead"><span class="ph">ルートシードは、経営コンサルティングを中心に、</span><span class="ph">事業承継・M&amp;Aの支援に力を入れています。</span></p>
+      <div class="fv__btns">
+        <a class="btn btn--ink" href="#contact"><span>経営のご相談</span><i class="btn__o"></i></a>
+        <ul class="fv__sv" aria-label="事業紹介">
+          <li><a class="lk" href="#consulting">経営コンサルティング</a></li>
+          <li><a class="lk" href="#succession">事業承継・M&amp;A支援</a></li>
+          <li><a class="lk" href="#agri">農業支援・地域活性化</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- セミナー・イベント告知：開催予定がないときは、この a 要素ごと出力しない -->
+    <a class="fv__news" href="#seminar" data-notice>
+      <span class="fv__news-r">
+        <span class="fv__news-k">セミナー・イベント</span>
+        <time datetime="2027-04-14">2027.04.14</time>
+        <span class="fv__news-t">M&amp;Aオープニングセミナー（仮称）</span>
+      </span>
+      <span class="fv__news-r fv__news-r--m">
+        <span>対象：経営者の方</span>
+        <span class="fv__news-s">無料</span>
+        <span class="fv__news-l">開催予定を見る</span>
+      </span>
+    </a>
+
+    <div class="fv__os">
+      <div class="o o--1" data-dock="2" data-zoom="2" data-zo="24% 20%"><div class="o__in"><img src="assets/image/fv-consult.jpg" alt="" width="1254" height="1254"><p class="o__tag">撮影イメージ</p></div></div>
+      <div class="o o--2" data-dock="1" data-zoom="1.7" data-zo="42% 30%"><div class="o__in"><img src="assets/real/W01-lecture.jpg" alt="かがわ農業MBA塾での講義の様子" width="660" height="660"><b class="o__lens"></b></div></div>
+      <p class="fv__cap"><time datetime="2019-08">2019.08</time>かがわ農業MBA塾</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wm" aria-hidden="true"><span class="wm__p">R<b class="wm__o"><i class="wm__a"><span class="wm__s" data-slot="1"><img src="assets/real/W01-lecture.jpg" alt="" loading="lazy" style="transform:scale(1.7);transform-origin:42% 30%"></span></i>O</b><b class="wm__o"><i class="wm__a"><span class="wm__s" data-slot="2"><img src="assets/image/fv-consult.jpg" alt="" loading="lazy" style="transform:scale(2);transform-origin:24% 20%"></span></i>O</b>T</span><span class="wm__p">CEED</span></div>
+    <dl class="nm">
+      <div class="nm__i nm__i--root"><dt>root</dt><dd>根・本質</dd></div>
+      <div class="nm__i"><dt>proceed</dt><dd>前進</dd></div>
+      <div class="nm__i"><dt>succeed</dt><dd>成功・継承</dd></div>
+    </dl>
+
+    <div class="st">
+      <figure class="rp" data-rv>
+        <div class="rp__ph"><div class="fr fr--w" data-k="rep"><svg class="fr__g" viewBox="0 0 200 150" aria-hidden="true"><use href="#g-portrait"/></svg><p class="fr__c"><b>撮影予定</b></p></div></div>
+        <!--wait:rep 氏名・肩書きの受領後、この行を <figcaption class="rp__n"><span>肩書き</span><b>氏名</b></figcaption> に置き換える-->
+      </figure>
+      <div class="st__tx">
+        <h2 class="st__h" data-rv>
+          <span class="ln"><span>事業の本質を追求し、</span></span>
+          <span class="ln"><span>お客さまとともに前進し、</span></span>
+          <span class="ln"><span>ビジネスの成功と継承を目指す。</span></span>
+        </h2>
+        <div class="st__b" data-rv>
+          <p>ROOTCEEDという社名は、root、proceed、succeedの3つの言葉からつくりました。経営者のお話を伺い、会社の状況を確認したうえで、今後の方針を検討します。</p>
+          <div class="st__lk">
+            <a class="btn btn--line" href="#"><span>代表者紹介を見る</span><i class="btn__o"></i></a>
+            <a class="lk" href="#">私たちについて</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sv" id="service">
+    <div class="sv__hd">
+      <h2 class="sv__h" data-rv><span class="ln"><span>事業紹介</span></span></h2>
+      <p class="sv__lead">経営コンサルティングを中心に、<br>事業承継・M&amp;A支援と農業支援・地域活性化を行っています。</p>
+    </div>
+
+    <div class="cs" id="consulting">
+      <div class="cs__ph"><div class="fr" data-k="cs"><svg class="fr__g" viewBox="0 0 200 150" aria-hidden="true"><use href="#g-desk"/></svg><p class="fr__c"><b>撮影予定</b></p></div></div>
+      <div class="cs__top" data-rv>
+        <h3 class="cs__h">経営コンサルティング</h3>
+        <div class="cs__b">
+          <p class="cs__t">経営状況や課題を整理し、今後の経営方針や課題解決に向けた取り組みを支援します。</p>
+          <a class="btn btn--ink" href="#"><span>経営コンサルティングについて</span><i class="btn__o"></i></a>
+        </div>
+        <div class="cs__ex">
+          <p class="cs__ex-k">ご相談の例</p>
+          <ul>
+            <li>売上は伸びているのに、利益が残らない。</li>
+            <li>設備投資を今するべきか、迷っている。</li>
+            <li>後継者が決まっていない。何から始めればいいか。</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="cs__sub">支援分野</p>
+
+      <article class="sc" id="succession">
+        <div class="sc__ph" data-rv><div class="sc__im"><div class="fr fr--w" data-k="sc"><svg class="fr__g" viewBox="0 0 200 150" aria-hidden="true"><use href="#g-hands"/></svg><p class="fr__c"><b>撮影予定</b></p></div></div></div>
+        <div class="sc__tx">
+          <h3 class="sc__n">事業承継・M&amp;A支援</h3>
+          <p class="sc__h" data-rv><span class="ln"><span>誰に、いつ、</span></span><span class="ln"><span>どう引き継ぐか。</span></span></p>
+          <p class="sc__t">経営者の意向や会社の状況に合わせ、事業承継の方法や時期の検討から準備まで支援します。</p>
+          <ul class="sc__ls">
+            <li>親族内承継</li>
+            <li>従業員承継</li>
+            <li>第三者承継<span>M&amp;A</span></li>
+          </ul>
+          <a class="btn btn--red" href="#"><span>事業承継・M&amp;A支援について</span><i class="btn__o"></i></a>
+        </div>
+      </article>
+
+      <article class="ag" id="agri">
+        <div class="ag__hd">
+          <h3 class="ag__n">農業支援・地域活性化</h3>
+          <p class="ag__h" data-rv><span class="ln"><span>農業を、</span></span><span class="ln"><span>経営の面から支える。</span></span></p>
+        </div>
+        <figure class="ag__fg" data-rv>
+          <div class="ag__ph"><img src="assets/real/W02-lecture.jpg" alt="しまねアグリビジネス実践スクールでの講義の様子" loading="lazy" width="1280" height="853"></div>
+          <figcaption class="cap"><time datetime="2018-08">2018.08</time>しまねアグリビジネス実践スクールでの講義</figcaption>
+        </figure>
+        <div class="ag__tx">
+          <p class="ag__t"><span class="ph">農業経営者のご相談に応じるほか、</span><span class="ph">自治体から委託を受け、</span><span class="ph">農業経営について学ぶ講座を</span><span class="ph">企画・運営してきました。</span></p>
+          <div class="ag__lk">
+            <a class="lk" href="#works">農業支援の実績を見る</a>
+            <a class="ag__sub" href="#">農業支援・地域活性化について</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="of" id="office" data-rv>
+      <div class="of__ph"><div class="fr" data-k="of"><svg class="fr__g" viewBox="0 0 200 150" aria-hidden="true"><use href="#g-docs"/></svg><p class="fr__c"><b>撮影予定</b></p></div></div>
+      <div class="of__hd">
+        <h3 class="of__h">ルートシード<wbr>行政書士事務所</h3>
+        <p class="of__n">ルートシード株式会社とは別の組織です。</p>
+      </div>
+      <div class="of__b">
+        <p class="of__t">事業承継・M&amp;Aに関するご相談では、ルートシード行政書士事務所とも連携し、ご相談内容に応じた支援を行います。</p>
+        <a class="lk" href="#">ルートシード行政書士事務所について</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="wk" id="works">
+    <div class="sec-hd">
+      <h2 class="sv__h" data-rv><span class="ln"><span>実績・事例</span></span></h2>
+      <p class="sv__lead">農業分野の実績として、<br>農業経営について学ぶ講座を2件ご紹介します。</p>
+    </div>
+    <div class="wk__ls">
+      <article class="wk__i" data-rv>
+        <div class="wk__ph"><img src="assets/real/W01.jpg" alt="かがわ農業MBA塾の講義の様子" loading="lazy" width="1800" height="1350" style="object-position:50% 6%"></div>
+        <p class="wk__c">農業・地域活性化</p>
+        <h3 class="wk__t">かがわ農業MBA塾</h3>
+        <dl class="wk__dl">
+          <div><dt>実施時期</dt><dd>2019年8月</dd></div>
+          <!--wait:tbdk 場所・支援内容は、確認が取れたら行（div > dt + dd）を足す-->
+        </dl>
+        <a class="lk" href="#">事例の詳細を見る</a>
+      </article>
+      <article class="wk__i" data-rv>
+        <div class="wk__ph"><img src="assets/real/W03.jpg" alt="しまねアグリビジネス実践スクールの講義の様子" loading="lazy" width="1800" height="1196" style="object-position:50% 30%"></div>
+        <p class="wk__c">農業・地域活性化</p>
+        <h3 class="wk__t">しまねアグリビジネス<wbr>実践スクール</h3>
+        <dl class="wk__dl">
+          <div><dt>実施時期</dt><dd>2016年8月、2018年8月<small>写真は2016年8月</small></dd></div>
+          <div><dt>場所</dt><dd>島根県立農林大学校</dd></div>
+          <!--wait:tbds 支援内容は、確認が取れたら行（div > dt + dd）を足す-->
+        </dl>
+        <a class="lk" href="#">事例の詳細を見る</a>
+      </article>
+    </div>
+    <div class="wk__ft"><a class="btn btn--w wk__btn" href="#"><span>実績・事例一覧を見る</span><i class="btn__o"></i></a></div>
+  </section>
+
+  <section class="sm" id="seminar">
+    <div class="sec-hd">
+      <h2 class="sv__h" data-rv><span class="ln"><span>セミナー・勉強会</span></span></h2>
+      <p class="sv__lead">事業承継・M&amp;Aや経営に関する<br>セミナー・勉強会を開催しています。</p>
+    </div>
+    <ul class="sm__ls">
+      <li><a class="sm__i" href="#">
+        <span class="sm__d"><small>2027</small><time datetime="2027-04-14">04.14</time><em>水</em></span>
+        <span class="sm__b">
+          <span class="sm__t">M&amp;Aオープニングセミナー<small>（仮称）</small></span>
+          <span class="sm__m"><span><b>対象</b>経営者の方</span><span><b>参加費</b>無料</span><span><b>受付状況</b>受付開始前</span></span>
+        </span>
+        <span class="sm__l">開催予定を見る<i class="btn__o"></i></span>
+      </a></li>
+      <li><a class="sm__i" href="#">
+        <span class="sm__d"><small>2027</small><time datetime="2027-06">06</time><em>頃開始・全5回</em></span>
+        <span class="sm__b">
+          <span class="sm__t">士業向けM&amp;A勉強会<small>（仮称）</small></span>
+          <span class="sm__m"><span><b>対象</b>士業の方</span><span><b>参加費</b>有料</span><span><b>受付状況</b>受付開始前</span></span>
+        </span>
+        <span class="sm__l">開催予定を見る<i class="btn__o"></i></span>
+      </a></li>
+    </ul>
+    <!-- 開催報告：開催後、写真・映像と報告記事ができてから出力する。報告がない間は出力しない -->
+    <div class="sm__rp" hidden>
+      <div class="sm__rp-b">
+        <p class="sm__rp-k">開催報告</p>
+        <p class="sm__rp-t"><time datetime="2027-04-14">2027.04.14</time>M&amp;Aオープニングセミナー（仮称）</p>
+        <a class="lk" href="#">開催報告を読む</a>
+      </div>
+      <div class="sm__rp-f"><div class="fr fr--w" data-k="rp1"><p class="fr__c"><b>開催後</b>当日の写真</p></div></div>
+      <div class="sm__rp-f"><div class="fr fr--w" data-k="rp2"><p class="fr__c"><b>開催後</b>当日の写真・映像</p></div></div>
+    </div>
+    <div class="sm__ft"><a class="lk" href="#">セミナー・勉強会一覧</a></div>
+
+    <div class="nw" id="news">
+      <div class="nw__hd">
+        <h2 class="nw__h">お知らせ・コラム</h2>
+        <a class="lk" href="#">お知らせ・コラム一覧</a>
+      </div>
+      <ul class="nw__ls">
+        <li><a href="#"><time datetime="2027-04-01">2027.04.01</time><b>お知らせ</b><span>Webサイトをリニューアルしました</span></a></li>
+        <li><a href="#"><time datetime="2027-03-15">2027.03.15</time><b>コラム</b><span>事業承継を考えはじめる時期について</span></a></li>
+        <li><a href="#"><time datetime="2027-02-15">2027.02.15</time><b>お知らせ</b><span>M&amp;Aオープニングセミナー（仮称）の開催予定を掲載しました</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ct" id="contact">
+    <div class="ct__hd">
+      <h2 class="ct__h" data-rv><span class="ln"><span>ご相談・お問い合わせ</span></span></h2>
+      <p class="ct__t">経営、事業承継・M&amp;Aに関するご相談を承ります。<br>内容が整理できていない段階でもお問い合わせいただけます。</p>
+    </div>
+    <a class="ct__btn" href="#">
+      <span class="ct__btn-k">ルートシード株式会社</span>
+      <span class="ct__btn-t">経営のご相談</span>
+      <i class="btn__o"></i>
+    </a>
+    <div class="ct__sub">
+      <!--wait:tel 電話番号と受付時間の確定後、ここに電話の欄（div.ct__c[data-tel]：見出し「お電話でのご相談」、番号 p.ct__num、受付時間 p.ct__m）を戻す-->
+      <div class="ct__c ct__c--of">
+        <p class="ct__k">行政書士事務所へのご相談</p>
+        <a class="lk" href="#">ルートシード行政書士事務所の窓口へ</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft__top">
+    <a class="logo" href="#top" aria-label="ROOTCEED ルートシード株式会社">
+      <span class="logo__en" aria-hidden="true">ROOTCEED</span>
+      <span class="logo__jp">ルートシード株式会社</span>
+    </a>
+    <nav class="ft__nav" aria-label="フッターメニュー">
+      <ul>
+        <li><a href="#consulting">経営コンサルティング</a>
+          <ul>
+            <li><a href="#succession">事業承継・M&amp;A支援</a></li>
+            <li><a href="#agri">農業支援・地域活性化</a></li>
+          </ul>
+        </li>
+        <li class="ft__o"><a href="#office">ルートシード行政書士事務所</a></li>
+      </ul>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#about">代表者紹介</a></li>
+        <li><a href="#works">実績・事例</a></li>
+        <li><a href="#seminar">セミナー・勉強会</a></li>
+        <li><a href="#news">お知らせ・コラム</a></li>
+      </ul>
+      <ul>
+        <li><a href="#">会社概要</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="ft__c">&copy; ルートシード株式会社</p>
+</footer>
+
+<script src="c.js?v=43"></script>
+</body>
+</html>

@@ -177,7 +177,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .sc__im{position:relative; aspect-ratio:3 / 2; overflow:hidden; background:var(--bg)}
 .sc__tx{grid-column:8 / 13; padding-left:clamp(4px,1.6vw,24px)}
 .sc__n{font-size:clamp(15px,1.3vw,18px); font-weight:800; line-height:1.4; letter-spacing:.04em; color:var(--red)}
-.sc__h{margin-top:10px; font-size:clamp(28px,2.9vw,46px); font-weight:800; line-height:1.3; letter-spacing:.01em; white-space:nowrap}
+.sc__h{margin-top:10px; font-size:clamp(25px,2.6vw,42px); font-weight:800; line-height:1.3; letter-spacing:.01em; white-space:nowrap}
 .sc__t{margin-top:clamp(16px,1.8vw,24px); font-size:16.5px; line-height:2.05}
 .sc__ls{margin-top:clamp(18px,2vw,26px)}
 .sc__ls li{position:relative; display:flex; align-items:baseline; gap:14px; padding:12px 0 12px 22px; border-top:1px solid var(--line); font-size:clamp(15px,1.2vw,17px); font-weight:700; line-height:1.5; letter-spacing:.03em}
@@ -419,7 +419,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
   .sc{--rd:22vw; margin-top:26px}
   .sc__ph{margin:0 calc(var(--pad)*-1)}
   .sc__ph::before{left:calc(var(--pad) - 8px)}
-  .sc__h{font-size:clamp(25px,8vw,46px)}
+  .sc__h{font-size:clamp(21px,7vw,46px)}
   .sc__t{font-size:16px}
   .sc .btn{height:52px; padding:0 8px 0 20px; font-size:14.5px}
   .ag{margin-top:64px; padding-top:30px}
@@ -491,3 +491,6 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .fv__lead{font-size:clamp(16px,1.24vw,18px)}
 .fv__lead b{display:block; margin-bottom:.3em; font-size:1.18em; font-weight:800; line-height:1.7}
 @media (max-width:767px){.fv__lead{font-size:16px} .fv__lead b{font-size:17px}}
+
+/* 説明文の最後の1〜2文字だけが次の行に落ちないようにする */
+.mr__ls p,.ag__t,.sc__t,.of__t,.ct__t,.about p{word-break:auto-phrase; text-wrap:pretty}

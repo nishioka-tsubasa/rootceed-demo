@@ -1,11 +1,12 @@
-/* ROOTCEED A案 v20
+/* ROOTCEED A案 v22
    色は提案書（A案の配色）の値。墨 #23211E／生成り #F6F4EF／金茶 #7D6A2B／薄墨 #CFC9BC */
 :root{
   --sumi:#23211E; --kinari:#F6F4EF; --kincha:#7D6A2B; --usuzumi:#CFC9BC; --white:#fff;
   --sub:#5E5A54; /* 補助の文字（墨を薄めた色） */
   --mincho:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
-  --gothic:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
-  --en:"EB Garamond","Times New Roman",serif;
+  --gothic:var(--mincho); /* 書体は明朝1種類。旧い指定も明朝になる */
+  --en:var(--mincho);
+  --logo:"EB Garamond","Times New Roman",serif; /* ロゴと Root・Proceed・Succeed だけ */
   --gutter:24px; --wrap:min(100vw - var(--gutter)*2, 1280px); --gap:20px; --head:64px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -15,7 +16,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--kinari);color:var(--sumi);font-family:var(--gothic);font-size:16px;line-height:2;letter-spacing:.04em;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
+body{margin:0;background:var(--kinari);color:var(--sumi);font-family:var(--mincho);font-weight:500;font-size:17px;line-height:1.95;letter-spacing:.04em;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none} fieldset{border:0;min-width:0}
 img{display:block;max-width:100%;height:auto}
@@ -58,7 +59,7 @@ html[data-seminar="none"] .sem-only{display:none!important}
 .header{position:sticky;top:0;z-index:50;height:var(--head);background:color-mix(in srgb,var(--kinari) 92%,transparent);backdrop-filter:blur(10px)}
 .header__in{height:100%;display:flex;align-items:center;gap:16px}
 .logo{display:flex;align-items:baseline;gap:14px;margin-right:auto}
-.logo__en{font-family:var(--en);font-size:22px;letter-spacing:.14em;line-height:1}
+.logo__en{font-family:var(--logo);font-size:22px;letter-spacing:.14em;line-height:1}
 .logo__ja{font-size:14px;font-weight:500;display:none}
 .header__contact{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--sumi);color:#fff;border:1px solid var(--sumi);font-size:14px;font-weight:500;letter-spacing:.1em;transition:background .3s,color .3s}
 .header__contact:hover{background:transparent;color:var(--sumi)}

@@ -18,7 +18,7 @@ d.classList.add(seen?'ready':'intro');})();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Murecho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="c.css?v=55">
+<link rel="stylesheet" href="c.css?v=56">
 </head>
 <body>
 
@@ -58,14 +58,26 @@ d.classList.add(seen?'ready':'intro');})();
   </a>
   <nav class="hd__nav" id="nav" aria-label="メインメニュー">
     <ul>
-      <li><a href="#service">事業紹介</a></li>
-      <li><a href="#about">私たちについて</a></li>
+      <li class="has-sub"><a href="#service">事業紹介</a>
+        <ul class="sub">
+          <li><a href="#consulting">経営コンサルティング</a></li>
+          <li><a href="#succession">事業承継・M&amp;A支援</a></li>
+          <li><a href="#agri">農業支援・地域活性化</a></li>
+        </ul>
+      </li>
       <li><a href="#office">行政書士事務所</a></li>
+      <li class="has-sub"><a href="#about">私たちについて</a>
+        <ul class="sub">
+          <li><a href="#about">代表者紹介</a></li>
+          <li><a href="#">会社概要</a></li>
+        </ul>
+      </li>
       <li><a href="#works">実績・事例</a></li>
       <li><a href="#seminar">セミナー・勉強会</a></li>
       <li><a href="#news">お知らせ・コラム</a></li>
     </ul>
     <a class="btn btn--ink hd__cta" href="#contact"><span>経営のご相談</span><i class="btn__o"></i></a>
+    <a class="hd__pp" href="#">プライバシーポリシー</a>
   </nav>
   <a class="hd__ask" href="#contact">ご相談</a>
   <button class="hd__menu" type="button" aria-controls="nav" aria-expanded="false"><span class="hd__menu-t">メニュー</span><i></i></button>
@@ -319,8 +331,9 @@ d.classList.add(seen?'ready':'intro');})();
     </a>
     <nav class="ft__nav" aria-label="フッターメニュー">
       <ul>
-        <li><a href="#consulting">経営コンサルティング</a>
+        <li><a href="#service">事業紹介</a>
           <ul>
+            <li><a href="#consulting">経営コンサルティング</a></li>
             <li><a href="#succession">事業承継・M&amp;A支援</a></li>
             <li><a href="#agri">農業支援・地域活性化</a></li>
           </ul>
@@ -328,14 +341,17 @@ d.classList.add(seen?'ready':'intro');})();
         <li class="ft__o"><a href="#office">ルートシード行政書士事務所</a></li>
       </ul>
       <ul>
-        <li><a href="#about">私たちについて</a></li>
-        <li><a href="#about">代表者紹介</a></li>
+        <li><a href="#about">私たちについて</a>
+          <ul>
+            <li><a href="#about">代表者紹介</a></li>
+            <li><a href="#">会社概要</a></li>
+          </ul>
+        </li>
         <li><a href="#works">実績・事例</a></li>
         <li><a href="#seminar">セミナー・勉強会</a></li>
         <li><a href="#news">お知らせ・コラム</a></li>
       </ul>
       <ul>
-        <li><a href="#">会社概要</a></li>
         <li><a href="#contact">お問い合わせ</a></li>
         <li><a href="#">プライバシーポリシー</a></li>
       </ul>

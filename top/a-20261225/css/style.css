@@ -62,31 +62,50 @@ html[data-seminar="none"] .sem-only{display:none!important}
 .logo__ja{font-size:14px;font-weight:500;display:none}
 .header__contact{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:var(--sumi);color:#fff;border:1px solid var(--sumi);font-size:14px;font-weight:500;letter-spacing:.1em;transition:background .3s,color .3s}
 .header__contact:hover{background:transparent;color:var(--sumi)}
-.burger{width:40px;height:40px;border:1px solid var(--sumi);background:none;position:relative;cursor:pointer;flex:none}
-.burger::before,.burger::after{content:"";position:absolute;left:11px;right:11px;height:1px;background:var(--sumi);transition:transform .3s,top .3s}
+.burger{display:inline-flex;align-items:center;height:40px;padding:0 12px 0 40px;border:1px solid var(--sumi);background:none;color:var(--sumi);font-size:14px;font-weight:500;letter-spacing:.08em;line-height:1;white-space:nowrap;position:relative;cursor:pointer;flex:none}
+.burger::before,.burger::after{content:"";position:absolute;left:12px;width:18px;height:1px;background:var(--sumi);transition:transform .3s,top .3s}
 .burger::before{top:15px}.burger::after{top:23px}
 .burger[aria-expanded="true"]::before{top:19px;transform:rotate(45deg)}.burger[aria-expanded="true"]::after{top:19px;transform:rotate(-45deg)}
-.gnav{position:fixed;inset:var(--head) 0 0 0;background:var(--kinari);padding:24px var(--gutter) 56px;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.burger:focus-visible{outline:2px solid var(--kincha);outline-offset:2px}
+/* 開いたメニュー（1099px以下）。ヘッダーの下から、画面下のメニューの上までを使う */
+.gnav{position:fixed;top:var(--head);left:0;right:0;height:calc(100vh - var(--head) - 56px - env(safe-area-inset-bottom,0px));height:calc(100dvh - var(--head) - 56px - env(safe-area-inset-bottom,0px));background:var(--kinari);padding:8px var(--gutter) 40px;overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
 .gnav.is-open{visibility:visible;opacity:1}
-.gnav__list>li{border-bottom:1px solid var(--usuzumi);padding:16px 0}
-.gnav__list>li>a{font-family:var(--mincho);font-weight:600;font-size:20px}
-.gnav__sub{margin-top:6px;display:grid;gap:2px}.gnav__sub a{font-size:14px;color:var(--sub);padding:4px 0;display:block}
+.gnav__list{max-width:560px;margin-inline:auto}
+.gnav__list>li{border-bottom:1px solid var(--usuzumi);padding:7px 0}
+.gnav__list>li>a{display:block;padding:8px 0;font-family:var(--mincho);font-weight:600;font-size:20px;line-height:1.5}
+.gnav__sub{margin:0 0 4px}
+.gnav__sub a{position:relative;display:block;padding:8px 0 8px 24px;font-size:15px;line-height:1.6;color:var(--sumi)}
+.gnav__sub a::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--kincha)}
+.gnav__list>li.gnav__pp{border-bottom:0}
+.gnav__list>li.gnav__pp>a{font-family:var(--gothic);font-weight:500;font-size:14px;color:var(--sub)}
 .is-menu-open body{overflow:hidden}
-@media (max-width:374px){.header__contact{display:none}}
+@media (max-width:599px){.header__contact{display:none}}
 @media (min-width:1100px){
   .logo__en{font-size:27px}
+  .header__contact{height:48px;padding:0 24px;font-size:14px;margin-left:16px}
+  /* 1100〜1279px：画面下のメニューが無いので、開いたメニューは画面の下端まで使う */
+  .gnav{height:calc(100vh - var(--head));height:calc(100dvh - var(--head))}
+  .burger{height:48px}
+  .burger::before{top:19px}.burger::after{top:27px}
+  .burger[aria-expanded="true"]::before,.burger[aria-expanded="true"]::after{top:23px}
+}
+/* 上に並べるメニューは1280px以上。それより狭い画面は「メニュー」ボタンから開く */
+@media (min-width:1280px){
   .burger,.gnav__sp{display:none}
-  .gnav{position:static;visibility:visible;opacity:1;padding:0;overflow:visible;background:none}
-  .gnav__list{display:flex;gap:30px}
+  .gnav{position:static;height:auto;visibility:visible;opacity:1;padding:0;overflow:visible;background:none}
+  .gnav__list{display:flex;gap:clamp(20px,2.2vw,30px);max-width:none;margin:0}
   .gnav__list>li{border:0;padding:0;position:relative}
-  .gnav__list>li>a{font-family:var(--gothic);font-weight:500;font-size:14px;display:block;padding:12px 0;position:relative}
+  .gnav__list>li>a{font-family:var(--gothic);font-weight:500;font-size:14px;line-height:inherit;display:block;padding:12px 0;position:relative;white-space:nowrap}
+  .gnav__list>li.has-sub>a{padding-right:14px}
+  .gnav__list>li.has-sub>a::before{content:"";position:absolute;right:1px;top:50%;width:5px;height:5px;margin-top:-5px;border-right:1px solid var(--sumi);border-bottom:1px solid var(--sumi);transform:rotate(45deg)}
   .gnav__list>li>a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--sumi);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
   .gnav__list>li:hover>a::after,.gnav__list>li:focus-within>a::after{transform:scaleX(1)}
   .gnav__sub{position:absolute;left:-20px;top:100%;margin:0;min-width:240px;background:var(--white);padding:12px 20px;border:1px solid var(--usuzumi);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .gnav__list>li:hover .gnav__sub,.gnav__list>li:focus-within .gnav__sub{visibility:visible;opacity:1}
-  .gnav__sub a{color:var(--sumi);padding:6px 0}.gnav__sub a:hover{color:var(--kincha)}
-  .header__contact{height:48px;padding:0 24px;font-size:14px;margin-left:16px}
+  .gnav__sub a{color:var(--sumi);padding:6px 0;font-size:14px;line-height:inherit}.gnav__sub a::before{display:none}.gnav__sub a:hover{color:var(--kincha)}
 }
+/* 上にメニューを並べる幅では、メニューの幅を確保するため、社名を2段に組む */
+@media (min-width:1280px){.header .logo{flex-direction:column;align-items:flex-start;gap:7px}.header .logo__ja{font-size:12px;line-height:1}}
 @media (min-width:1280px){.logo__ja{display:block}}
 
 
@@ -718,10 +737,9 @@ legend{font-size:14px;font-weight:700;padding:0;margin-bottom:8px;line-height:1.
 .mo .footer__mark:not(.is-in) em{color:var(--sumi)}
 
 
-/* ===== v19：画面の下に置くメニュー（1099px以下）。開くボタンにまとめず、主な行き先をいつも見せる ===== */
+/* ===== v19：画面の下に置くメニュー（1099px以下）。主な行き先をいつも見せる。全部の行き先は、右上の「メニュー」から開く ===== */
 .tabbar{display:none}
 @media (max-width:1099px){
-  .gnav{display:none}
   body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--kinari);border-top:1px solid var(--sumi);padding-bottom:env(safe-area-inset-bottom,0px)}
   .tabbar a{flex:1 1 0;min-width:0;display:grid;place-items:center;height:56px;font-size:14px;font-weight:500;line-height:1;color:var(--sumi);white-space:nowrap}

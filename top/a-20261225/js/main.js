@@ -12,14 +12,17 @@
       gnav.classList.toggle('is-open', open);
       root.classList.toggle('is-menu-open', open);
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      if (label) label.textContent = open ? '閉じる' : 'メニュー';
     };
+    const label = burger.querySelector('.burger__t');
+    const tabbar = document.querySelector('.tabbar');
+    if (tabbar) tabbar.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
     burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
     gnav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); }
     });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', () => setMenu(false));
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', () => setMenu(false));
   }
 
   /* 最初の画面：はじめて開いたときに一度だけ、二つの帯が出会い、接点から金茶の線が生まれて同じ方向へ進む映像を流す。

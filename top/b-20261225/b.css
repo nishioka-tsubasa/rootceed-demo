@@ -127,18 +127,35 @@ a:hover .cir--fill{background:var(--navy);border-color:var(--navy)}
 .logo{display:flex;align-items:center;min-height:44px;gap:26px;margin-right:auto;line-height:1;color:var(--navy)}
 .logo__en{font-family:var(--en);font-weight:700;font-size:28px;letter-spacing:-.01em}
 .logo__ja{font-size:14px;font-weight:700;letter-spacing:.08em;padding-top:4px}
-.gnav ul{display:flex;gap:clamp(24px,3.4vw,50px)}
+.gnav ul{display:flex;gap:clamp(22px,2.6vw,40px)}
 .gnav a{position:relative;display:flex;align-items:center;height:88px;font-size:14px;font-weight:700;color:var(--navy)}
 .gnav a::after{content:"";position:absolute;left:50%;bottom:26px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--blue);transform:scale(0);transition:transform .3s var(--ease)}
 .gnav a:hover::after{transform:scale(1)}
 .hd__cta{min-height:52px;padding:0 26px;font-size:14.5px}
-.menu-btn{display:none;position:relative;width:52px;height:52px}
-.menu-btn span,.menu-btn span::after{position:absolute;left:0;right:0;height:2.5px;background:var(--navy);transition:transform .3s var(--ease),top .3s var(--ease)}
-.menu-btn span{top:20px;left:13px;right:13px}
-.menu-btn span::after{content:"";top:9px}
-.menu-btn[aria-expanded="true"] span{transform:translateY(4.5px) rotate(20deg)}
-.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-40deg)}
-@media (max-width:1199px){.gnav,.hd__cta{display:none}}
+/* 子メニュー（1200px以上）：親に重ねると、すぐ下に白い面で出す。子のある項目には小さな矢印を付ける */
+.gnav>ul>li{position:relative}
+.gnav .has-sub>a{padding-right:16px}
+.gnav .has-sub>a::before{content:"";position:absolute;right:1px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg)}
+.gnav .gsub{position:absolute;left:-24px;top:calc(100% - 16px);display:block;min-width:264px;padding:4px 24px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 44px rgba(11,29,71,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.gnav li:hover>.gsub,.gnav li:focus-within>.gsub{opacity:1;visibility:visible;transform:none}
+.gnav .gsub li + li{border-top:1px solid var(--line)}
+.gnav .gsub a{height:auto;min-height:54px;padding-right:18px;font-size:15px}
+.gnav .gsub a::after{left:auto;right:2px;bottom:auto;top:50%;margin:-3px 0 0}
+.gnav .gsub a:hover{color:var(--blue)}
+/* 右上の「メニュー」ボタン（1199px以下）。画面下の「メニュー」と同じ一覧を開く */
+.menu-btn{display:none;position:relative;align-items:center;flex:none;height:46px;padding:0 18px 0 46px;border:1.5px solid var(--navy);border-radius:999px;background:rgba(255,255,255,.72);font-size:14px;font-weight:700;letter-spacing:.04em;line-height:1;color:var(--navy);white-space:nowrap;transition:background .3s,color .3s}
+.menu-btn i,.menu-btn i::after{position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.menu-btn i{left:18px;top:18px}
+.menu-btn i::after{content:"";top:7px}
+.menu-btn[aria-expanded="true"]{background:var(--navy);color:#fff}
+.menu-btn[aria-expanded="true"] i{transform:translateY(3.5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] i::after{top:0;transform:rotate(-90deg)}
+@media (max-width:1199px){.gnav,.hd__cta{display:none}.menu-btn{display:inline-flex}}
+/* 上にメニューを並べる幅では、メニューの幅を確保するため、社名を2段に組む */
+@media (min-width:1200px){
+  .hd .logo{flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+  .hd .logo__ja{font-size:12.5px;padding:0}
+}
 @media (max-width:899px){
   :root{--hh:68px}
   html.has-trail{--hh:108px}
@@ -147,7 +164,7 @@ a:hover .cir--fill{background:var(--navy);border-color:var(--navy)}
   .logo__en{font-size:21px}.logo__ja{font-size:14px;padding:0}
   .hd__cta{min-height:40px;padding:0 16px;font-size:14px}
   .hd__cta .ar{display:none}
-  .menu-btn{width:48px;height:48px}.menu-btn span{top:18px;left:11px;right:11px}
+  .menu-btn{height:42px;padding:0 15px 0 42px}.menu-btn i{left:15px;top:16px}
 }
 
 /* 選んだ相談内容 */
@@ -168,7 +185,14 @@ a:hover .cir--fill{background:var(--navy);border-color:var(--navy)}
 .drawer__in{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:48px var(--px) 80px}
 .drawer__h{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--blue);padding-bottom:12px}
 .drawer a{display:flex;align-items:center;min-height:58px;font-size:17px;font-weight:700;color:var(--navy);border-top:1px solid var(--line)}
-@media (max-width:767px){.drawer__in{grid-template-columns:1fr;gap:32px;padding-block:28px 64px}}
+@media (max-width:899px){.drawer__in{grid-template-columns:repeat(2,1fr);gap:36px 32px;padding-block:32px 64px}}
+@media (max-width:599px){.drawer__in{grid-template-columns:1fr;gap:32px;padding-block:28px 64px}}
+.drawer ul + .drawer__h{margin-top:36px}
+.drawer li.is-sub a{position:relative;min-height:50px;padding-left:28px;font-size:16px;font-weight:500}
+.drawer li.is-sub a::before{content:"";position:absolute;left:4px;top:50%;width:12px;height:1.5px;margin-top:-1px;background:var(--blue)}
+.drawer .drawer__pp{margin-top:20px}
+.drawer .drawer__pp a{display:inline-flex;min-height:44px;border:0;font-size:14px;font-weight:500;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:767px){.drawer ul + .drawer__h{margin-top:28px}}
 body.menu-open .hd{background:var(--pale)}
 
 /* 最初の画面 */
@@ -405,6 +429,7 @@ body.menu-open .hd{background:var(--pale)}
 .ft__id p{margin-top:18px;font-size:14px;line-height:1.95;color:#b9c6e6}
 .ft__nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px}
 .ft__h{font-size:14px;font-weight:700;letter-spacing:.1em;color:var(--sky);margin-bottom:8px}
+.ft__h--2{margin-top:22px}
 .ft__nav a{display:flex;align-items:center;min-height:42px;line-height:1.5;color:#e6ecf9;transition:color .25s}
 .ft__nav a:hover,.ft__btm a:hover{color:var(--sky)}
 .ft__btm{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
@@ -730,7 +755,7 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
   .biz__open{justify-content:flex-start}
 }
 
-/* 画面の下に置く主なメニュー（1199px以下）。右上の開くボタンは置かない */
+/* 画面の下に置く主なメニュー（1199px以下）。右上の「メニュー」ボタンと同じ一覧を、下の「メニュー」からも開ける */
 :root{--tabh:0px}
 .tab{display:none}
 .drawer{bottom:var(--tabh)}

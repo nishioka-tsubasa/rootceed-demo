@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){d.classList.add('mo');window.__rcT=setTimeout(function(){d.classList.remove('mo')},4000)}}catch(e){}if(/[?&]seminar=none/.test(location.search))d.dataset.seminar='none';try{var c=navigator.connection;if(matchMedia('(min-width:1100px)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(c&&c.saveData)&&!matchMedia('(prefers-reduced-data:reduce)').matches&&!sessionStorage.getItem('rc-intro'))d.classList.add('intro')}catch(e){}})();</script>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -18,17 +18,17 @@
     <a class="logo" href="#top"><span class="logo__en" lang="en">ROOTCEED</span><span class="logo__ja">ルートシード株式会社</span></a>
     <nav class="gnav" id="gnav" aria-label="主なメニュー">
       <ul class="gnav__list">
-        <li><a href="#business">事業紹介</a>
+        <li class="has-sub"><a href="#business">事業紹介</a>
           <ul class="gnav__sub">
             <li><a href="#consulting">経営コンサルティング</a></li>
             <li><a href="#succession">事業承継・M&amp;A支援</a></li>
             <li><a href="#agri">農業支援・地域活性化</a></li>
-            <li><a href="#office">ルートシード行政書士事務所</a></li>
           </ul>
         </li>
-        <li><a href="#about">私たちについて</a>
+        <li><a href="#office">行政書士事務所</a></li>
+        <li class="has-sub"><a href="#about">私たちについて</a>
           <ul class="gnav__sub">
-            <li><a href="#about">私たちの考え方</a></li>
+            <li><a href="#about">代表者紹介</a></li>
             <li><a href="#company">会社概要</a></li>
           </ul>
         </li>
@@ -37,9 +37,11 @@
         <li><a href="#news">お知らせ・コラム</a></li>
         <li class="gnav__sp"><a href="#contact" data-desk="keiei">経営のご相談</a></li>
         <li class="gnav__sp"><a href="#contact" data-desk="office">行政書士事務所へのご相談</a></li>
+        <li class="gnav__sp gnav__pp"><a href="#privacy">プライバシーポリシー</a></li>
       </ul>
     </nav>
     <a class="header__contact" href="#contact" data-desk="keiei">経営のご相談</a>
+    <button class="burger" type="button" aria-controls="gnav" aria-expanded="false"><span class="burger__t">メニュー</span></button>
   </div>
 </header>
 
@@ -361,6 +363,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=20" defer></script>
 </body>
 </html>

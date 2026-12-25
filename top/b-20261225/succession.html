@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="b.css">
+<link rel="stylesheet" href="b.css?v=7">
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body class="sub">
@@ -23,14 +23,27 @@
     </a>
     <nav class="gnav" aria-label="主なメニュー">
       <ul>
-        <li><a href="index.html#business">事業紹介</a></li>
-        <li><a href="index.html#about">私たちについて</a></li>
+        <li class="has-sub"><a href="index.html#business">事業紹介</a>
+          <ul class="gsub">
+            <li><a href="index.html#consulting">経営コンサルティング</a></li>
+            <li><a href="succession.html" aria-current="page">事業承継・M&amp;A支援</a></li>
+            <li><a href="index.html#agri">農業支援・地域活性化</a></li>
+          </ul>
+        </li>
+        <li><a href="#structure">行政書士事務所</a></li>
+        <li class="has-sub"><a href="index.html#about">私たちについて</a>
+          <ul class="gsub">
+            <li><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
+            <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+          </ul>
+        </li>
         <li><a href="index.html#works">実績・事例</a></li>
         <li data-seminar><a href="index.html#seminar">セミナー・勉強会</a></li>
         <li><a href="index.html#news">お知らせ</a></li>
       </ul>
     </nav>
     <a class="pill pill--navy hd__cta" href="#contact">経営のご相談<i class="ar" aria-hidden="true"></i></a>
+    <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><i aria-hidden="true"></i><span class="menu-btn__t">メニュー</span></button>
   </div>
 </header>
 
@@ -43,6 +56,9 @@
         <li><a href="index.html#consulting">経営コンサルティング</a></li>
         <li><a href="succession.html" aria-current="page">事業承継・M&amp;A支援</a></li>
         <li><a href="index.html#agri">農業支援・地域活性化</a></li>
+      </ul>
+      <p class="drawer__h">行政書士事務所</p>
+      <ul>
         <li><a href="#structure">ルートシード行政書士事務所</a></li>
       </ul>
     </div>
@@ -50,10 +66,11 @@
       <p class="drawer__h">会社について</p>
       <ul>
         <li><a href="index.html#about">私たちについて</a></li>
+        <li class="is-sub"><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
+        <li class="is-sub"><a href="#d-company" data-dialog="d-company">会社概要</a></li>
         <li><a href="index.html#works">実績・事例</a></li>
         <li data-seminar><a href="index.html#seminar">セミナー・勉強会</a></li>
         <li><a href="index.html#news">お知らせ・コラム</a></li>
-        <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
       </ul>
     </div>
     <div class="drawer__col">
@@ -63,6 +80,7 @@
         <li><a href="#contact-consult">経営のご相談</a></li>
         <li><a href="#contact-office">行政書士事務所へのご相談</a></li>
       </ul>
+      <p class="drawer__pp"><a href="#d-privacy" data-dialog="d-privacy">プライバシーポリシー</a></p>
     </div>
   </nav>
 </div>
@@ -207,6 +225,9 @@
           <li><a href="index.html#consulting">経営コンサルティング</a></li>
           <li><a href="succession.html" aria-current="page">事業承継・M&amp;A支援</a></li>
           <li><a href="index.html#agri">農業支援・地域活性化</a></li>
+        </ul>
+        <p class="ft__h ft__h--2">行政書士事務所</p>
+        <ul>
           <li><a href="#structure">ルートシード<wbr>行政書士事務所</a></li>
         </ul>
       </div>
@@ -341,6 +362,6 @@
   </ul>
 </dialog>
 
-<script src="page.js"></script>
+<script src="page.js?v=7"></script>
 </body>
 </html>

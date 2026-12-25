@@ -258,14 +258,14 @@ img.sub{margin-top:28px;width:100%}
 
 /* ===== フォーム ===== */
 .fm{padding:0 0 88px}
-.fm__in>*{max-width:820px}
+.fm__in>*{max-width:820px;margin-inline:auto}  /* フォームは画面の中央に置く（左に寄せない） */
 .stp{display:flex;gap:8px;margin-bottom:44px}
 .stp li{flex:1;border-top:3px solid var(--usuzumi);padding-top:10px;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
 .stp i{font-family:var(--en);font-style:normal;font-size:18px;margin-right:8px}
 .stp li[aria-current]{border-color:var(--sumi);color:var(--sumi);font-weight:700}
 @media (max-width:599px){.stp i{display:block}}
 .fm__for{font-family:var(--mincho);font-weight:600;font-size:22px;line-height:1.6;margin-bottom:28px}
-.fm__f{display:grid;gap:30px;margin:0}
+.fm__f{display:grid;gap:30px;margin:0 auto}
 .f label:first-child{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.7;margin-bottom:8px}
 .rq{font-size:14px;font-weight:500;line-height:1.5;padding:0 8px;background:var(--sumi);color:#fff}.rq--o{background:none;color:var(--sub);padding:0}
 .f input:not([type=checkbox]),.f textarea{width:100%;padding:13px 14px;border:1px solid #8c867a;border-radius:0;background:var(--white);font-size:16px;line-height:1.7}

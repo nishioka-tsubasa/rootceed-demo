@@ -48,7 +48,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .cap{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-top:12px; font-size:14px; font-weight:700; line-height:1.5; color:var(--sub)}
 .cap time,.fv__cap time{font-family:var(--en); font-weight:500; font-size:14px; letter-spacing:.05em; color:var(--red)}
 
-/* 撮影予定の写真枠（お客様提案用。実写が届くまで、構図の線画と「撮影予定」だけを置く） */
+/* 写真の仮枠（お客様提案用。写真が届くまで、構図の線画と入れる写真の内容を置く） */
 .fr{position:relative; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(8px,1vw,14px); padding:9%; background:#DDE0E5; color:#6E757F; text-align:center}
 .fr__g{flex:none; width:46%; max-width:300px; height:auto; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 .fr__c{font-size:14px; font-weight:500; line-height:1.6; color:#4A4F57}
@@ -56,7 +56,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .fr--w .fr__g{width:30%}
 .fr--mini{padding:0; gap:0}
 .fr--mini .fr__g{width:58%; stroke-width:5}
-/* 最初の画面の大きい円：円いっぱいに構図を描き、左下に「撮影予定」 */
+/* 最初の画面の大きい円：円いっぱいに構図を描き、左下に文字を置く */
 
 /* ---------- ヘッダー ---------- */
 .hd{position:fixed; top:0; left:0; right:0; z-index:50; height:var(--hd); padding:0 var(--pad); display:flex; align-items:center; justify-content:space-between; transition:height .35s var(--ease),background-color .35s}

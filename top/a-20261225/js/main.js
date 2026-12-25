@@ -26,7 +26,7 @@
   }
 
   /* 最初の画面：はじめて開いたときに一度だけ、二つの帯が出会い、接点から金茶の線が生まれて同じ方向へ進む映像を流す。
-     流すのは PC（1100px以上）だけ。スマホ・タブレットは完成した形の画像のまま。
+     960px以上は横長、それより狭い画面は縦長の映像を使う。帯の言葉（.fv__lb）は、映像が始まってから順に現れる。
      流せないとき、1.5秒たっても始まらないとき、通信量を抑える設定・動きを減らす設定のときは、完成した形の画像のままにする。
      映像の最後のコマは画像と同じ形。ただしブラウザによって映像だけ明るさがわずかに違って見えることがあるため、
      見えている間は入れ替えず、最後のコマで止めておく。画像への入れ替えは、最初の画面が見えなくなったときに行う */
@@ -38,9 +38,9 @@
       video.removeAttribute('src'); video.removeAttribute('poster');
     };
     if (root.classList.contains('intro')) {
-      const wide = window.matchMedia('(min-width: 1100px)');
-      const src = video.dataset.src;
-      const first = video.dataset.first;
+      const wide = window.matchMedia('(min-width: 960px)');
+      const src = wide.matches ? video.dataset.src : video.dataset.srcSp;
+      const first = wide.matches ? video.dataset.first : video.dataset.firstSp;
       let done = false;
       let timer = 0;
       const fail = () => { if (done) return; done = true; clearTimeout(timer); still(); };
@@ -59,36 +59,17 @@
       img.onload = () => { if (!done && !video.classList.contains('is-on')) { video.poster = first; video.classList.add('is-on'); } };
       img.src = first;
       timer = setTimeout(fail, 1500); /* 遅れて急に始まらないよう、1.5秒で打ち切る */
-      video.addEventListener('playing', () => { clearTimeout(timer); video.classList.add('is-on'); timer = setTimeout(fail, 9000); }, { once: true });
+      video.addEventListener('playing', () => { clearTimeout(timer); video.classList.add('is-on'); root.classList.add('is-play'); timer = setTimeout(fail, 9000); }, { once: true });
       video.addEventListener('ended', end, { once: true });
       video.addEventListener('error', fail, { once: true });
-      /* 画面の幅が変わって映像を使わない幅になったら、すぐ画像に戻す */
-      wide.addEventListener('change', () => { if (!wide.matches) { done = true; clearTimeout(timer); still(); } });
+      /* 画面の幅が変わって縦長と横長が入れ替わるときは、すぐ画像に戻す */
+      wide.addEventListener('change', () => { done = true; clearTimeout(timer); still(); });
       video.src = src;
+      video.playbackRate = video.defaultPlaybackRate = 0.62; /* 帯と言葉の対応が読み取れる速さにする */
       const p = video.play();
       if (p && p.catch) p.catch(fail);
       try { sessionStorage.setItem('rc-intro', '1'); } catch (e) { /* 記録できなくても表示には影響しない */ }
     }
-  }
-
-  /* 仕事の進め方：ボタンで開閉する。#approach へのリンクでも開く */
-  const ap = document.getElementById('approach');
-  const apBtn = document.getElementById('approach-toggle');
-  if (ap && apBtn) {
-    const label = apBtn.querySelector('span');
-    const setAp = (open) => {
-      ap.classList.toggle('is-open', open);
-      apBtn.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? label.dataset.open : label.dataset.closed;
-    };
-    apBtn.addEventListener('click', () => {
-      const open = apBtn.getAttribute('aria-expanded') !== 'true';
-      setAp(open);
-      if (open) ap.scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' });
-    });
-    const byHash = () => { if (location.hash === '#approach') { setAp(true); ap.scrollIntoView({ block: 'start' }); } };
-    window.addEventListener('hashchange', byHash);
-    byHash();
   }
 
   /* 画面に入った要素を、一度だけ表示する（html に mo が付いているときだけ。付いていなければ、すべて最初から表示されている）。
@@ -160,65 +141,48 @@
     }
   }
 
-  /* フォームからプライバシーポリシーへ移るとき、折りたたみを開いておく */
-  document.querySelectorAll('a[href="#privacy"]').forEach((a) => a.addEventListener('click', () => { const d = document.getElementById('privacy'); if (d) d.open = true; }));
+  /* 実績とお知らせの絞り込み */
+  document.querySelectorAll('[data-filter]').forEach((box) => {
+    const items = box.querySelectorAll('[data-k]');
+    box.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      box.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((i) => { i.hidden = b.dataset.f !== 'all' && i.dataset.k !== b.dataset.f; });
+    }));
+  });
 
-  /* お問い合わせ：相談先の選択と、入力内容の確認 */
-  const form = document.getElementById('contact-form');
-  if (form) {
-    const DESKS = {
-      keiei: { name: '経営のご相談', org: 'ルートシード株式会社', note: '事業承継・M&A、農業支援・地域活性化のご相談、相談先に迷うときもこちらです。', hint: '記入例：後継者がまだ決まっていない。何から考えればよいか知りたい。' },
-      seminar: { name: 'セミナー・イベント', org: 'ルートシード株式会社', note: 'セミナー・イベントの内容や参加方法について承ります。', hint: '記入例：4月のセミナーの参加方法を知りたい。' },
-      office: { name: '行政書士事務所へのご相談', org: 'ルートシード行政書士事務所', note: '行政書士事務所の窓口で承ります。', hint: 'ご相談したい内容を、分かる範囲でお書きください。' },
-    };
-    const org = document.getElementById('desk-org');
-    const note = document.getElementById('desk-note');
-    const hint = document.getElementById('body-hint');
-    const current = () => form.querySelector('input[name="desk"]:checked').value;
-    /* 宛先と記入例だけを切り替える。入力済みの本文は書き換えない */
-    const showDesk = () => { const d = DESKS[current()]; org.textContent = d.org; note.textContent = d.note; hint.textContent = d.hint; };
-    form.addEventListener('change', (e) => { if (e.target.name === 'desk') showDesk(); });
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[data-desk]');
-      if (!a) return;
-      const radio = form.querySelector('input[name="desk"][value="' + a.dataset.desk + '"]');
-      if (radio && !radio.closest('.desk').matches('[data-seminar="none"] .sem-only')) { radio.checked = true; showDesk(); }
-    });
-    showDesk();
-
-    const input = document.getElementById('form-input');
-    const confirm = document.getElementById('form-confirm');
-    const done = document.getElementById('form-done');
-    const list = document.getElementById('confirm-list');
-    const step = (el) => {
-      [input, confirm, done].forEach((x) => { x.hidden = x !== el; });
-      if (el !== input) el.focus({ preventScroll: true });
-      form.scrollIntoView({ block: 'start' });
-    };
+  /* フォーム（試作）：入力内容はどこにも送信しない。確認ページへ渡すために、このタブの中だけに一時的に置き、完了したら消す */
+  const mem = {
+    get(k) { try { return JSON.parse(sessionStorage.getItem('rc-form-' + k)); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem('rc-form-' + k, JSON.stringify(v)); } catch (e) { /* 保存できないときは確認ページに表示しない */ } },
+    del(k) { try { sessionStorage.removeItem('rc-form-' + k); } catch (e) { /* 何もしない */ } },
+  };
+  document.querySelectorAll('form[data-next]').forEach((form) => {
+    const key = form.dataset.store;
+    const old = key && mem.get(key);
+    if (old) old.forEach(([k, v]) => { const el = form.elements[k]; if (el) el.value = v; });
+    const desk = new URLSearchParams(location.search).get('desk');
+    const radio = desk && Array.from(form.querySelectorAll('[data-desk]')).find((r) => r.dataset.desk === desk);
+    if (radio) radio.checked = true;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      const d = DESKS[current()];
-      const rows = [
-        ['お問い合わせ先', d.name],
-        ['宛先', d.org],
-        ['お名前', form.elements.name.value],
-        ['会社名・屋号', form.elements.org.value || '（未記入）'],
-        ['メールアドレス', form.elements.mail.value],
-        ['ご相談の内容', form.elements.body.value],
-      ];
-      list.textContent = '';
-      rows.forEach(([k, v]) => {
-        const div = document.createElement('div');
-        const dt = document.createElement('dt');
-        const dd = document.createElement('dd');
-        dt.textContent = k; dd.textContent = v;
-        div.append(dt, dd); list.append(div);
-      });
-      step(confirm);
+      if (key) mem.set(key, Array.from(new FormData(form)));
+      location.href = form.dataset.next;
     });
-    document.getElementById('form-back').addEventListener('click', () => step(input));
-    /* 試作のため、入力内容はどこにも送信しません */
-    document.getElementById('form-send').addEventListener('click', () => { form.reset(); showDesk(); step(done); });
-  }
+  });
+  document.querySelectorAll('[data-confirm]').forEach((box) => {
+    const rows = mem.get(box.dataset.confirm);
+    if (!rows) {
+      const p = document.createElement('p'); p.className = 'body';
+      const a = document.createElement('a'); a.className = 'tl'; a.href = box.dataset.back; a.textContent = '入力ページ';
+      p.append('入力内容がありません。', a, 'からご入力ください。');
+      box.append(p); box.nextElementSibling.hidden = true; return;
+    }
+    const dl = document.createElement('dl'); dl.className = 'tbl';
+    rows.forEach(([k, v]) => {
+      const div = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v || '（未入力）'; div.append(dt, dd); dl.append(div);
+    });
+    box.append(dl);
+  });
+  document.querySelectorAll('[data-done]').forEach((el) => mem.del(el.dataset.done));
 })();

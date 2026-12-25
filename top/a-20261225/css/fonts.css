@@ -1,8 +1,0 @@
-/* 書体は、このページで使う文字だけを fonts/ に同梱しています（SIL Open Font License） */
-@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/EBGaramond-400.woff2) format('woff2')}
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/NotoSansJP-400.woff2) format('woff2')}
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/NotoSansJP-500.woff2) format('woff2')}
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/NotoSansJP-700.woff2) format('woff2')}
-@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/NotoSerifJP-500.woff2) format('woff2')}
-@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/NotoSerifJP-600.woff2) format('woff2')}
-@font-face{font-family:'Noto Serif JP';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/NotoSerifJP-700.woff2) format('woff2')}

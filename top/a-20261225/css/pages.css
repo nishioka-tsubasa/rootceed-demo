@@ -2,16 +2,15 @@
 
 /* ===== 共通の部品 ===== */
 .kari{font-family:var(--gothic);font-size:max(14px,.36em);font-weight:500;letter-spacing:.02em;margin-left:-.1em;vertical-align:.1em;white-space:nowrap}
-.fv .kari{font-size:max(14px,.3em);margin-left:-.6em}
 .sk{display:grid;gap:12px;padding-block:9px}
 .sk i{display:block;height:10px;background:color-mix(in srgb,var(--usuzumi) 55%,var(--kinari))}
 .sk--h{gap:12px;padding-block:8px}.sk--h i{height:18px}
 .sk--d{width:84px;flex:none}.sk--n i{height:26px}.sk--l{gap:22px}.sk--k{width:min(420px,70vw)}.sk--k i{height:34px}
 .sk--i{display:inline-grid;width:8em;vertical-align:middle}
-/* 画像の枠：最初の画面の帯の折れ方を、薄い面で敷いておく */
-.fr{position:relative;aspect-ratio:var(--r,4/3);overflow:hidden;width:100%;background:#E1DCD0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='400' fill='%23E1DCD0'/%3E%3Cpath d='M0 330 300 262 420 0H530L392 322 0 400z' fill='%23F4F1EA'/%3E%3Cpath d='M0 400 392 322V340L90 400z' fill='%23D3CCBD'/%3E%3Cpath d='M404 326 552 0H566L418 326z' fill='%238A7434'/%3E%3C/svg%3E") center/cover no-repeat}
-li:nth-child(3n+2) .fr:not(.fr--map){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='400' fill='%23E1DCD0'/%3E%3Cpath d='M150 0H270L420 250 350 292z' fill='%23CBC4B4'/%3E%3Cpath d='M600 120 380 168 268 400H372L446 246 600 212z' fill='%23F4F1EA'/%3E%3Cpath d='M600 212 446 246 372 400H386L456 258 600 226z' fill='%238A7434'/%3E%3C/svg%3E")}
-li:nth-child(3n) .fr:not(.fr--map){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='600' height='400' fill='%23E1DCD0'/%3E%3Cpath d='M0 90 380 8 600 0V96L396 140 0 226z' fill='%23F4F1EA'/%3E%3Cpath d='M0 226 396 140 600 96V110L396 156 0 242z' fill='%238A7434'/%3E%3Cpath d='M0 330 600 200V400H0z' fill='%23D3CCBD'/%3E%3C/svg%3E")}
+/* 画像の枠：最初の画面と同じ、紙に差す光 */
+.fr{position:relative;aspect-ratio:var(--r,4/3);overflow:hidden;width:100%;background:linear-gradient(117deg,transparent 0 34%,rgba(250,247,239,.92) 43% 60%,transparent 68%),#E0DBD0}
+li:nth-child(3n+2) .fr:not(.fr--map){background:linear-gradient(117deg,transparent 0 8%,rgba(250,247,239,.92) 17% 38%,transparent 46%),linear-gradient(117deg,transparent 0 50%,rgba(250,247,239,.92) 58% 74%,transparent 82%),#E0DBD0}
+li:nth-child(3n) .fr:not(.fr--map){background:linear-gradient(117deg,transparent 0 55%,rgba(250,247,239,.92) 64% 90%,transparent 100%),#E0DBD0}
 .fr--map{background:linear-gradient(118deg,transparent 0 48%,#fff 48% 50.5%,transparent 50.5%),linear-gradient(8deg,transparent 0 40%,#fff 40% 45%,transparent 45%),linear-gradient(172deg,transparent 0 70%,#fff 70% 72.5%,transparent 72.5%),color-mix(in srgb,var(--usuzumi) 46%,var(--kinari))}
 .points{display:grid;gap:36px}
 .points li{border-top:1px solid var(--sumi);padding-top:20px}
@@ -23,32 +22,6 @@ li:nth-child(3n) .fr:not(.fr--map){background-image:url("data:image/svg+xml,%3Cs
 a.tl{border-bottom:1px solid currentColor}a.tl:hover{color:var(--kincha)}
 .link svg,.btn svg{flex:none}
 @media (min-width:1280px){.gnav__list>li>a[aria-current]::after{transform:scaleX(1);background:var(--kincha)}}
-
-/* ===== 最初の画面：帯の上に、何を表しているかを短い言葉で載せる =====
-   言葉は画像と同じ倍率・位置で動く（--w,--h は画面に敷いた画像の実寸、--x,--y は画像の中の位置） */
-.fv__bg{container-type:size}
-.fv__lb{--w:100cqw;--h:calc(var(--w)*1264/710);position:absolute;left:calc(var(--w)*var(--x));top:calc(100cqh - var(--h) + var(--h)*var(--y));margin:0;transform:translate(-50%,-50%) rotate(var(--r));font-family:var(--gothic);font-weight:700;font-size:clamp(14px,3.9vw,26px);line-height:1;letter-spacing:.1em;white-space:nowrap;color:var(--sumi)}
-.fv__lb--you{--x:.31;--y:.888;--r:-10.8deg}
-.fv__lb--us{--x:.735;--y:.522;--r:-10.8deg;color:#fff}
-.fv__lb--next{--x:.752;--y:.72;--r:-60deg}
-@media (min-width:960px){
-  .fv__lb{--w:max(100cqw,100cqh*1740/835);--h:calc(var(--w)*835/1740);left:calc((100cqw - var(--w))*.62 + var(--w)*var(--x));top:calc((100cqh - var(--h))*.5 + var(--h)*var(--y));font-size:clamp(14px,1.18vw,18px)}
-  .fv__lb--you{--x:.63;--y:.812;--r:-12.6deg}
-  .fv__lb--us{--x:.638;--y:.255;--r:-32.5deg;writing-mode:vertical-rl;letter-spacing:.16em}
-  .fv__lb--next{--x:.922;--y:.142;--r:-13.5deg}
-}
-@keyframes lb{from{opacity:0}to{opacity:1}}
-.mo .fv__lb{animation:lb .5s ease both}
-.mo .fv__lb--you{animation-delay:.5s}.mo .fv__lb--us{animation-delay:.9s}.mo .fv__lb--next{animation-delay:1.4s}
-.intro .fv__lb{animation-play-state:paused}
-.intro.is-play .fv__lb{animation-play-state:running}
-.intro .fv__lb--you{animation-delay:.9s}.intro .fv__lb--us{animation-delay:1.5s}.intro .fv__lb--next{animation-delay:2.7s}
-/* スマホ・タブレットでも同じ映像を流す */
-@media (max-width:959px){
-  .fv__video{display:block;position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:710/1264;opacity:0;transition:opacity .18s linear}
-  .fv__video.is-on{opacity:1}
-  .intro .fv__img{opacity:0}.intro.intro-end .fv__img{opacity:1}
-}
 
 /* ===== トップ ===== */
 .merit{background:var(--white);padding:80px 0 88px}
@@ -222,11 +195,11 @@ a.later__row{transition:color .3s}a.later__row:hover{color:var(--kincha)}
 @media (max-width:480px){.pn .ico{display:none}}
 /* お問い合わせへの案内 */
 .pcta{position:relative;overflow:hidden;isolation:isolate;padding:64px 0 72px}
-.pcta__fig{position:absolute;z-index:-1;right:-12%;bottom:-46%;width:78%;opacity:.55}
+.pcta__fig{position:absolute;inset:0;z-index:-1}.pcta__fig img{width:100%;height:100%;object-fit:cover;object-position:80% 50%}
 .pcta__h{font-family:var(--mincho);font-weight:600;font-size:clamp(25px,7vw,38px);line-height:1.6;letter-spacing:.04em}
 .pcta__t{margin-top:16px;font-size:16px;line-height:2.05;max-width:34em}
 .pcta__go{margin-top:32px}
-@media (min-width:1000px){.pcta{padding:96px 0}.pcta__in{display:flex;justify-content:space-between;align-items:center;gap:64px}.pcta__go{margin:0;flex:none}.pcta__fig{width:44%;right:-4%;bottom:-70%}}
+@media (min-width:1000px){.pcta{padding:96px 0}.pcta__in{display:flex;justify-content:space-between;align-items:center;gap:64px}.pcta__go{margin:0;flex:none}}
 .pcta .btn:focus-visible{outline-color:#fff}
 
 /* ===== 事業紹介 ===== */
@@ -338,3 +311,54 @@ p,dd,.kids__d,.ccard__t,.org__text{word-break:auto-phrase}
 }
 @media (max-width:359px){.fnav{column-gap:12px}.fnav a{letter-spacing:0}}
 @media (min-width:600px) and (max-width:899px){.side__h{font-size:min(26px,2.95vw)}}
+
+/* ===== v21 最初の画面：言葉を主役にする =====
+   背景は紙と窓の光だけ。何かのたとえにはせず、コピーが変わっても合うようにしている。
+   文字の大きさは、いちばん長い行の字数（h1 の --n）から決まる。コピーを差し替えるときは --n も直す */
+.fv{background:#E0DBD0;height:auto;min-height:0;max-height:none;display:block}
+.fv__bg{overflow:hidden}
+.fv__paper,.fv__sun{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 100%}
+.fv__in{padding:36px 0 0;margin-left:auto}
+.fv__h{margin:0;font-size:min(calc((100vw - var(--gutter)*2)/(var(--n) + .95)),60px);line-height:1.42;letter-spacing:.01em;font-weight:600;white-space:nowrap}
+.fv__l{display:block}
+.fv .kari{font-size:14px;margin-left:-1.3em;letter-spacing:0;vertical-align:.12em}
+.fv__side{margin-top:22px}
+.fv__ask{font-family:var(--mincho);font-weight:600;font-size:clamp(18px,4.9vw,22px);line-height:1.7;letter-spacing:.04em}
+.fv__desc{margin-top:10px!important;font-size:16px;font-weight:400;line-height:1.9;letter-spacing:.04em}
+.fv__go{margin-top:10px;font-size:15px}
+.fv__biz{margin-top:26px;border-top:1px solid var(--sumi)}
+.fv__biz li+li{border-top:1px solid rgba(35,33,30,.28)}
+.fv__biz a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-family:var(--mincho);font-weight:600;font-size:18px;letter-spacing:.04em;line-height:1.5}
+.fv__biz svg{flex:none;transition:transform .35s var(--ease)}
+.fv__biz a:hover{color:var(--kincha-d)}.fv__biz a:hover svg{transform:translateX(6px)}
+@media (min-width:600px){.fv__in{padding-top:64px}.fv__h{font-size:min(calc((100vw - var(--gutter)*2)/(var(--n) + 1.4)),88px)}.fv__side{margin-top:32px}.fv__biz{margin-top:44px}}
+@media (min-width:900px){
+  .fv__paper,.fv__sun{object-position:100% 50%}
+  .fv{height:auto;min-height:min(calc(100svh - var(--head) - 101px),760px);max-height:none;display:grid}
+  html[data-seminar="none"] .fv{height:auto;max-height:none}
+  .fv__in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);grid-template-rows:1fr auto auto;padding:clamp(36px,7svh,84px) 0 0}
+  .fv__h{grid-column:1/-1;align-self:center;font-size:min(calc(var(--wrap)/(var(--n) + 1.6)),7.4vw,13.5svh,112px);line-height:1.34}
+  .fv .kari{font-size:16px;margin-left:-2.3em}
+  .strip__in{padding-left:0}
+  .fv__side{grid-column:7/-1;margin-top:clamp(14px,3svh,32px)}
+  .fv__ask{font-size:clamp(20px,1.72vw,26px)}
+  .fv__desc{margin-top:12px!important;font-size:clamp(16px,1.2vw,18px);line-height:2}
+  .fv__go{margin-top:14px;font-size:16px}
+  .fv__biz{grid-column:1/-1;margin-top:clamp(20px,4.4svh,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+  .fv__biz li+li{border:0}
+  .fv__biz a{min-height:clamp(64px,9.6svh,92px);font-size:clamp(17px,1.5vw,22px);position:relative}
+  .fv__biz li+li a::before{content:"";position:absolute;left:calc(var(--gap)*-.5);top:32%;bottom:32%;width:1px;background:rgba(35,33,30,.32)}
+}
+/* 光は、ページを開いたときに一度だけ、右上から差し込む */
+@keyframes sun{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.mo .fv__sun{-webkit-mask:linear-gradient(243deg,#000 0 38%,transparent 62%) 100% 0/320% 100% no-repeat;mask:linear-gradient(243deg,#000 0 38%,transparent 62%) 100% 0/320% 100% no-repeat;animation:sun 2.8s cubic-bezier(.3,.1,.2,1) .2s both}
+.mo .fv__l{clip-path:inset(-.06em -1em -.08em -1em)}
+.mo .fv__l:nth-child(2) .fv__ln{animation-delay:.12s}
+.mo .fv__side{animation:fv-in .6s var(--ease) .35s both}.mo .fv__desc{animation:none}
+.mo .fv__biz{animation:fv-o .6s ease .55s both}
+/* お問い合わせの面：墨色の紙に、同じ光 */
+.contact{padding-bottom:88px}
+.contact__fig{inset:0;width:auto;left:0;bottom:0}.contact__fig img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+@media (min-width:768px){.contact{padding-bottom:104px}.contact__fig{width:auto;left:0;bottom:0}}
+@media (min-width:1100px){.contact{padding-bottom:144px}.contact__fig{width:auto;left:0;bottom:0}}
+.logo__en{white-space:nowrap}@media (max-width:359px){.logo__en{font-size:21px;letter-spacing:.06em}}

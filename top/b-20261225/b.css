@@ -835,3 +835,11 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
 @media (max-width:374px){.kari{font-size:12px;margin-left:0}.kari,.h2 .kari{letter-spacing:0}}
 @media (max-width:340px){.menu-btn{padding:0 11px 0 36px}.menu-btn i{left:12px}}
 @media (max-width:374px){.fv__h{font-size:clamp(30px,9.6vw,36px)}}
+/* 最初の画面：コピーだけでは伝わらない「何の会社か」を事業名で示し、説明文を読みやすくする */
+.fv__field{margin-bottom:clamp(12px,2svh,22px);font-size:15px;font-weight:700;letter-spacing:.06em;line-height:1.8;color:var(--navy)}
+.fv__field span{display:inline-block}.fv__field i{font-style:normal;margin-inline:.35em;opacity:.55}
+.fv__lead{font-size:clamp(17px,1.25vw,19px)}
+.fv__lead b{display:block;margin-bottom:.35em;font-size:1.18em;font-weight:700;line-height:1.7;color:var(--navy)}
+@media (max-width:767px){.fv__field{font-size:14px;letter-spacing:.02em}.fv__field i{margin-inline:.1em}.fv__lead{font-size:16px;margin-top:16px}}
+@media (min-width:768px){.fv__copy{padding-top:clamp(28px,7.2svh,84px)}.fv__lead{margin-top:clamp(12px,2.4svh,28px);line-height:1.9}}
+@media (min-width:768px) and (max-width:1199px){.fv__field{font-size:14px;letter-spacing:.02em}.fv__lead{font-size:16px}}

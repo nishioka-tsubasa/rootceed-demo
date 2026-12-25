@@ -25,53 +25,6 @@
     window.matchMedia('(min-width: 1280px)').addEventListener('change', () => setMenu(false));
   }
 
-  /* 最初の画面：はじめて開いたときに一度だけ、二つの帯が出会い、接点から金茶の線が生まれて同じ方向へ進む映像を流す。
-     960px以上は横長、それより狭い画面は縦長の映像を使う。帯の言葉（.fv__lb）は、映像が始まってから順に現れる。
-     流せないとき、1.5秒たっても始まらないとき、通信量を抑える設定・動きを減らす設定のときは、完成した形の画像のままにする。
-     映像の最後のコマは画像と同じ形。ただしブラウザによって映像だけ明るさがわずかに違って見えることがあるため、
-     見えている間は入れ替えず、最後のコマで止めておく。画像への入れ替えは、最初の画面が見えなくなったときに行う */
-  const video = document.querySelector('.fv__video');
-  if (video) {
-    const still = () => {
-      root.classList.remove('intro', 'intro-end'); video.classList.remove('is-on');
-      try { video.pause(); } catch (e) { /* 止められなくても画像は表示される */ }
-      video.removeAttribute('src'); video.removeAttribute('poster');
-    };
-    if (root.classList.contains('intro')) {
-      const wide = window.matchMedia('(min-width: 960px)');
-      const src = wide.matches ? video.dataset.src : video.dataset.srcSp;
-      const first = wide.matches ? video.dataset.first : video.dataset.firstSp;
-      let done = false;
-      let timer = 0;
-      const fail = () => { if (done) return; done = true; clearTimeout(timer); still(); };
-      const end = () => {
-        if (done) return; done = true; clearTimeout(timer);
-        root.classList.add('intro-end'); /* 映像の下に画像を出しておく（映像が消えても画像が見える） */
-        const fv = video.closest('.fv');
-        const swap = () => { io.disconnect(); document.removeEventListener('visibilitychange', hidden); still(); };
-        const hidden = () => { if (document.hidden) swap(); };
-        const io = new IntersectionObserver((es) => { if (es.some((e) => !e.isIntersecting)) swap(); });
-        io.observe(fv);
-        document.addEventListener('visibilitychange', hidden);
-      };
-      /* 映像が届くまでは、映像の最初のコマと同じ「何も置かれていない床」の画像を見せる（始まるときに背景が変わらないように） */
-      const img = new Image();
-      img.onload = () => { if (!done && !video.classList.contains('is-on')) { video.poster = first; video.classList.add('is-on'); } };
-      img.src = first;
-      timer = setTimeout(fail, 1500); /* 遅れて急に始まらないよう、1.5秒で打ち切る */
-      video.addEventListener('playing', () => { clearTimeout(timer); video.classList.add('is-on'); root.classList.add('is-play'); timer = setTimeout(fail, 9000); }, { once: true });
-      video.addEventListener('ended', end, { once: true });
-      video.addEventListener('error', fail, { once: true });
-      /* 画面の幅が変わって縦長と横長が入れ替わるときは、すぐ画像に戻す */
-      wide.addEventListener('change', () => { done = true; clearTimeout(timer); still(); });
-      video.src = src;
-      video.playbackRate = video.defaultPlaybackRate = 0.62; /* 帯と言葉の対応が読み取れる速さにする */
-      const p = video.play();
-      if (p && p.catch) p.catch(fail);
-      try { sessionStorage.setItem('rc-intro', '1'); } catch (e) { /* 記録できなくても表示には影響しない */ }
-    }
-  }
-
   /* 画面に入った要素を、一度だけ表示する（html に mo が付いているときだけ。付いていなければ、すべて最初から表示されている）。
      ・まとまりの上端が、画面の下端から 8%（大きな欧文・写真・日付のあるまとまりは 20%）入ったところで始める
      ・速いスクロールやページ内リンクで通り過ぎた要素は、動かさずにすぐ表示する

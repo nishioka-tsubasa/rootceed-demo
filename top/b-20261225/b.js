@@ -145,8 +145,8 @@
         svg.style.height = H + 'px';
         var hr = host.getBoundingClientRect(), o, ends;
         if (isPC()) {
-          var lead = $('.fv__lead').getBoundingClientRect().bottom - hr.top, wy = H * 0.775;
-          o = { n: 30, x0: -14, wx: W * 0.36, wy: wy, top: Math.max(lead + 30, wy - 150), bot: Math.min(H + 20, wy + 160), wave: 54, spread: 46, k: 1, rx: W * 0.008, len: [0.86, 1.02, 0.78, 0.94] };
+          var lead = $('.fv__lead').getBoundingClientRect().bottom - hr.top, wy = Math.min(H - 34, Math.max(H * 0.775, lead + 66)); /* 説明文に線が重ならないよう、集まる位置を文の下に置く */
+          o = { n: 30, x0: -14, wx: W * 0.43, wy: wy, top: Math.min(wy - 20, Math.max(lead + 30, wy - 150)), bot: Math.min(H + 20, wy + 160), wave: 54, spread: 46, k: 1, rx: W * 0.008, len: [0.86, 1.02, 0.78, 0.94] };
           ends = [0.17, 0.37, 0.57, 0.83].map(function (k) { return { x: W + 40, y: H * k }; });
         } else {
           var a = $('.fv__art').getBoundingClientRect(), t0 = a.top - hr.top, h = a.height;

@@ -487,3 +487,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .rm *{animation:none !important; transition:none !important}
 @media (max-width:374px){.kari{font-size:12px; margin-left:0; letter-spacing:0}}
 @media (max-width:340px){.fv__h{font-size:26px} .fv__h .kari{letter-spacing:-.04em} .fv__cap,.fv__cap time{font-size:12px; letter-spacing:0} .fv__cap{gap:4px}}
+/* 最初の画面：説明文を読みやすくする */
+.fv__lead{font-size:clamp(16px,1.24vw,18px)}
+.fv__lead b{display:block; margin-bottom:.3em; font-size:1.18em; font-weight:800; line-height:1.7}
+@media (max-width:767px){.fv__lead{font-size:16px} .fv__lead b{font-size:17px}}

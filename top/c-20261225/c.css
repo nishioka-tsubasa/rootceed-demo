@@ -154,6 +154,9 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .sec-hd{display:flex; justify-content:space-between; align-items:flex-end; gap:32px}
 .sv__h{font-size:clamp(34px,5.3vw,82px); font-weight:800; line-height:1.2; letter-spacing:.01em}
 .sv__lead{padding-bottom:.7em; font-size:16.5px; font-weight:700; line-height:2}
+/* 768px以上：見出しは1行で見せる。768〜959pxは横に並ぶ説明文を少し小さくして収める */
+@media (min-width:768px){.sv__h{flex:none; white-space:nowrap}}
+@media (min-width:768px) and (max-width:959px){.sv__hd{gap:16px} .sv__lead{font-size:15px; letter-spacing:0}}
 
 /* 白い面＝経営コンサルティング。その中に2つの支援分野を置く */
 .cs{--ph:clamp(240px,30vw,440px); --cp:clamp(32px,4.8vw,72px); position:relative; margin:calc(var(--ph)*.22 + clamp(44px,4.6vw,70px)) var(--pad) 0 0; padding:var(--cp) var(--cp) clamp(56px,6vw,92px) var(--pad); background:var(--white)}
@@ -223,7 +226,7 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .wk__ft{display:flex; justify-content:flex-end; margin-top:clamp(48px,5.4vw,84px)}
 .wk__btn:hover{background:var(--red); color:#fff}
 
-/* ---------- セミナー・勉強会／お知らせ・コラム ---------- */
+/* ---------- セミナー・イベント／お知らせ・コラム ---------- */
 .sm{position:relative; z-index:1; padding:clamp(88px,10.4vw,160px) var(--pad) clamp(84px,9.6vw,148px); background:var(--white)}
 .sm__ls{margin-top:clamp(40px,4.6vw,72px); border-bottom:1px solid var(--ink)}
 .sm__i{display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr) auto; align-items:center; column-gap:clamp(16px,2.4vw,36px); padding:clamp(22px,2.6vw,38px) 0 clamp(20px,2.4vw,34px); border-top:1px solid var(--ink)}
@@ -408,9 +411,10 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
   .st__lk{margin-top:26px}
   .sv{padding-top:76px; padding-bottom:72px}
   .sv__hd,.sec-hd{display:block}
-  .sv__h{font-size:clamp(34px,10vw,60px)}
+  .sv__h{font-size:clamp(32px,9.4vw,60px)}
   .sv__lead{margin-top:16px; padding-bottom:0; font-size:15.5px}
   .sv__lead br{display:none}
+  #seminar .sv__lead br{display:inline}
   .cs{--ph:58vw; --cp:22px; margin:calc(var(--ph)*.42 + 40px) 0 0; padding:calc(var(--ph)*.58 + 26px) var(--pad) 52px}
   .cs__ph{right:-7vw; top:calc(var(--ph)*-.42)}
   .cs__ph .fr{padding:9% 20% 9% 9%}

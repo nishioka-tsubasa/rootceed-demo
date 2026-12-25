@@ -93,7 +93,7 @@ html[data-seminar="none"] .sem-only{display:none!important}
 @media (min-width:1280px){
   .burger,.gnav__sp{display:none}
   .gnav{position:static;height:auto;visibility:visible;opacity:1;padding:0;overflow:visible;background:none}
-  .gnav__list{display:flex;gap:clamp(20px,2.2vw,30px);max-width:none;margin:0}
+  .gnav__list{display:flex;gap:clamp(18px,calc(14vw - 161px),30px);max-width:none;margin:0}
   .gnav__list>li{border:0;padding:0;position:relative}
   .gnav__list>li>a{font-family:var(--gothic);font-weight:500;font-size:14px;line-height:inherit;display:block;padding:12px 0;position:relative;white-space:nowrap}
   .gnav__list>li.has-sub>a{padding-right:14px}
@@ -107,6 +107,7 @@ html[data-seminar="none"] .sem-only{display:none!important}
 /* 上にメニューを並べる幅では、メニューの幅を確保するため、社名を2段に組む */
 @media (min-width:1280px){.header .logo{flex-direction:column;align-items:flex-start;gap:7px}.header .logo__ja{font-size:12px;line-height:1}}
 @media (min-width:1280px){.logo__ja{display:block}}
+@media (min-width:1280px){.header .logo,.header__contact{flex-shrink:0;white-space:nowrap}}
 
 
 
@@ -389,7 +390,7 @@ p,li,dd{text-wrap:pretty}
   .work__year{font-size:14px}
 }
 
-/* セミナー・勉強会：次回の開催を主役に。日付を大きな数字で組む */
+/* セミナー・イベント：次回の開催を主役に。日付を大きな数字で組む */
 .sem{background:var(--white);padding:88px 0 96px}
 .sem__head{display:grid;gap:22px}
 .sem__notice{font-size:16px;line-height:2;max-width:38em}
@@ -428,7 +429,7 @@ p,li,dd{text-wrap:pretty}
 @media (min-width:1100px){
   .sem{padding:144px 0 152px}
   .sem__head{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
-  .sem__head .hd{grid-column:1/5}.sem__notice{grid-column:6/12;font-size:16px}
+  .sem__head .hd{grid-column:1/6}.sem__notice{grid-column:6/12;font-size:16px}
   .next{margin-top:80px;padding-top:22px;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
   .next__label{grid-column:1/-1;font-size:14px}
   .next__date{grid-column:1/8;margin-top:56px}
@@ -790,4 +791,14 @@ legend{font-size:14px;font-weight:700;padding:0;margin-bottom:8px;line-height:1.
   .spread{grid-template-rows:none;grid-auto-rows:auto}
   .main{grid-row:1/span 8}
   .spread>.side{grid-column:2}
+}
+/* 「セミナー・イベント」が語の途中で折り返さないようにする（1100〜1319px） */
+@media (min-width:1100px) and (max-width:1319px){
+  .desks{display:flex;flex-wrap:wrap;gap:0 18px}
+  .desk{gap:9px}
+  .desk__name{font-size:15px;letter-spacing:.02em;white-space:nowrap}
+}
+@media (min-width:1100px) and (max-width:1199px){
+  .footer__orgs{grid-column:5/13}
+  .footer__nav{margin-left:calc((100% + var(--gap))/12*4)}
 }

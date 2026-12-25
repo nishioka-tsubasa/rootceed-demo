@@ -62,32 +62,42 @@
   /* 最初の画面の線の動き。経過時間 fvElapsed（ミリ秒）ひとつから、次の3つを決める。
      1) 現れ方：開いた直後、帯ごとに少しずつ遅れて、左から右へ濃淡を伴って現れる
      2) 流れ　：濃淡が左から右へ送られ続ける（FLOW_MS で1周。主役）
-     3) 形　　：帯の幅や集まる位置がゆっくり揺れる（SHAPE_MS で1周。補助）
+     3) 形　　：帯の幅やねじれがゆっくり揺れる（SHAPE_MS で1周。補助）
      SHAPE_MS は FLOW_MS の整数倍なので、全体として継ぎ目なくくり返す */
   var fvState = null, fvElapsed = 0, fvNoReveal = false;
   var FLOW_MS = 8000, SHAPE_MS = 32000, FLOW_LO = 0.46, REVEAL_MS = 3000, REVEAL_STEP = 150;
-  var ARC = Math.PI * 0.82, ARC_N = Math.sin(ARC / 2);
   function g2(n) { return Math.round(n * 100) / 100; }
   /* 出だしから進み、終わりだけゆるめる（画面が出た瞬間に線が伸び始める） */
   function ease(p) { return p <= 0 ? 0 : p >= 1 ? 1 : 1 - (1 - p) * (1 - p); }
+  /* 線の形：左では向きの違う線が入り混じり、中ほどでほどけて、右では等しい間隔にそろって進む。
+     b＝帯の番号、t＝帯の中での位置、s＝そろった後の並び順 */
+  function hump(x) { return x * x * (3 - 2 * x); }
   function fvShape(ph) {
-    var S = fvState, o = S.o, K = S.K, span = o.bot - o.top, half = span * 0.2;
+    var S = fvState, o = S.o, P = o.steps;
     for (var j = 0; j < S.lines.length; j++) {
-      var L = S.lines[j], b = L.b, t = L.t, nd = S.ends[b], dir = b % 2 ? -1 : 1;
-      var a = ph + b * 1.7;
-      /* 左端：帯の断面がゆっくり傾く */
-      var bc = o.top + span * ((b + 0.5) / K) + 6 * o.k * Math.sin(a + 1.1);
-      var y0 = bc + (half / ARC_N) * Math.sin((t - 0.5) * ARC - dir * 0.42 * Math.sin(a));
-      var wave = dir * o.wave * (0.35 + t) * (1 + 0.2 * Math.sin(2 * ph + b * 2.1 + t * 1.5));
-      /* 集まる位置：線ごとに少しずつ遅れて小さな楕円を描く */
-      var q = a + t * 1.5;
-      var wx = o.wx + o.rx * Math.cos(q), wyP = o.wy + (b - (K - 1) / 2) * 5 + (t - 0.5) * 9 + 5 * o.k * Math.sin(q);
-      /* 右端：帯の断面が傾きながら、帯そのものもわずかに上下する */
-      var ey = nd.y + 8 * o.k * Math.sin(a + 2.3 + b) + (o.spread * 0.5 / ARC_N) * Math.sin((t - 0.5) * ARC + dir * 0.42 * Math.sin(a + 0.9));
-      var dx = nd.x - wx, k3 = 0.34 + 0.46 * t + 0.04 * Math.sin(a + t * 2.2);
-      L.el.setAttribute('d', 'M' + g2(o.x0) + ',' + g2(y0) +
-        ' C' + g2(o.wx * 0.36) + ',' + g2(y0 + wave) + ' ' + g2(wx - o.wx * (0.26 + 0.17 * t)) + ',' + g2(wyP) + ' ' + g2(wx) + ',' + g2(wyP) +
-        ' S' + g2(nd.x - dx * k3) + ',' + g2(ey) + ' ' + g2(nd.x) + ',' + g2(ey));
+      var L = S.lines[j], d = '', q = L.s - 0.5;
+      for (var i = 0; i <= P; i++) {
+        var x = i / P, X = o.x0 + (o.x1 - o.x0) * x;
+        var k = 1 - hump(Math.min(1, Math.max(0, (x - o.a) / (o.b - o.a)))); /* 1＝入り混じる 0＝そろう */
+        var g = L.b * 1.9 + 0.4, u = L.t - 0.5, sway = 0.24 * Math.sin(ph + g);
+        /* 帯どうしが行き違い、帯の中でもねじれて裏返る */
+        var mess = o.amp * Math.sin(x * o.f1 * (0.86 + 0.13 * L.b) + g * 1.7 + sway + u * 0.9) +
+          u * o.mess * Math.cos(x * o.f2 * (0.8 + 0.12 * L.b) + g + sway) + o.amp * 0.3 * Math.sin(x * o.f2 + g * 2.3 - sway - u * 1.6);
+        var c = o.c0 + (o.c1 - o.c0) * Math.pow(Math.max(0, (x - o.cs) / (1 - o.cs)), o.cp);
+        var w = o.w0 + (o.w1 - o.w0) * hump(Math.min(1, Math.max(0, (x - o.b * 0.8) / (1 - o.b * 0.8))));
+        var tidy = c + q * w + 5 * o.k * Math.sin(ph + x * 3 + q * 1.2);
+        var Y = k * (o.m0 + mess) + (1 - k) * tidy;
+        if (!i) d = 'M' + g2(X) + ',' + g2(Y);
+        S.pt[i * 2] = X; S.pt[i * 2 + 1] = Y;
+      }
+      /* なめらかな曲線でつなぐ */
+      var A = S.pt;
+      for (i = 0; i < P; i++) {
+        var x0 = A[i * 2], y0 = A[i * 2 + 1], x3 = A[i * 2 + 2], y3 = A[i * 2 + 3], h = (x3 - x0) / 3;
+        var m0 = i ? (y3 - A[i * 2 - 1]) / 6 : (y3 - y0) / 3, m1 = i < P - 1 ? (A[i * 2 + 5] - y0) / 6 : (y3 - y0) / 3;
+        d += 'C' + g2(x0 + h) + ',' + g2(y0 + m0) + ' ' + g2(x3 - h) + ',' + g2(y3 - m1) + ' ' + g2(x3) + ',' + g2(y3);
+      }
+      L.el.setAttribute('d', d);
     }
   }
   function fvDraw(shape) {
@@ -137,21 +147,28 @@
   };
 
   var builders = [
-    /* 最初の画面：線の束は、項目とはつながない抽象的なビジュアル。
-       左から流れてきた線が一度集まり、濃淡の異なる4つの帯になって右へ広がる。
+    /* 最初の画面：線は、相談の項目とはつながない一枚の絵。
+       左では4つの帯が行き違って入り混じり、中ほどでほどけて、右では等しい間隔にそろって広がる
+       （こみ入った現状が整理され、先へ進む様子）。
        帯ごとにマスクを1枚持ち、その濃淡を左から右へ送ることで「流れ」を見せる */
     { id: 'fvLines', host: '.fv', build: function (svg, host) {
         var H = $('.fv__in').offsetHeight, W = host.clientWidth;
         svg.style.height = H + 'px';
         var hr = host.getBoundingClientRect(), o, ends;
         if (isPC()) {
-          var lead = $('.fv__lead').getBoundingClientRect().bottom - hr.top, wy = Math.min(H - 34, Math.max(H * 0.775, lead + 66)); /* 説明文に線が重ならないよう、集まる位置を文の下に置く */
-          o = { n: 30, x0: -14, wx: W * 0.43, wy: wy, top: Math.min(wy - 20, Math.max(lead + 30, wy - 150)), bot: Math.min(H + 20, wy + 160), wave: 54, spread: 46, k: 1, rx: W * 0.008, len: [0.86, 1.02, 0.78, 0.94] };
-          ends = [0.17, 0.37, 0.57, 0.83].map(function (k) { return { x: W + 40, y: H * k }; });
+          var lead = $('.fv__lead').getBoundingClientRect().bottom - hr.top;
+          o = { n: 30, x0: -14, k: 1, len: [0.86, 1.02, 0.78, 0.94] };
+          ends = [0, 1, 2, 3];
+          /* 説明文の右端までは上げない（文に線を重ねない） */
+          var right = 0; $$('.fv__lead span').forEach(function (e) { right = Math.max(right, e.getBoundingClientRect().right - hr.left); });
+          o.steps = 14; o.x1 = W + 20; o.a = 0.16; o.b = 0.48; o.m0 = (lead + 34 + H) / 2 + 16; o.mess = (H - lead) * 0.56; o.amp = (H - lead) * 0.23; o.f1 = 11; o.f2 = 15;
+          o.c0 = H * 0.86; o.c1 = H * 0.5; o.cs = Math.max(0.36, right / W - 0.01); o.cp = 1.5; o.w0 = H * 0.15; o.w1 = H * 0.62;
         } else {
           var a = $('.fv__art').getBoundingClientRect(), t0 = a.top - hr.top, h = a.height;
-          o = { n: 16, x0: -10, wx: W * 0.4, wy: t0 + h * 0.66, top: t0 + h * 0.4, bot: t0 + h * 1.0, wave: h * 0.14, spread: h * 0.1, k: h / 420, rx: W * 0.01, len: [1.3, 1.5, 1.2, 1.4] };
-          ends = [0.04, 0.27, 0.5, 0.84].map(function (k) { return { x: W + 24, y: t0 + h * k }; });
+          o = { n: 16, x0: -10, k: h / 420, len: [1.3, 1.5, 1.2, 1.4] };
+          ends = [0, 1, 2, 3];
+          o.steps = 12; o.x1 = W + 10; o.a = 0.2; o.b = 0.62; o.m0 = t0 + h * 0.6; o.mess = h * 0.46; o.amp = h * 0.2; o.f1 = 8.5; o.f2 = 12;
+          o.c0 = t0 + h * 0.62; o.c1 = t0 + h * 0.34; o.cs = 0.45; o.cp = 1.6; o.w0 = h * 0.3; o.w1 = h * 0.62;
         }
         var r = svg.getBoundingClientRect(), SH = r.height;
         svg.setAttribute('viewBox', '0 0 ' + f(r.width) + ' ' + f(SH));
@@ -186,11 +203,12 @@
             el.style.stroke = mix(c[0], c[1], t);
             el.style.strokeWidth = '1';
             el.style.strokeOpacity = f(1 - 0.48 * t);
-            lines.push({ el: el, b: b, t: t });
+            var n = b * o.n + i;
+            lines.push({ el: el, b: b, t: t, s: n / (K * o.n - 1) });
           }
           bands.push({ flow: flow, rev: rev, cover: cover, L: L, shown: false });
         });
-        fvState = { o: o, ends: ends, lines: lines, K: K, bands: bands, from: slant * 0.75 - soft * 0.6, to: W + slant + 120 };
+        fvState = { pt: [], o: o, ends: ends, lines: lines, K: K, bands: bands, from: slant * 0.75 - soft * 0.6, to: W + slant + 120 };
         fvDraw(true);
       } }
   ];

@@ -337,3 +337,4 @@ p,dd,.kids__d,.ccard__t,.org__text{word-break:auto-phrase}
   .feats .fr{grid-row:1/3}.feats h3{margin:0}
 }
 @media (max-width:359px){.fnav{column-gap:12px}.fnav a{letter-spacing:0}}
+@media (min-width:600px) and (max-width:899px){.side__h{font-size:min(26px,2.95vw)}}

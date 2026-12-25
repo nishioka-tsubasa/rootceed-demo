@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ルートシード株式会社（ROOTCEED）｜経営コンサルティング・事業承継・M&amp;A支援</title>
+<meta name="description" content="ルートシード株式会社は、経営コンサルティング、事業承継・M&amp;A支援、農業支援・地域活性化に取り組んでいます。相談したいことから、内容をご覧いただけます。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="b.css">
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="hd" id="hd">
+  <div class="hd__in">
+    <a class="logo" href="#top" aria-label="ROOTCEED ルートシード株式会社 トップへ">
+      <span class="logo__en">ROOTCEED</span>
+      <span class="logo__ja">ルートシード株式会社</span>
+    </a>
+    <nav class="gnav" aria-label="主なメニュー">
+      <ul>
+        <li><a href="#business">事業紹介</a></li>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#works">実績・事例</a></li>
+        <li data-seminar><a href="#seminar">セミナー・勉強会</a></li>
+        <li><a href="#news">お知らせ</a></li>
+      </ul>
+    </nav>
+    <a class="pill pill--navy hd__cta" href="#contact">経営のご相談<i class="ar" aria-hidden="true"></i></a>
+  </div>
+  <div class="trail" id="trail" hidden>
+    <div class="trail__in">
+      <p class="trail__now"><span class="trail__label">選んだ相談内容</span><span class="trail__name" id="trailName"></span></p>
+      <a class="trail__back" href="#entry">ほかの相談内容を見る</a>
+      <button class="trail__close" type="button" aria-label="選んだ相談内容の表示を消す"></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav class="drawer__in" aria-label="すべてのメニュー">
+    <div class="drawer__col">
+      <p class="drawer__h">事業紹介</p>
+      <ul>
+        <li><a href="#consulting">経営コンサルティング</a></li>
+        <li><a href="#succession">事業承継・M&amp;A支援</a></li>
+        <li><a href="#agri">農業支援・地域活性化</a></li>
+        <li><a href="#structure">ルートシード行政書士事務所</a></li>
+      </ul>
+    </div>
+    <div class="drawer__col">
+      <p class="drawer__h">会社について</p>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#works">実績・事例</a></li>
+        <li data-seminar><a href="#seminar">セミナー・勉強会</a></li>
+        <li><a href="#news">お知らせ・コラム</a></li>
+        <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+      </ul>
+    </div>
+    <div class="drawer__col">
+      <p class="drawer__h">ご相談</p>
+      <ul>
+        <li><a href="#entry">相談したいことから探す</a></li>
+        <li><a href="#contact-consult">経営のご相談</a></li>
+        <li><a href="#contact-office">行政書士事務所へのご相談</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+<!-- 最初の画面 -->
+<section class="fv" id="top">
+  <svg class="lines fv__lines" id="fvLines" aria-hidden="true" focusable="false"></svg>
+  <div class="fv__in">
+    <div class="fv__copy">
+      <h1 class="fv__h"><span>会社をどう続け、</span><span>誰に引き継ぐか。</span></h1>
+      <p class="fv__lead"><span>ルートシードは、</span><span>経営コンサルティング、</span><br><span>事業承継・M&amp;A支援、</span><span>農業支援・地域活性化に</span><br><span>取り組んでいます。</span></p>
+    </div>
+    <div class="fv__art" aria-hidden="true"></div>
+    <nav class="entry" id="entry" aria-labelledby="entryLabel">
+      <p class="entry__label" id="entryLabel">相談したいことから探す</p>
+      <ul class="entry__list">
+        <li><a href="#succession" data-entry="1" data-entry-name="事業の引き継ぎ方を知りたい"><span class="entry__q">事業の引き継ぎ方を知りたい</span><i class="cir" aria-hidden="true"></i></a></li>
+        <li><a href="#succession" data-entry="2" data-entry-name="M&amp;Aを検討している"><span class="entry__q">M&amp;Aを検討している</span><i class="cir" aria-hidden="true"></i></a></li>
+        <li><a href="#agri" data-entry="3" data-entry-name="農業経営について相談したい"><span class="entry__q">農業経営について相談したい</span><i class="cir" aria-hidden="true"></i></a></li>
+        <li><a href="#consulting" data-entry="4" data-entry-name="経営の課題を整理したい"><span class="entry__q">経営の課題を整理したい</span><i class="cir" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+  </div>
+  <a class="notice" href="#seminar" data-seminar>
+    <span class="notice__label">セミナー開催予定</span>
+    <span class="notice__date"><time datetime="2027-04-14">2027.04.14</time><small>水</small></span>
+    <span class="notice__name">M&amp;Aオープニングセミナー（仮称）</span>
+    <span class="notice__meta">経営者向け ／ 無料</span>
+    <i class="cir cir--fill cir--r" aria-hidden="true"></i>
+  </a>
+</section>
+
+<!-- 事業紹介：3つの事業を同じ形で並べる（行を足しても同じ作りで並ぶ） -->
+<section class="suc biz" id="business" tabindex="-1" aria-labelledby="bizH">
+  <div class="wrap">
+    <header class="biz__head">
+      <p class="label label--inv"><span class="node" aria-hidden="true"></span>事業紹介</p>
+      <h2 class="h2 h2--xl" id="bizH"><span>ルートシードが</span><span>取り組んでいる事業。</span></h2>
+    </header>
+    <ul class="biz__list">
+      <li id="consulting" tabindex="-1">
+        <a href="#d-consulting" data-dialog="d-consulting">
+          <span class="biz__name">経営コンサルティング</span>
+          <span class="biz__tx">会社をこの先どうしていくか。経営者の方のお話を伺いながら、課題をひとつずつ整理します。</span>
+          <i class="cir" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li id="succession" tabindex="-1">
+        <a href="#d-succession" data-dialog="d-succession">
+          <span class="biz__name">事業承継・<wbr>M&amp;A支援</span>
+          <span class="biz__tx">会社や事業の引き継ぎ、譲渡や譲り受けを考える経営者の方のご相談を伺います。</span>
+          <i class="cir" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li id="agri" tabindex="-1">
+        <a href="#d-agri" data-dialog="d-agri">
+          <span class="biz__name">農業支援・<wbr>地域活性化</span>
+          <span class="biz__tx">農業経営に関するご相談を伺います。自治体から受託して、農業経営塾の企画・運営も行っています。</span>
+          <i class="cir" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+    <p class="biz__open"><a class="pill pill--white" href="#contact-consult">経営のご相談<i class="ar" aria-hidden="true"></i></a></p>
+  </div>
+</section>
+
+<!-- 行政書士事務所 -->
+<section class="org" id="structure" tabindex="-1" aria-labelledby="orgH">
+  <div class="wrap">
+    <div class="office">
+      <div class="office__head">
+        <p class="label"><span class="node" aria-hidden="true"></span>事業承継・M&amp;Aでの連携</p>
+        <h2 class="office__name" id="orgH"><span>ルートシード</span><span>行政書士事務所</span></h2>
+      </div>
+      <div class="office__body rv">
+        <p class="office__tx"><span>事業承継・M&amp;Aに伴う行政書士業務については、</span><span>ルートシード株式会社と連携し、</span><span>ご相談内容に応じて対応します。</span></p>
+        <p class="office__note"><span>※ルートシード行政書士事務所は、</span><span>ルートシード株式会社とは別の組織です。</span></p>
+        <a class="tlink" href="#contact-office">行政書士事務所に相談する<i class="ar ar--d" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 私たちについて -->
+<section class="abt" id="about" tabindex="-1" aria-labelledby="abtH">
+  <div class="wrap">
+    <header class="abt__head">
+      <p class="label"><span class="node" aria-hidden="true"></span>私たちについて</p>
+      <h2 class="h2" id="abtH"><span>社名に込めた、</span><span>3つの言葉。</span></h2>
+      <p class="abt__state rv">事業の本質を追求し、お客さまとともに前進し、ビジネスの成功と継承を目指す。</p>
+      <ul class="abt__go">
+        <li><a class="pill pill--line" href="#d-rep" data-dialog="d-rep">代表者紹介<i class="ar" aria-hidden="true"></i></a></li>
+        <li><a class="tlink" href="#d-company" data-dialog="d-company">会社概要<i class="ar" aria-hidden="true"></i></a></li>
+      </ul>
+    </header>
+    <ol class="words" id="words">
+      <li><span class="node" aria-hidden="true"></span><p class="words__en" lang="en">root</p><p class="words__ja">根・本質</p><p class="words__tx">物事の根本を見つめ、事業が抱える課題の本質を追求する。</p></li>
+      <li><span class="node" aria-hidden="true"></span><p class="words__en" lang="en">proceed</p><p class="words__ja">前進</p><p class="words__tx">お客さまとともに考え、前へ進む。</p></li>
+      <li><span class="node" aria-hidden="true"></span><p class="words__en" lang="en">succeed</p><p class="words__ja">成功・継承</p><p class="words__tx">事業の成功を目指すとともに、積み重ねてきた経験や事業を次の世代へ引き継ぐ。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 実績・事例 -->
+<section class="wrk" id="works" tabindex="-1" aria-labelledby="wrkH">
+  <div class="wrap">
+    <header class="wrk__head">
+      <p class="label"><span class="node" aria-hidden="true"></span>実績・事例</p>
+      <h2 class="h2" id="wrkH"><span>地域とともに</span><span>取り組んできたこと。</span></h2>
+      <p class="wrk__lead rv">自治体から受託した、農業経営塾の企画・運営です。</p>
+    </header>
+    <ol class="wrk__list">
+      <li class="wrk__item">
+        <span class="wrk__no" aria-hidden="true">01</span>
+        <div class="wrk__body">
+          <h3>かがわ農業MBA塾</h3>
+          <p class="wrk__meta"><span>農業支援・地域活性化</span><span>自治体との取り組み</span></p>
+        </div>
+        <figure class="wrk__ph"><img src="assets/works/W01.jpg" alt="かがわ農業MBA塾の開講式で、講師が受講者に説明している様子" width="1200" height="900" loading="lazy" decoding="async"></figure>
+      </li>
+      <li class="wrk__item">
+        <span class="wrk__no" aria-hidden="true">02</span>
+        <div class="wrk__body">
+          <h3>しまねアグリビジネス<wbr>実践スクール</h3>
+          <p class="wrk__meta"><span>農業支援・地域活性化</span><span>自治体との取り組み</span></p>
+        </div>
+        <figure class="wrk__ph"><img src="assets/works/W03.jpg" alt="しまねアグリビジネス実践スクールの教室で、受講者が講師の話を聞いている様子" width="1200" height="797" loading="lazy" decoding="async"></figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- セミナー・勉強会 -->
+<section class="sem" id="seminar" tabindex="-1" aria-labelledby="semH" data-seminar>
+  <div class="wrap">
+    <header class="sem__head">
+      <p class="label"><span class="node" aria-hidden="true"></span>セミナー・勉強会</p>
+      <h2 class="h2" id="semH">開催予定</h2>
+    </header>
+    <ul class="sem__list">
+      <li>
+        <a href="#d-sem1" data-dialog="d-sem1">
+          <p class="sem__date"><span class="sem__y">2027</span><time datetime="2027-04-14">04.14</time><span class="sem__w">水・予定</span></p>
+          <div class="sem__main">
+            <p class="sem__state">開催予定</p>
+            <h3>M&amp;Aオープニングセミナー<small>（仮称）</small></h3>
+            <dl class="sem__dl"><div><dt>対象</dt><dd>経営者の方</dd></div><div><dt>参加費</dt><dd>無料</dd></div></dl>
+          </div>
+          <span class="sem__more">詳細を見る<i class="cir" aria-hidden="true"></i></span>
+        </a>
+      </li>
+      <li>
+        <a href="#d-sem2" data-dialog="d-sem2">
+          <p class="sem__date"><span class="sem__y">2027</span><time datetime="2027-06">06</time><span class="sem__w">月頃 開始予定</span></p>
+          <div class="sem__main">
+            <p class="sem__state">開催予定</p>
+            <h3>士業向けM&amp;A勉強会<small>（仮称）</small></h3>
+            <dl class="sem__dl"><div><dt>対象</dt><dd>士業の方</dd></div><div><dt>参加費</dt><dd>有料・全5回</dd></div></dl>
+          </div>
+          <span class="sem__more">詳細を見る<i class="cir" aria-hidden="true"></i></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- お知らせ・コラム -->
+<section class="nws" id="news" tabindex="-1" aria-labelledby="nwsH">
+  <div class="wrap nws__in">
+    <header>
+      <p class="label"><span class="node" aria-hidden="true"></span>お知らせ・コラム</p>
+      <h2 class="h2 h2--s" id="nwsH">お知らせ</h2>
+    </header>
+    <ul class="nws__list">
+      <li data-seminar><span class="nws__cat">お知らせ</span><a href="#seminar">M&amp;Aオープニングセミナー（仮称）の開催を予定しています</a></li>
+      <li><span class="nws__cat">お知らせ</span><a href="#about">社名をルートシード株式会社に変更しました</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section class="cta" id="contact" tabindex="-1" aria-labelledby="ctaH">
+  <div class="cta__in">
+    <header class="cta__head">
+      <p class="label label--inv"><span class="node" aria-hidden="true"></span>お問い合わせ</p>
+      <h2 class="h2 h2--xl" id="ctaH"><span>まとまっていなくても、</span><span>そのままお聞かせください。</span></h2>
+    </header>
+    <ul class="desk">
+      <li id="contact-consult" tabindex="-1">
+        <a href="#d-form1" data-dialog="d-form1">
+          <span class="desk__org">ルートシード株式会社</span>
+          <span class="desk__name">経営のご相談</span>
+          <span class="desk__tx">経営全般、事業承継・M&amp;A、農業経営や地域の取り組みについて</span>
+          <i class="cir cir--r" aria-hidden="true"></i>
+        </a>
+      </li>
+      <li id="contact-office" tabindex="-1">
+        <a href="#d-form2" data-dialog="d-form2">
+          <span class="desk__org">ルートシード行政書士事務所</span>
+          <span class="desk__name">行政書士事務所へのご相談</span>
+          <span class="desk__tx">行政書士事務所へのご相談・ご依頼について</span>
+          <i class="cir cir--r" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="ft__in">
+    <div class="ft__id">
+      <a class="logo" href="#top" aria-label="ROOTCEED トップへ"><span class="logo__en">ROOTCEED</span></a>
+      <p>ルートシード株式会社<br>ルートシード行政書士事務所</p>
+    </div>
+    <nav class="ft__nav" aria-label="フッターメニュー">
+      <div>
+        <p class="ft__h">事業紹介</p>
+        <ul>
+          <li><a href="#consulting">経営コンサルティング</a></li>
+          <li><a href="#succession">事業承継・M&amp;A支援</a></li>
+          <li><a href="#agri">農業支援・地域活性化</a></li>
+          <li><a href="#structure">ルートシード<wbr>行政書士事務所</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ft__h">会社について</p>
+        <ul>
+          <li><a href="#about">私たちについて</a></li>
+          <li><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
+          <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+          <li><a href="#works">実績・事例</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ft__h">お知らせ</p>
+        <ul>
+          <li data-seminar><a href="#seminar">セミナー・勉強会</a></li>
+          <li><a href="#news">お知らせ・コラム</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="ft__h">ご相談</p>
+        <ul>
+          <li><a href="#entry">相談したいこと<wbr>から探す</a></li>
+          <li><a href="#contact-consult">経営のご相談</a></li>
+          <li><a href="#contact-office">行政書士事務所への<wbr>ご相談</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="ft__btm">
+      <a href="#d-privacy" data-dialog="d-privacy">プライバシーポリシー</a>
+      <small>&copy; ROOTCEED</small>
+    </div>
+  </div>
+</footer>
+
+<!-- 画面の下に置く主なメニュー（スマホ・タブレット） -->
+<nav class="tab" id="tab" aria-label="主なメニュー">
+  <ul>
+    <li><a href="#business">事業紹介</a></li>
+    <li><a href="#works">実績</a></li>
+    <li data-seminar><a href="#seminar">セミナー</a></li>
+    <li><a href="#contact">ご相談</a></li>
+    <li><button class="tab__menu" type="button" aria-expanded="false" aria-controls="drawer">メニュー</button></li>
+  </ul>
+</nav>
+
+<!-- 下層ページの概要 -->
+<dialog class="dlg" id="d-consulting" aria-labelledby="d-consulting-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">事業紹介</p>
+  <h2 id="d-consulting-h">経営コンサルティング</h2>
+  <p>会社をこの先どうしていくか。経営者の方のお話を伺いながら、課題をひとつずつ整理します。</p>
+  <p class="dlg__sub">ご相談の例</p>
+  <ul class="dlg__ul">
+    <li>後継者のことを、まだ誰にも話せていない</li>
+    <li>事業をこの先どうするか、考えを整理したい</li>
+    <li>どこに相談する内容なのか、自分では判断がつかない</li>
+  </ul>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-succession" aria-labelledby="d-succession-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">事業紹介</p>
+  <h2 id="d-succession-h">事業承継・M&amp;A支援</h2>
+  <p>会社や事業の引き継ぎ、譲渡や譲り受けを考える経営者の方のご相談を伺います。</p>
+  <p>事業承継・M&amp;Aに伴う行政書士業務については、ルートシード行政書士事務所と連携して対応します。</p>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談<i class="ar ar--d" aria-hidden="true"></i></a></p>
+  <p class="dlg__go" data-seminar><a class="tlink" href="#seminar" data-close>M&amp;Aオープニングセミナー（仮称）<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-agri" aria-labelledby="d-agri-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">事業紹介</p>
+  <h2 id="d-agri-h">農業支援・地域活性化</h2>
+  <dl class="dlg__dl">
+    <div><dt>農業経営者の方</dt><dd>農業経営に関するご相談を伺います。</dd></div>
+    <div><dt>自治体の方</dt><dd>自治体から受託して、農業経営塾の企画・運営を行っています。<br>かがわ農業MBA塾／しまねアグリビジネス実践スクール</dd></div>
+  </dl>
+  <p class="dlg__go"><a class="tlink" href="#works" data-close>農業経営塾の実績<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-company" aria-labelledby="d-company-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">会社概要</p>
+  <h2 id="d-company-h">ルートシード株式会社</h2>
+  <dl class="dlg__dl">
+    <div><dt>英文表記</dt><dd>ROOTCEED</dd></div>
+    <div><dt>事業内容</dt><dd>経営コンサルティング<br>事業承継・M&amp;A支援<br>農業支援・地域活性化</dd></div>
+    <div><dt>関連する組織</dt><dd>ルートシード行政書士事務所</dd></div>
+  </dl>
+  <p class="dlg__go"><a class="tlink" href="#contact" data-close>お問い合わせ<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-rep" aria-labelledby="d-rep-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">私たちについて</p>
+  <h2 id="d-rep-h">代表者紹介</h2>
+  <p>ご相談に対応する代表者の経歴と、仕事への向き合い方をご紹介します。</p>
+  <p class="dlg__go"><a class="tlink" href="#works" data-close>実績・事例<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-sem1" aria-labelledby="d-sem1-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">セミナー・勉強会｜開催予定</p>
+  <h2 id="d-sem1-h">M&amp;Aオープニングセミナー（仮称）</h2>
+  <dl class="dlg__dl">
+    <div><dt>日程</dt><dd>2027年4月14日（水）予定</dd></div>
+    <div><dt>対象</dt><dd>経営者の方</dd></div>
+    <div><dt>参加費</dt><dd>無料</dd></div>
+  </dl>
+  <p>日程と名称は変更になる場合があります。お申し込みの方法は、決まり次第ご案内します。</p>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>セミナーについて問い合わせる<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-sem2" aria-labelledby="d-sem2-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">セミナー・勉強会｜開催予定</p>
+  <h2 id="d-sem2-h">士業向けM&amp;A勉強会（仮称）</h2>
+  <dl class="dlg__dl">
+    <div><dt>日程</dt><dd>2027年6月頃 開始予定・全5回</dd></div>
+    <div><dt>対象</dt><dd>士業の方</dd></div>
+    <div><dt>参加費</dt><dd>有料</dd></div>
+  </dl>
+  <p>日程と名称は変更になる場合があります。お申し込みの方法は、決まり次第ご案内します。</p>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>勉強会について問い合わせる<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-form1" aria-labelledby="d-form1-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">お問い合わせ｜ルートシード株式会社</p>
+  <h2 id="d-form1-h">経営のご相談</h2>
+  <p>ご相談の内容は、まとまっていなくても構いません。次の項目をお知らせください。</p>
+  <ul class="dlg__ul">
+    <li>お名前</li>
+    <li>会社名・団体名</li>
+    <li>メールアドレス</li>
+    <li>ご相談の分野（事業承継・M&amp;A／農業経営・地域の取り組み／分からない）</li>
+    <li>ご相談の内容</li>
+  </ul>
+</dialog>
+
+<dialog class="dlg" id="d-form2" aria-labelledby="d-form2-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">お問い合わせ｜ルートシード行政書士事務所</p>
+  <h2 id="d-form2-h">行政書士事務所へのご相談</h2>
+  <p>経営のご相談とは別の窓口で伺います。次の項目をお知らせください。</p>
+  <ul class="dlg__ul">
+    <li>お名前</li>
+    <li>会社名・団体名</li>
+    <li>メールアドレス</li>
+    <li>ご相談の内容</li>
+  </ul>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談はこちら<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-privacy" aria-labelledby="d-privacy-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">ルートシード株式会社</p>
+  <h2 id="d-privacy-h">プライバシーポリシー</h2>
+  <p>お問い合わせやセミナーのお申し込みでお預かりする個人情報の取り扱いについて定めます。</p>
+  <ul class="dlg__ul">
+    <li>個人情報の利用目的</li>
+    <li>第三者への提供</li>
+    <li>開示・訂正・削除のご請求</li>
+    <li>個人情報に関するお問い合わせ窓口</li>
+  </ul>
+</dialog>
+
+<script src="b.js"></script>
+</body>
+</html>

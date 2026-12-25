@@ -758,3 +758,32 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
   .hd__cta{padding:0 20px}
   .hd__cta .ar{margin-left:8px}
 }
+
+/* ══ 下の階層のページ（見本：事業承継・M&A支援） ══ */
+.sub .hd{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(11,29,71,.08)}
+.ph{position:relative;overflow:hidden;background:var(--pale);padding:calc(var(--hh) + clamp(40px,5vw,72px)) 0 clamp(64px,8vw,120px)}
+.crumb{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;line-height:1.8;color:var(--mute)}
+.crumb li{display:inline-flex;align-items:center;min-height:44px}
+.crumb li + li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:12px;border-top:1.5px solid var(--mute);border-right:1.5px solid var(--mute);transform:rotate(45deg)}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ph .label{margin-top:clamp(40px,5vw,72px)}
+.ph__h{margin-top:24px;font-size:clamp(31px,4.72vw,70px);line-height:1.45;letter-spacing:.05em;color:var(--navy);word-break:keep-all}
+.ph__lead{margin-top:clamp(24px,2.6vw,36px);max-width:34em;font-size:clamp(16px,1.3vw,18px);line-height:2.1}
+.pg{padding-block:clamp(88px,10vw,150px)}
+.pg__in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,6vw,100px);align-items:start}
+.pg__body{padding-top:calc(30px + 1.5em)}
+.pg .voice{border-top:1px solid var(--navy)}
+.org--pale{background:var(--pale)}
+.oth{padding-block:0 clamp(88px,10vw,150px)}
+.oth__in{display:grid;grid-template-columns:clamp(250px,30vw,430px) minmax(0,1fr);column-gap:32px;align-items:start}
+.oth__h{font-size:clamp(26px,2.6vw,38px);letter-spacing:.05em;color:var(--navy)}
+.oth__list{border-top:1px solid var(--line)}
+.oth__list a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(19px,1.9vw,26px);font-weight:700;letter-spacing:.05em;line-height:1.5;color:var(--navy);transition:color .3s}
+.oth__list a:hover{color:var(--blue)}
+@media (max-width:899px){
+  .ph__h wbr{display:none}
+  .pg__in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pg__body{padding-top:0}
+  .oth__in{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .oth__list .cir{width:38px;height:38px}
+}

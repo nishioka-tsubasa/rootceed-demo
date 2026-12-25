@@ -326,7 +326,11 @@
     try { if (chosen) sessionStorage.setItem('rc-entry', id); else sessionStorage.removeItem('rc-entry'); } catch (err) {}
     onScroll();
   }
-  entries.forEach(function (a) { a.addEventListener('click', function () { setTrail(a.getAttribute('data-entry')); }); });
+  /* 別のページへ移動する入口では、帯を出さない（同じページ内の移動のときだけ残す） */
+  entries.forEach(function (a) {
+    if (a.getAttribute('href').charAt(0) !== '#') return;
+    a.addEventListener('click', function () { setTrail(a.getAttribute('data-entry')); });
+  });
   $('.trail__close').addEventListener('click', function () { setTrail(null); });
   try { var saved = sessionStorage.getItem('rc-entry'); if (saved && location.hash && location.hash !== '#top') setTrail(saved); } catch (err) {}
 

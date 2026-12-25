@@ -26,7 +26,7 @@
         <li class="has-sub"><a href="#business">事業紹介</a>
           <ul class="gsub">
             <li><a href="#consulting">経営コンサルティング</a></li>
-            <li><a href="succession.html">事業承継・M&amp;A支援</a></li>
+            <li><a href="#succession">事業承継・M&amp;A支援</a></li>
             <li><a href="#agri">農業支援・地域活性化</a></li>
           </ul>
         </li>
@@ -60,7 +60,7 @@
       <p class="drawer__h">事業紹介</p>
       <ul>
         <li><a href="#consulting">経営コンサルティング</a></li>
-        <li><a href="succession.html">事業承継・M&amp;A支援</a></li>
+        <li><a href="#succession">事業承継・M&amp;A支援</a></li>
         <li><a href="#agri">農業支援・地域活性化</a></li>
       </ul>
       <p class="drawer__h">行政書士事務所</p>
@@ -105,8 +105,8 @@
     <nav class="entry" id="entry" aria-labelledby="entryLabel">
       <p class="entry__label" id="entryLabel">相談したいことから探す</p>
       <ul class="entry__list">
-        <li><a href="succession.html" data-entry="1" data-entry-name="事業の引き継ぎ方を知りたい"><span class="entry__q">事業の引き継ぎ方を知りたい</span><i class="cir" aria-hidden="true"></i></a></li>
-        <li><a href="succession.html" data-entry="2" data-entry-name="M&amp;Aを検討している"><span class="entry__q">M&amp;Aを検討している</span><i class="cir" aria-hidden="true"></i></a></li>
+        <li><a href="#succession" data-entry="1" data-entry-name="事業の引き継ぎ方を知りたい"><span class="entry__q">事業の引き継ぎ方を知りたい</span><i class="cir" aria-hidden="true"></i></a></li>
+        <li><a href="#succession" data-entry="2" data-entry-name="M&amp;Aを検討している"><span class="entry__q">M&amp;Aを検討している</span><i class="cir" aria-hidden="true"></i></a></li>
         <li><a href="#agri" data-entry="3" data-entry-name="農業経営について相談したい"><span class="entry__q">農業経営について相談したい</span><i class="cir" aria-hidden="true"></i></a></li>
         <li><a href="#consulting" data-entry="4" data-entry-name="経営の課題を整理したい"><span class="entry__q">経営の課題を整理したい</span><i class="cir" aria-hidden="true"></i></a></li>
       </ul>
@@ -137,7 +137,7 @@
         </a>
       </li>
       <li id="succession" tabindex="-1">
-        <a href="succession.html">
+        <a href="#d-succession" data-dialog="d-succession">
           <span class="biz__name">事業承継・<wbr>M&amp;A支援</span>
           <span class="biz__tx">会社や事業の承継、譲渡・譲受をご検討中の方をご支援します。後継者が決まっていない段階でもご相談いただけます。</span>
           <i class="cir" aria-hidden="true"></i>
@@ -326,7 +326,7 @@
         <p class="ft__h">事業紹介</p>
         <ul>
           <li><a href="#consulting">経営コンサルティング</a></li>
-          <li><a href="succession.html">事業承継・M&amp;A支援</a></li>
+          <li><a href="#succession">事業承継・M&amp;A支援</a></li>
           <li><a href="#agri">農業支援・地域活性化</a></li>
         </ul>
         <p class="ft__h ft__h--2">行政書士事務所</p>
@@ -392,6 +392,15 @@
   <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談<i class="ar ar--d" aria-hidden="true"></i></a></p>
 </dialog>
 
+<dialog class="dlg" id="d-succession" aria-labelledby="d-succession-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">事業紹介</p>
+  <h2 id="d-succession-h">事業承継・M&amp;A支援</h2>
+  <p>会社や事業の承継、譲渡・譲受をご検討中の方をご支援します。後継者が決まっていない段階でもご相談いただけます。</p>
+  <p>事業承継・M&amp;Aに伴う行政書士業務については、ルートシード行政書士事務所と連携して対応します。</p>
+  <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談<i class="ar ar--d" aria-hidden="true"></i></a></p>
+  <p class="dlg__go" data-seminar><a class="tlink" href="#seminar" data-close>M&amp;Aオープニングセミナー（仮称）<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
 <dialog class="dlg" id="d-agri" aria-labelledby="d-agri-h">
   <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
   <p class="dlg__label">事業紹介</p>

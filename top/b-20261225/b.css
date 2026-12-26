@@ -843,3 +843,7 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
 @media (max-width:767px){.fv__field{font-size:14px;letter-spacing:.02em}.fv__field i{margin-inline:.1em}.fv__lead{font-size:16px;margin-top:16px}}
 @media (min-width:768px){.fv__copy{padding-top:clamp(28px,7.2svh,84px)}.fv__lead{margin-top:clamp(12px,2.4svh,28px);line-height:1.9}}
 @media (min-width:768px) and (max-width:1199px){.fv__field{font-size:14px;letter-spacing:.02em}.fv__lead{font-size:16px}}
+/* よくある質問は、質問の下に答えを置く。フッター下段は規約などのページ */
+.dlg__dl--q>div{grid-template-columns:minmax(0,1fr);gap:4px}.dlg__dl--q dt{color:var(--navy)}
+.ft__lg{display:flex;flex-wrap:wrap;gap:0 28px}.ft__btm small{white-space:nowrap}
+@media(max-width:599px){.ft__btm{flex-direction:column;align-items:flex-start;gap:12px}.ft__lg{flex-direction:column}}

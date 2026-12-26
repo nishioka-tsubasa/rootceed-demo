@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="b.css?v=11">
+<link rel="stylesheet" href="b.css?v=13">
 <script>document.documentElement.className+=' js';</script>
 </head>
 <body>
@@ -31,10 +31,11 @@
           </ul>
         </li>
         <li><a href="#structure">行政書士事務所</a></li>
-        <li class="has-sub"><a href="#about">私たちについて</a>
+        <li class="has-sub"><a href="#about">企業情報</a>
           <ul class="gsub">
-            <li><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
             <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+            <li><a href="#d-rep" data-dialog="d-rep">代表あいさつ</a></li>
+            <li><a href="#d-history" data-dialog="d-history">沿革</a></li>
           </ul>
         </li>
         <li><a href="#works">実績・事例</a></li>
@@ -71,9 +72,10 @@
     <div class="drawer__col">
       <p class="drawer__h">会社について</p>
       <ul>
-        <li><a href="#about">私たちについて</a></li>
-        <li class="is-sub"><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
+        <li><a href="#about">企業情報</a></li>
         <li class="is-sub"><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+        <li class="is-sub"><a href="#d-rep" data-dialog="d-rep">代表あいさつ</a></li>
+        <li class="is-sub"><a href="#d-history" data-dialog="d-history">沿革</a></li>
         <li><a href="#works">実績・事例</a></li>
         <li data-seminar><a href="#seminar">セミナー・イベント</a></li>
         <li><a href="#news">お知らせ・コラム</a></li>
@@ -188,16 +190,17 @@
   </div>
 </section>
 
-<!-- 私たちについて -->
+<!-- 企業情報 -->
 <section class="abt" id="about" tabindex="-1" aria-labelledby="abtH">
   <div class="wrap">
     <header class="abt__head">
-      <p class="label"><span class="node" aria-hidden="true"></span>私たちについて</p>
+      <p class="label"><span class="node" aria-hidden="true"></span>企業情報</p>
       <h2 class="h2" id="abtH"><span>社名に込めた想い<small class="kari">（仮）</small></span></h2>
       <p class="abt__state rv">事業の本質を追求し、お客さまとともに前進し、ビジネスの成功と継承を目指す。</p>
       <ul class="abt__go">
-        <li><a class="pill pill--line" href="#d-rep" data-dialog="d-rep">代表者紹介<i class="ar" aria-hidden="true"></i></a></li>
-        <li><a class="tlink" href="#d-company" data-dialog="d-company">会社概要<i class="ar" aria-hidden="true"></i></a></li>
+        <li><a class="pill pill--line" href="#d-company" data-dialog="d-company">会社概要<i class="ar" aria-hidden="true"></i></a></li>
+        <li><a class="tlink" href="#d-rep" data-dialog="d-rep">代表あいさつ<i class="ar" aria-hidden="true"></i></a></li>
+        <li><a class="tlink" href="#d-history" data-dialog="d-history">沿革<i class="ar" aria-hidden="true"></i></a></li>
       </ul>
     </header>
     <ol class="words" id="words">
@@ -338,9 +341,10 @@
       <div>
         <p class="ft__h">会社について</p>
         <ul>
-          <li><a href="#about">私たちについて</a></li>
-          <li><a href="#d-rep" data-dialog="d-rep">代表者紹介</a></li>
+          <li><a href="#about">企業情報</a></li>
           <li><a href="#d-company" data-dialog="d-company">会社概要</a></li>
+          <li><a href="#d-rep" data-dialog="d-rep">代表あいさつ</a></li>
+          <li><a href="#d-history" data-dialog="d-history">沿革</a></li>
           <li><a href="#works">実績・事例</a></li>
         </ul>
       </div>
@@ -357,11 +361,12 @@
           <li><a href="#entry">ご相談内容<wbr>から探す</a></li>
           <li><a href="#contact-consult">経営のご相談</a></li>
           <li><a href="#contact-office">行政書士事務所への<wbr>ご相談</a></li>
+          <li><a href="#d-faq" data-dialog="d-faq">よくある質問</a></li>
         </ul>
       </div>
     </nav>
     <div class="ft__btm">
-      <a href="#d-privacy" data-dialog="d-privacy">プライバシーポリシー</a>
+      <p class="ft__lg"><a href="#d-privacy" data-dialog="d-privacy">プライバシーポリシー</a><a href="#d-law" data-dialog="d-law">特定商取引法に基づく表記</a><a href="#d-guide" data-dialog="d-guide">中小M&amp;Aガイドラインの遵守宣言</a></p>
       <small>&copy; ROOTCEED</small>
     </div>
   </div>
@@ -398,6 +403,11 @@
   <p class="dlg__label">事業紹介</p>
   <h2 id="d-succession-h">事業承継・M&amp;A支援</h2>
   <p>事業承継やM&amp;Aの仲介に関するご相談を、承継の方法や時期の検討から承ります。</p>
+  <ul class="dlg__ul">
+    <li>承継の方法</li>
+    <li>支援の進め方</li>
+    <li>料金の考え方</li>
+  </ul>
   <p>書類の作成や手続きに関するご相談には、ルートシード行政書士事務所と連携して対応します。</p>
   <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談<i class="ar ar--d" aria-hidden="true"></i></a></p>
   <p class="dlg__go" data-seminar><a class="tlink" href="#seminar" data-close>M&amp;Aオープニングセミナー（仮称）<i class="ar ar--d" aria-hidden="true"></i></a></p>
@@ -415,10 +425,13 @@
 
 <dialog class="dlg" id="d-company" aria-labelledby="d-company-h">
   <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
-  <p class="dlg__label">会社概要</p>
-  <h2 id="d-company-h">ルートシード株式会社</h2>
+  <p class="dlg__label">企業情報</p>
+  <h2 id="d-company-h">会社概要</h2>
   <dl class="dlg__dl">
-    <div><dt>英文表記</dt><dd>ROOTCEED</dd></div>
+    <div><dt>社名</dt><dd>ルートシード株式会社（ROOTCEED）</dd></div>
+    <div><dt>代表者</dt><dd>○○　○○</dd></div>
+    <div><dt>所在地</dt><dd>○○県○○市○○○○</dd></div>
+    <div><dt>アクセス</dt><dd>○○線 ○○駅 徒歩○分</dd></div>
     <div><dt>事業内容</dt><dd>経営コンサルティング<br>事業承継・M&amp;A支援<br>農業支援・地域活性化</dd></div>
     <div><dt>関連する組織</dt><dd>ルートシード行政書士事務所</dd></div>
   </dl>
@@ -427,9 +440,9 @@
 
 <dialog class="dlg" id="d-rep" aria-labelledby="d-rep-h">
   <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
-  <p class="dlg__label">私たちについて</p>
-  <h2 id="d-rep-h">代表者紹介</h2>
-  <p>代表者の経歴や専門分野をご紹介します。</p>
+  <p class="dlg__label">企業情報</p>
+  <h2 id="d-rep-h">代表あいさつ</h2>
+  <p>代表者のごあいさつと、経歴や専門分野をご紹介します。</p>
   <p class="dlg__go"><a class="tlink" href="#works" data-close>実績・事例<i class="ar ar--d" aria-hidden="true"></i></a></p>
 </dialog>
 
@@ -455,7 +468,7 @@
     <div><dt>対象</dt><dd>士業の方</dd></div>
     <div><dt>参加費</dt><dd>有料</dd></div>
   </dl>
-  <p>お申し込み方法の詳細は、決まり次第、本サイトでご案内します。日程・名称は変更になる場合があります。</p>
+  <p>お申し込み方法の詳細は、決まり次第、本サイトでご案内します。キャンセル・返金の条件は、受付開始までにご案内します。日程・名称は変更になる場合があります。</p>
   <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>勉強会について問い合わせる<i class="ar ar--d" aria-hidden="true"></i></a></p>
 </dialog>
 
@@ -485,6 +498,50 @@
     <li>ご相談の内容</li>
   </ul>
   <p class="dlg__go"><a class="tlink" href="#contact-consult" data-close>経営のご相談はこちら<i class="ar ar--d" aria-hidden="true"></i></a></p>
+</dialog>
+
+<dialog class="dlg" id="d-history" aria-labelledby="d-history-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">企業情報</p>
+  <h2 id="d-history-h">沿革</h2>
+  <dl class="dlg__dl">
+    <div><dt>○○○○年○○月</dt><dd>会社設立</dd></div>
+    <div><dt>○○○○年○○月</dt><dd>○○○○○○○○</dd></div>
+    <div><dt>○○○○年○○月</dt><dd>○○○○○○○○</dd></div>
+  </dl>
+</dialog>
+
+<dialog class="dlg" id="d-faq" aria-labelledby="d-faq-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">ご相談</p>
+  <h2 id="d-faq-h">よくある質問</h2>
+  <dl class="dlg__dl dlg__dl--q">
+    <div><dt>相談内容が具体的に決まっていなくても相談できますか</dt><dd>はい、ご相談いただけます。</dd></div>
+    <div><dt>後継者が決まっていなくても相談できますか</dt><dd>はい、ご相談いただけます。</dd></div>
+    <div><dt>会社と行政書士事務所の、どちらに相談すればよいですか</dt><dd>迷われる場合は、「経営のご相談」からお問い合わせください。内容に応じてご案内します。</dd></div>
+    <div><dt>費用はどのくらいかかりますか</dt><dd>○○○○○○○○</dd></div>
+  </dl>
+</dialog>
+
+<dialog class="dlg" id="d-law" aria-labelledby="d-law-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">ルートシード株式会社</p>
+  <h2 id="d-law-h">特定商取引法に基づく表記</h2>
+  <dl class="dlg__dl">
+    <div><dt>販売事業者</dt><dd>ルートシード株式会社</dd></div>
+    <div><dt>運営責任者</dt><dd>○○　○○</dd></div>
+    <div><dt>所在地</dt><dd>○○県○○市○○○○</dd></div>
+    <div><dt>お支払い方法</dt><dd>○○○○</dd></div>
+    <div><dt>お支払いの時期</dt><dd>○○○○</dd></div>
+    <div><dt>キャンセル・返金</dt><dd>○○○○○○○○</dd></div>
+  </dl>
+</dialog>
+
+<dialog class="dlg" id="d-guide" aria-labelledby="d-guide-h">
+  <form method="dialog"><button class="dlg__x" aria-label="閉じる"></button></form>
+  <p class="dlg__label">ルートシード株式会社</p>
+  <h2 id="d-guide-h">中小M&amp;Aガイドラインの遵守宣言</h2>
+  <p aria-hidden="true">○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○○</p>
 </dialog>
 
 <dialog class="dlg" id="d-privacy" aria-labelledby="d-privacy-h">

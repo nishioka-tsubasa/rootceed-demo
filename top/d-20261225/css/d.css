@@ -182,3 +182,6 @@ h2{font-weight:600;font-size:clamp(28px,2.6vw,42px);line-height:1.5;letter-spaci
   .js .fv-shade::after{display:none}.js .fv h1,.js .fv-txt,.js .rv{opacity:1}.js .rv{transform:none}
 }
 @media print{.js .rv{opacity:1;transform:none}}
+
+/* フッター最下段：スマホでは縦に並べる */
+@media(max-width:767px){.ft-b{flex-direction:column;gap:14px}}

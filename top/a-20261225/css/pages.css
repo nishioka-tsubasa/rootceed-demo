@@ -503,3 +503,9 @@ p,dd,.kids__d,.ccard__t,.org__text{word-break:auto-phrase}
 .abst .op:first-child{margin-top:0}
 @media (min-width:1000px){.abst__in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:var(--gap);align-items:start}.abst h2{margin:0}}
 @media (max-width:639px){.feats>li{border-top:1px solid var(--sumi);padding:18px 0 8px}.feats{gap:24px}.feats h3{margin-top:0}}
+
+/* フッター下段：規約などのページ */
+.footer__lg{display:flex;flex-wrap:wrap;gap:4px 28px}.footer__lg a{padding:6px 0;transition:color .3s}.footer__lg a:hover{color:var(--kincha)}
+/* 沿革：年月を1行に収める */
+.hist--m li{grid-template-columns:9.5em 1fr;gap:20px}
+@media (max-width:599px){.hist--m li{grid-template-columns:1fr;gap:2px}}

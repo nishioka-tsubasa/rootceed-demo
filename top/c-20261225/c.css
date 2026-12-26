@@ -462,3 +462,55 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 
 /* 説明文の最後の1〜2文字だけが次の行に落ちないようにする */
 .mr__ls h3,.mr__ls p,.ag__t,.sc__t,.of__t,.of__n,.sv__lead,.ct__t,.about p{word-break:auto-phrase; text-wrap:pretty}
+
+/* ご相談内容から探す */
+.en{position:relative; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:clamp(28px,4vw,72px); padding:clamp(40px,3.6vw,60px) var(--pad); background:var(--ink); color:#fff}
+.en__h{font-size:clamp(20px,1.7vw,26px); font-weight:800; line-height:1.5}
+.en__h .ph{display:block}
+.en__ls{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 clamp(16px,1.8vw,30px)}
+.en__ls li{border-top:2px solid #fff}
+.en__ls a{position:relative; display:block; min-height:100%; padding:18px 30px 14px 0; font-size:clamp(16px,1.25vw,19px); font-weight:700; line-height:1.6; transition:color .3s}
+.en__ls a::after{content:""; position:absolute; right:6px; top:28px; width:9px; height:9px; border-top:2px solid currentColor; border-right:2px solid currentColor; transform:rotate(45deg); transition:transform .3s var(--ease)}
+.en__ls a:hover{color:#FF8A7D}
+.en__ls a:hover::after{transform:translateX(4px) rotate(45deg)}
+.sm__co{display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; margin-top:16px; font-size:16px; font-weight:500}
+.ct__n{margin-top:20px; font-size:16px; font-weight:500; line-height:1.9}
+.tb{display:none}
+@media (max-width:1319px){
+  .tb{position:fixed; left:0; right:0; bottom:0; z-index:55; display:flex; background:#fff; border-top:1.5px solid var(--ink); padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tb a{flex:1 1 0; min-width:0; display:grid; place-items:center; height:60px; font-size:15px; font-weight:700; line-height:1; white-space:nowrap}
+  .tb a+a{border-left:1px solid #D5D8DD}
+  .tb a:last-child{background:var(--red); color:#fff; border-left-color:var(--red)}
+  .tb a:focus-visible{outline-offset:-4px}
+  .nav-open .tb{visibility:hidden}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  /* 「ご相談」は画面の下に置くので、上は「メニュー」だけにする */
+  .hd__ask{display:none}
+  .hd__menu{height:44px; font-size:14px}
+  .hd .logo__jp{font-size:13px}
+}
+@media (max-width:1099px){
+  .en{grid-template-columns:1fr; gap:16px}
+  .en__ls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+  .en__ls{grid-template-columns:1fr}
+  .en__ls li{border-top:1px solid rgba(255,255,255,.4)}
+  .en__ls a{padding:16px 30px 16px 0; font-size:17px}
+  .en__ls a::after{top:24px}
+  .logo__jp{font-size:14px; letter-spacing:.06em}
+  .o__tag,.of__ph .fr__c,.ft__c,.ft .logo__jp{font-size:14px}
+  .lk{min-height:44px}
+  .hd__menu,.kari{font-size:14px}
+}
+@media (max-width:359px){.tb a{font-size:14px; letter-spacing:0}}
+/* スマホ：見出しを1行に、フッターとロゴのリンクを押しやすく */
+.ct__n .ph,.sm__co span{display:inline-block}
+@media (max-width:1099px){.en__h .ph{display:inline}}
+@media (max-width:767px){
+  .ft__nav a{display:inline-flex; align-items:center; min-height:44px}
+  .ft__nav>ul>li + li,.ft__nav ul ul,.ft__nav ul ul li + li{margin-top:0}
+  .ft__nav>ul>li.ft__o{margin-top:8px}
+  .ct__btn-k{font-size:14px}
+  .ct__n,.ct__n .ph{word-break:auto-phrase}
+}

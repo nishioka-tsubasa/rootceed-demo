@@ -211,3 +211,10 @@ h2{font-weight:600;font-size:clamp(28px,2.5vw,38px);line-height:1.5;letter-spaci
 
 /* フッター最下段：スマホでは縦に並べる */
 @media(max-width:767px){.ft-b{flex-direction:column;gap:14px}}
+/* 画面下のメニューを5つに */
+.bnav{grid-template-columns:repeat(5,1fr)!important}
+@media(max-width:374px){.bnav a{font-size:14px!important}}
+.c-note{margin-top:20px;font-size:16px;line-height:1.9}
+#ph{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}#ph[hidden]{display:none}#ph .lk{margin-top:10px}
+.pg-b p{word-break:auto-phrase;text-wrap:pretty}
+@media(max-width:767px){.ft-b a,.mokuji a{display:inline-flex;align-items:center;min-height:44px}}

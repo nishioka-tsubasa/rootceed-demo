@@ -116,6 +116,13 @@
     const desk = new URLSearchParams(location.search).get('desk');
     const radio = desk && Array.from(form.querySelectorAll('[data-desk]')).find((r) => r.dataset.desk === desk);
     if (radio) radio.checked = true;
+    /* 電話での連絡を選んだときだけ、電話番号を必須にする */
+    const need = form.querySelector('[data-need]');
+    if (need) {
+      const tel = document.getElementById(need.dataset.need); const mark = form.querySelector(`label[for="${tel.id}"] .rq`);
+      const sync = () => { tel.required = need.checked; mark.textContent = need.checked ? '必須' : '任意'; mark.classList.toggle('rq--o', !need.checked); };
+      form.addEventListener('change', sync); sync();
+    }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (key) mem.set(key, Array.from(new FormData(form)));

@@ -847,3 +847,5 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
 .dlg__dl--q>div{grid-template-columns:minmax(0,1fr);gap:4px}.dlg__dl--q dt{color:var(--navy)}
 .ft__lg{display:flex;flex-wrap:wrap;gap:0 28px}.ft__btm small{white-space:nowrap}
 @media(max-width:599px){.ft__btm{flex-direction:column;align-items:flex-start;gap:12px}.ft__lg{flex-direction:column}}
+.cta__note{margin-top:clamp(24px,2.4vw,36px);font-size:16px;line-height:1.9}
+.cta__note span{display:inline-block}

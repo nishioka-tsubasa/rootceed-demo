@@ -298,22 +298,19 @@
   function onScroll() { hd.classList.toggle('is-solid', window.scrollY > 24 || root.classList.contains('has-trail')); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* すべてのメニュー（右上と画面下の「メニュー」から開く） */
-  var menuBtn = $('.tab__menu'), topBtn = $('.menu-btn'), topLabel = $('.menu-btn__t'), drawer = $('#drawer'), opener = menuBtn;
+  /* すべてのメニュー（右上の「メニュー」から開く） */
+  var topBtn = $('.menu-btn'), topLabel = $('.menu-btn__t'), drawer = $('#drawer');
   function setMenu(open) {
     drawer.hidden = !open;
     document.body.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? '閉じる' : 'メニュー';
-    if (topBtn) { topBtn.setAttribute('aria-expanded', String(open)); topLabel.textContent = open ? '閉じる' : 'メニュー'; }
+    topBtn.setAttribute('aria-expanded', String(open)); topLabel.textContent = open ? '閉じる' : 'メニュー';
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) { drawer.scrollTop = 0; var first = $('a', drawer); if (first) first.focus({ preventScroll: true }); }
   }
-  menuBtn.addEventListener('click', function () { opener = menuBtn; setMenu(drawer.hidden); });
-  if (topBtn) topBtn.addEventListener('click', function () { opener = topBtn; setMenu(drawer.hidden); });
+  topBtn.addEventListener('click', function () { setMenu(drawer.hidden); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   $('#tab').addEventListener('click', function (e) { if (e.target.closest('a') && !drawer.hidden) setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); opener.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drawer.hidden) { setMenu(false); topBtn.focus(); } });
   window.matchMedia('(min-width:1200px)').addEventListener('change', function (m) { if (m.matches && !drawer.hidden) setMenu(false); });
 
   /* 下層ページの概要 */

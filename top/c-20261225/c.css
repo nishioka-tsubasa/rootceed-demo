@@ -514,3 +514,5 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
   .ct__btn-k{font-size:14px}
   .ct__n,.ct__n .ph{word-break:auto-phrase}
 }
+/* 丸い写真と説明が、次の黒い面に重ならない高さにする */
+@media (min-width:960px){.fv{min-height:max(580px,min(80vh,820px),calc(var(--ot) + var(--d1)*.6 + var(--d2) + 30px),calc(var(--ot) + var(--d1) + 30px))}}

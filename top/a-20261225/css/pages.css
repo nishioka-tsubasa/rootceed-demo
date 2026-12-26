@@ -531,3 +531,5 @@ p,dd,.kids__d,.ccard__t,.org__text{word-break:auto-phrase}
 .tohad{margin-top:32px;border-top:1px solid var(--sumi)}.tohad>div{display:grid;gap:4px;padding:22px 0;border-bottom:1px solid var(--usuzumi)}
 .tohad dt{font-size:24px;line-height:1.5;color:var(--kincha-d)}.tohad b{display:block;font-size:19px;font-weight:600;line-height:1.6}.tohad span{display:block;font-size:17px;line-height:1.85}
 @media (min-width:700px){.toha{font-size:clamp(34px,3.8vw,52px)}.tohad>div{grid-template-columns:180px 1fr;align-items:baseline;padding:26px 0}}
+/* 準備中の事業 */
+.soon{display:inline-block;margin-left:.8em;padding:2px 12px;border:1px solid currentColor;font-size:15px;font-weight:600;line-height:1.7;letter-spacing:.04em;vertical-align:middle}

@@ -40,7 +40,7 @@
     ${s.panel ? sec('登壇者', `<ul class="sdp">${s.panel.map((x) => `<li><div class="fr" style="--r:1/1"><p><b>写真</b>${esc(x.role)}</p></div><p class="sdp__r">${esc(x.role)}</p><p class="sdp__n"><span class="oo" aria-label="氏名は調整中">○○　○○</span></p><p>${esc(x.who.replace('ROOTCEED', 'ルートシード'))}</p></li>`).join('')}</ul>`) : ''}
     ${paid ? sec('お支払い', pay) : ''}
     ${sec('開催概要', dl([[course ? '開催時期' : '開催日時', `${when}${course ? '' : `　${RS.fmtTime(s)}`}`], ['形式', RS.formatText(s)], s.format !== 'online' && ['会場', s.venue ? `<span class="oo">${esc(s.venue)}</span>` : tbd], ['対象', esc(s.target)], [feeL, fee], ['定員', seat], ['申込期限', `${until(s.deadline)}${RS.isTbd(s, 'deadline') ? '（予定）' : ''}`], course && ['申込方法', `全${s.series.length}回まとめてのお申し込み（予定）`], ['主催', esc(s.organizer)], s.partners && ['協力', esc(s.partners)]]))}
-    ${sec('主催について', `<p class="body">ルートシード株式会社は、経営コンサルティング、事業承継・M&amp;A支援、農業支援・地域活性化に取り組んでいます。</p><p class="semd__co"><a class="link" href="../about/company.html">会社概要${icon.arrow}</a><a class="link" href="../about/representative.html">代表あいさつ${icon.arrow}</a></p>`)}
+    ${sec('主催について', `<p class="body">ルートシード株式会社は、経営コンサルティング、事業承継・M&amp;A支援、農業支援・地域活性化に取り組んでいます。</p><p class="semd__co"><a class="link" href="../about/rootceed.html">ルートシードとは${icon.arrow}</a><a class="link" href="../about/company.html">会社概要${icon.arrow}</a><a class="link" href="../about/representative.html">代表あいさつ${icon.arrow}</a></p>`)}
     ${sec('ご参加にあたって', marks(RS.NOTES.filter((t) => !(course && /キャンセル/.test(t))).concat(course ? ['キャンセル・返金の条件は、受付開始までにこのページでお知らせします。'] : [])))}
   </div>
   <aside class="semd__a" aria-label="お申し込み">

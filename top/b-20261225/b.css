@@ -849,3 +849,6 @@ html:not(.js) .fv__lines{height:calc(100% - 112px);background:url(fv-lines-pc.sv
 @media(max-width:599px){.ft__btm{flex-direction:column;align-items:flex-start;gap:12px}.ft__lg{flex-direction:column}}
 .cta__note{margin-top:clamp(24px,2.4vw,36px);font-size:16px;line-height:1.9}
 .cta__note span{display:inline-block}
+/* 「くわしく見る」を1行目、各ページへのリンクを2行目に */
+.abt__go li:first-child{flex:0 0 100%}
+@media (max-width:767px){.abt__go{column-gap:18px}}
